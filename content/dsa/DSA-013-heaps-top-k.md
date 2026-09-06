@@ -45,6 +45,7 @@ A binary heap maintains the min (or max) at the root with O(log n) inserts and r
 - K Closest Points to Origin
 - Merge K Sorted Lists
 - Find Median from Data Stream
+- Huffman Coding (build optimal prefix codes)
 
 ## My Notes
 
