@@ -8,13 +8,13 @@ subtitle: Disagree · Data · Decide · Commit
 glyph: ⚔️
 picture: "Two people who disagreed, and a decision that came out better than either started with."
 acronym: Disagree · Data · Decide · Commit
-status: unset
 tags: [room]
 memory_technique: elaborative-interrogation
 source: seed
 order: 30
-review_count: 0
 walk_order: 3
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -36,4 +36,4 @@ This room groups 3 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

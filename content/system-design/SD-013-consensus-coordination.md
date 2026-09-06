@@ -7,13 +7,14 @@ label: Consensus & Coordination
 subtitle: ""
 glyph: 🗳️
 picture: A committee that refuses to act until a majority signs the same page.
-status: unset
 tags: [senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: distributed-systems
 trap: false
+links: [SD-033, SD-029]
 order: 50
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Consensus lets a set of unreliable nodes agree on one value or one ordering desp
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

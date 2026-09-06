@@ -8,11 +8,11 @@ subtitle: Six rooms. Walk them in order.
 glyph: 🧩
 picture: A six-room workshop; each room holds one family of tools and you always enter from the left.
 acronym: "LOSGOE — Linear, Ordered, Structures, Graphs, Optimise, Execute"
-status: unset
 tags: [root]
 memory_technique: method-of-loci
 source: seed
 order: 0
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -32,3 +32,14 @@ Interviews do not test whether you can implement a sliding window. They test whe
 2. For each topic: read the hooks, close the panel, and say the mechanism out loud from memory.
 3. Mark the colour honestly. Yellow means "right but slow" — that is still a gap.
 4. Once a week, hit **Drill** for an interleaved set. Recognition only trains under interleaving.
+
+## How To Use This Tab
+
+1. Walk one room at a time, in order. Do not jump to DP because it feels impressive.
+2. For each topic: read the hooks, close the panel, and say the mechanism out loud from memory.
+3. Mark the colour honestly. Yellow means "right but slow" — that is still a gap.
+4. Once a week, hit **Drill** for an interleaved set. Recognition only trains under interleaving.
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

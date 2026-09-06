@@ -7,13 +7,14 @@ label: Consistency Models
 subtitle: ""
 glyph: 📐
 picture: "A spectrum dial from \"everyone sees it instantly\" to \"everyone sees it eventually\"."
-status: unset
 tags: [fundamental, senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: distributed-systems
 trap: false
+links: [SD-011, SD-019, SD-049]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Consistency models are contracts about what orderings of reads and writes are ob
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

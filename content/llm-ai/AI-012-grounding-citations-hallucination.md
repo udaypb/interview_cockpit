@@ -7,13 +7,14 @@ label: "Grounding, Citations & Hallucination"
 subtitle: ""
 glyph: 🔖
 picture: Every claim carrying a footnote you can actually click.
-status: unset
 tags: [must-know, high-frequency]
 memory_technique: dual-coding
 difficulty: hard
 source: ai-engineering
 trap: false
+links: [AI-020, AI-038]
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Grounding means every claim traces to retrieved evidence. Practical controls: re
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

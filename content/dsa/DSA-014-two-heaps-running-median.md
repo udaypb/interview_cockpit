@@ -7,13 +7,14 @@ label: Two Heaps (Running Median)
 subtitle: ""
 glyph: ⚖️
 picture: "Two buckets kept level: small numbers left, big numbers right, median at the lip."
-status: unset
 tags: [pattern]
 memory_technique: dual-coding
 difficulty: hard
 source: algomonster
 trap: false
+links: []
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Splitting the stream at the median lets both halves stay heaps, so insertion is 
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

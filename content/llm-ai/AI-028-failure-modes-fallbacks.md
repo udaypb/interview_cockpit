@@ -7,13 +7,14 @@ label: Failure Modes & Fallbacks
 subtitle: ""
 glyph: ⚠️
 picture: A red-flagged list of the ways AI systems fail that ordinary services never do.
-status: unset
 tags: [trap, senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: ai-engineering
 trap: true
+links: [SD-014, AI-042, AI-040]
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -40,4 +41,4 @@ Deterministic systems fail loudly; AI systems fail plausibly. That is what makes
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

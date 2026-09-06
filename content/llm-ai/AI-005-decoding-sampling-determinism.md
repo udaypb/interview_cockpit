@@ -7,13 +7,14 @@ label: "Decoding, Sampling & Determinism"
 subtitle: ""
 glyph: 🎲
 picture: "A dial from \"always the safest word\" to \"surprise me\"."
-status: unset
 tags: [fundamental]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-fundamentals
 trap: false
+links: []
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ The model outputs a probability distribution over the vocabulary; temperature, t
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

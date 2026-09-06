@@ -7,13 +7,14 @@ label: Arrays & Hashing
 subtitle: ""
 glyph: 🗂️
 picture: "A coat-check counter: hand over a value, get back where you last saw it, instantly."
-status: unset
 tags: [fundamental, high-frequency]
 memory_technique: dual-coding
 difficulty: easy
 source: neetcode
 trap: false
+links: []
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -48,4 +49,4 @@ A hash map buys you O(1) lookup of anything you have already walked past, which 
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

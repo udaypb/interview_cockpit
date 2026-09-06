@@ -7,13 +7,14 @@ label: STAR Under Pressure
 subtitle: ""
 glyph: ⭐
 picture: Four coloured blocks stacked in the same order every time.
-status: unset
 tags: [framework, must-know]
 memory_technique: dual-coding
 difficulty: easy
 source: framework
 trap: false
+links: [BEH-028, BEH-029]
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ STAR is a retrieval scaffold as much as a narrative one — the fixed slots stop
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

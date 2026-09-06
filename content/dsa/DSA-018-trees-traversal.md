@@ -7,13 +7,14 @@ label: Trees & Traversal
 subtitle: ""
 glyph: 🌲
 picture: "A family tree you can read three ways: name-first, name-middle, name-last."
-status: unset
 tags: [fundamental, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: neetcode
 trap: false
+links: [DSA-019, DSA-023]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -47,4 +48,4 @@ Trees are recursion made visible: each node poses the same problem on a strictly
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

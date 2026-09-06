@@ -18,10 +18,12 @@ Four tabs, each a top-to-bottom mind map built from a folder of markdown files:
 
 | Tab | Content | Built from |
 |-----|---------|-----------|
-| 🧩 DSA & Algorithms | 6 rooms, ~31 topics | NeetCode roadmap + AlgoMonster patterns |
-| 🏗️ System Design | 6 rooms, ~35 topics | CS + distributed fundamentals, Hello Interview spine |
-| 🤖 LLM & AI Engineering | 5 rooms, ~22 topics | mechanism, RAG, agents, evals, production |
-| 🎭 Behavioral | 6 rooms, ~18 topics | linked to your existing `udaypb-knowledge-brain` story bank |
+| 🧩 DSA & Algorithms | 6 rooms, 52 topics | NeetCode roadmap + AlgoMonster patterns |
+| 🏗️ System Design | 6 rooms, 61 topics | CS + distributed fundamentals, Hello Interview spine |
+| 🤖 LLM & AI Engineering | 5 rooms, 42 topics | mechanism, RAG, agents, evals, production |
+| 🎭 Behavioral | 6 rooms, 31 topics | linked to your existing `udaypb-knowledge-brain` story bank |
+
+213 nodes, three levels deep, with 145 cross-links between related topics.
 
 Click a box → the right panel opens with its memory hooks, core idea, recognition
 signals, pitfalls and practice. Mark how well you know it, tag it, write your own
@@ -91,10 +93,31 @@ Three ways, all ending in the same markdown:
    topic and add branches; it writes markdown, you reload.
 
 ```bash
-npm run lint:content   # orphans, bad parents, missing hooks, oversized branches, stale topics
-npm run seed           # add any missing seed nodes (never overwrites your marks)
+npm run lint:content   # orphans, bad parents, bad links, missing hooks, oversized branches
+npm run seed           # create missing + merge content updates (your marks are preserved)
+npm run seed:create    # only create missing files, change nothing else
 npm run reseed         # DESTRUCTIVE: rewrite seed files, wiping marks
 ```
+
+**ids are stable.** The seeder matches existing nodes by (tab, label), so new
+sub-topics can be inserted anywhere without renumbering — nothing you have marked
+is ever orphaned. It also preserves any section heading it does not own, so notes
+and agent-added sections like `## Resources` survive a reseed.
+
+### Reconfiguring the map
+
+Structure is entirely `parent` + `order` in front matter. Move a topic to a
+different room by changing `parent`; reorder siblings with `order` (steps of 10).
+Retire something with `archived: true` — it leaves the map, the stats and the
+queue, but the file and its review history stay. All of it is also reachable over
+the API (`PATCH /api/node/:id`).
+
+### Cross-links
+
+`links: [SD-019, AI-034]` in front matter connects related topics. Links are
+directionless in the UI, show as clickable chips in the panel (which navigate
+across tabs), and draw as dashed purple edges on the map **only while that box is
+selected** — drawing all 145 at once would be unreadable.
 
 ## Layout
 

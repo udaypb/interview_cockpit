@@ -7,13 +7,14 @@ label: Proximity & Geospatial
 subtitle: ""
 glyph: 📍
 picture: "A map cut into tiles, so \"near me\" means \"this tile and its neighbours\"."
-status: unset
 tags: [pattern]
 memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
+links: [SD-018, SD-023]
 order: 70
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Spatial indexes map nearby points to nearby keys so proximity search becomes a p
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

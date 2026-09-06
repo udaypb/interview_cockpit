@@ -7,13 +7,14 @@ label: Cross-Team Alignment
 subtitle: ""
 glyph: 🤝
 picture: "Three teams with three roadmaps, and one shared document that finally made them one."
-status: unset
 tags: [influence, senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: BI018 / BI028 / BI037
 trap: false
+links: [BEH-013, BEH-033]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Cross-team work is where senior engineering time actually goes. The mechanism ma
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

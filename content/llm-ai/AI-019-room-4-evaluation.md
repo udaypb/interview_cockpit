@@ -8,13 +8,13 @@ subtitle: Golden set · Metric · Judge · Regress
 glyph: 📊
 picture: "A quality gate on the production line, with a scoreboard nobody can argue with."
 acronym: Golden set · Metric · Judge · Regress
-status: unset
 tags: [room]
 memory_technique: feynman
 source: seed
 order: 40
-review_count: 0
 walk_order: 4
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -37,4 +37,4 @@ This room groups 4 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

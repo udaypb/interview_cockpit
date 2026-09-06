@@ -7,13 +7,14 @@ label: Deciding With Incomplete Information
 subtitle: ""
 glyph: 🎯
 picture: "A fork in fog: you pick a path and leave a rope back to the junction."
-status: unset
 tags: [judgement, senior-signal, high-frequency]
 memory_technique: dual-coding
 difficulty: hard
 source: BI028 / BI036 / BI034
 trap: false
+links: [BEH-020, BEH-037]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Senior engineers are paid for judgement under uncertainty. Waiting for certainty
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -7,13 +7,14 @@ label: "HTTP, WebSockets, SSE & gRPC"
 subtitle: ""
 glyph: 📡
 picture: "Four phone styles: knock-and-ask, open line both ways, a loudspeaker one way, and a fast private cable."
-status: unset
 tags: [fundamental, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: []
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Real-time delivery is a choice about who initiates and how long the connection l
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

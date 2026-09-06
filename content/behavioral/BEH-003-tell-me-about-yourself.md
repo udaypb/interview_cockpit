@@ -7,13 +7,14 @@ label: "\"Tell Me About Yourself\""
 subtitle: ""
 glyph: 🪧
 picture: "A movie trailer: three beats, ninety seconds, and they want to see the film."
-status: unset
 tags: [opening, must-know, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: BI002
 trap: false
+links: [BEH-004, BEH-023]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ This answer sets the frame for the entire loop. A rambling chronological CV read
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

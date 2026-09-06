@@ -7,13 +7,14 @@ label: Two Pointers
 subtitle: ""
 glyph: 👉👈
 picture: "Two fingers walking toward each other along a sorted ruler, squeezing out the answer."
-status: unset
 tags: [pattern, high-frequency]
 memory_technique: dual-coding
 difficulty: easy
 source: algomonster
 trap: false
+links: [DSA-012, DSA-017]
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -49,4 +50,4 @@ When the input has order, moving one pointer strictly increases the candidate an
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

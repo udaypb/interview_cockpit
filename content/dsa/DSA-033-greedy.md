@@ -7,13 +7,14 @@ label: Greedy
 subtitle: ""
 glyph: 🐇
 picture: "A hare that always takes the nearest carrot — and is sometimes, provably, right."
-status: unset
 tags: [pattern]
 memory_technique: dual-coding
 difficulty: medium
 source: neetcode
 trap: false
+links: [DSA-030, DSA-008]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -47,4 +48,4 @@ Greedy makes the locally optimal choice and never reconsiders. It is correct onl
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

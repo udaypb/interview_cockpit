@@ -8,11 +8,11 @@ subtitle: Mechanism → retrieval → agents → evals → production.
 glyph: 🤖
 picture: "A pipeline: tokens in, attention in the middle, tools on the side, evals as the quality gate, traces out the back."
 acronym: "MRAEP — Mechanism, Retrieval, Agents, Evals, Production"
-status: unset
 tags: [root]
 memory_technique: method-of-loci
 source: seed
 order: 0
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -25,3 +25,7 @@ last_updated: 2026-09-06
 ## Core Idea
 
 AI engineering interviews probe whether you treat an LLM as a magic box or as a component with known failure modes, measurable quality, latency and cost budgets, and an operational story. Reason from mechanism and the answers follow.
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

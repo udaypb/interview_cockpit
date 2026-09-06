@@ -7,13 +7,14 @@ label: Multi-Agent Systems
 subtitle: ""
 glyph: 👥
 picture: A small team with one lead — not a committee where everyone talks at once.
-status: unset
 tags: [senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: ai-engineering
 trap: false
+links: [AI-015, AI-032]
 order: 50
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Orchestrator-worker patterns let subagents explore in parallel with independent 
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

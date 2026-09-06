@@ -8,13 +8,13 @@ subtitle: Unclear · Reversible? · Decide
 glyph: 🌫️
 picture: "Fog, a decision that had to be made anyway, and the reasoning you can still defend."
 acronym: Unclear · Reversible? · Decide
-status: unset
 tags: [room]
 memory_technique: elaborative-interrogation
 source: seed
 order: 50
-review_count: 0
 walk_order: 5
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -36,4 +36,4 @@ This room groups 3 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

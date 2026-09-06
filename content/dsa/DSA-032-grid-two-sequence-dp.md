@@ -7,13 +7,14 @@ label: Grid & Two-Sequence DP
 subtitle: ""
 glyph: 🔲
 picture: A spreadsheet where each cell only looks up and to the left.
-status: unset
 tags: [pattern]
 memory_technique: dual-coding
 difficulty: hard
 source: neetcode
 trap: false
+links: []
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -46,4 +47,4 @@ When the state needs two independent positions, the table is 2D and each cell de
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

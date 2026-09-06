@@ -7,13 +7,14 @@ label: Dijkstra & Weighted Paths
 subtitle: ""
 glyph: 💰
 picture: A toll-road map where you always drive the cheapest unexplored road next.
-status: unset
 tags: [pattern]
 memory_technique: dual-coding
 difficulty: hard
 source: neetcode
 trap: false
+links: [DSA-013]
 order: 50
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -45,4 +46,4 @@ Greedily finalising the cheapest unvisited node is correct only when extending a
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

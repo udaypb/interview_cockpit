@@ -8,13 +8,13 @@ subtitle: "Same shape, smaller input"
 glyph: 🌳
 picture: "A tree house: every branch is itself a smaller tree house with the same rules."
 acronym: "Same shape, smaller input"
-status: unset
 tags: [room]
 memory_technique: story-linking
 source: seed
 order: 30
-review_count: 0
 walk_order: 3
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -38,4 +38,4 @@ This room groups 5 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

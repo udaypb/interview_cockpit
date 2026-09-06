@@ -7,13 +7,14 @@ label: Business Impact & Prioritisation
 subtitle: ""
 glyph: 💵
 picture: "A dial labelled \"revenue\" that visibly moved."
-status: unset
 tags: [impact]
 memory_technique: dual-coding
 difficulty: medium
 source: BI012 / BI005 / STR004
 trap: false
+links: []
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ This probes whether you can reason about why work matters, which is the differen
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

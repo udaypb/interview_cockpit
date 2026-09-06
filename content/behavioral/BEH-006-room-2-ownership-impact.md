@@ -8,13 +8,13 @@ subtitle: Saw it · Owned it · Measured it
 glyph: 🏋️
 picture: "Someone carrying a thing nobody assigned them, all the way to the finish."
 acronym: Saw it · Owned it · Measured it
-status: unset
 tags: [room]
 memory_technique: generation-effect
 source: seed
 order: 20
-review_count: 0
 walk_order: 2
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -36,4 +36,4 @@ This room groups 3 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

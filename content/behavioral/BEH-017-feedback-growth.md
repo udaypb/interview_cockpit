@@ -7,13 +7,14 @@ label: Feedback & Growth
 subtitle: ""
 glyph: 🌱
 picture: "A note you did not want to read, kept and acted on anyway."
-status: unset
 tags: [growth]
 memory_technique: dual-coding
 difficulty: medium
 source: WEAK004 / WEAK005 / BI007
 trap: false
+links: []
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Interviewers are checking coachability. The strongest version includes feedback 
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

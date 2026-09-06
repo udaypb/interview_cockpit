@@ -8,12 +8,13 @@ subtitle: "Fundamentals underneath, framework on top."
 glyph: 🏗️
 picture: "A building cutaway: foundations (CS), frame (distributed systems), rooms (storage), fittings (technologies), and a floor plan you present."
 acronym: "FDS-TPD — Fundamentals, Distributed, Storage, Tech, Patterns, Delivery"
-status: unset
 tags: [root]
 memory_technique: method-of-loci
 source: seed
 order: 0
+status: unset
 review_count: 0
+collapsed: false
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -31,3 +32,13 @@ Senior system design interviews are not won by knowing more technologies. They a
 1. Rooms 1 and 2 are the ones that decide senior vs staff. Do not skip them because they feel like theory — they are exactly where deep dives go.
 2. For every technology in Room 4, be able to say: what it is, the one thing it is uniquely good at, and when you would *not* use it.
 3. Room 6 is muscle memory. Rehearse the framework until the structure is automatic and your attention is free for the actual problem.
+
+## How To Use This Tab
+
+1. Rooms 1 and 2 are the ones that decide senior vs staff. Do not skip them because they feel like theory — they are exactly where deep dives go.
+2. For every technology in Room 4, be able to say: what it is, the one thing it is uniquely good at, and when you would *not* use it.
+3. Room 6 is muscle memory. Rehearse the framework until the structure is automatic and your attention is free for the actual problem.
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

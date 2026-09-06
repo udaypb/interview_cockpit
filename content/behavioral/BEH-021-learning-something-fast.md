@@ -7,13 +7,14 @@ label: Learning Something Fast
 subtitle: ""
 glyph: 📖
 picture: Dropped in a foreign city and reading the street signs by Tuesday.
-status: unset
 tags: [adaptability]
 memory_technique: dual-coding
 difficulty: medium
 source: BI010 / BI013 / BI011
 trap: false
+links: []
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Ramp speed is a direct predictor of value in a new role, which is exactly why it
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

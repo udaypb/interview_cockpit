@@ -7,13 +7,14 @@ label: Binary Search
 subtitle: ""
 glyph: ✂️
 picture: "Tearing a phone book in half, again and again, never reading a page you do not need."
-status: unset
 tags: [pattern, must-know, high-frequency]
 memory_technique: dual-coding
 difficulty: easy
 source: algomonster
 trap: false
+links: [DSA-012, DSA-013]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -49,4 +50,4 @@ Each comparison discards half the remaining candidates, giving O(log n). The req
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

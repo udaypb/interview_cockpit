@@ -7,13 +7,14 @@ label: A Real Failure You Owned
 subtitle: ""
 glyph: 💥
 picture: "A confession that ends with a changed process, not with a blamed teammate."
-status: unset
 tags: [failure, must-know, high-frequency]
 memory_technique: dual-coding
 difficulty: hard
 source: BI023 / BI015 / BI040
 trap: false
+links: [BEH-017, BEH-034, BEH-024]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -44,4 +45,4 @@ This tests self-awareness and whether you learn structurally or just apologise. 
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

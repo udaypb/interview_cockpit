@@ -99,6 +99,7 @@ function buildQueue(nodes, { limit = 60, ref = null } = {}) {
   for (const n of nodes) {
     const fm = n.data;
     if (fm.kind === 'root' || fm.kind === 'branch') continue;
+    if (fm.archived === true || fm.status_note === 'deprecated') continue;
     const d = dueIn(fm, now);
     if (d === null || d > 0) continue;
     const weight = { red: 1000, orange: 400, yellow: 120, green: 40 }[fm.status] || 0;
@@ -123,6 +124,7 @@ function stats(nodes) {
   for (const n of nodes) {
     const fm = n.data;
     if (fm.kind === 'root' || fm.kind === 'branch') continue;
+    if (fm.archived === true || fm.status_note === 'deprecated') continue;
     const tab = fm.tab;
     out[tab] = out[tab] || { total: 0, red: 0, orange: 0, yellow: 0, green: 0, unset: 0, due: 0 };
     out[tab].total++;

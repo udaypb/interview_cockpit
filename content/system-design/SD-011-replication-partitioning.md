@@ -7,13 +7,14 @@ label: Replication & Partitioning
 subtitle: ""
 glyph: 🧬
 picture: "Copies of a ledger in several branches, plus a rule for which branch owns which pages."
-status: unset
 tags: [fundamental, must-know]
 memory_technique: dual-coding
 difficulty: hard
 source: distributed-systems
 trap: false
+links: [SD-012, SD-050, SD-035]
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Leader-follower replication gives read scale with replication lag; multi-leader 
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

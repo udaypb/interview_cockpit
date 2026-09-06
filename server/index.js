@@ -89,10 +89,34 @@ function handleApi(req, res, url) {
   if (req.method === 'GET' && head === 'node' && arg) {
     const node = store.findNode(arg);
     if (!node) return fail(res, 404, 'unknown node');
+
+    // Resolve cross-links both ways so a link only has to be declared on one side.
+    const all = store.readAll();
+    const byId = new Map(all.map((n) => [String(n.data.id), n.data]));
+    const brief = (d) => ({
+      id: d.id, tab: d.tab, label: d.label, glyph: d.glyph || '',
+      status: d.status || 'unset', kind: d.kind || 'topic'
+    });
+    const outgoing = (Array.isArray(node.data.links) ? node.data.links : [])
+      .map((id) => byId.get(String(id))).filter(Boolean);
+    const incoming = all
+      .filter((n) => Array.isArray(n.data.links)
+        && n.data.links.map(String).includes(String(node.data.id))
+        && String(n.data.id) !== String(node.data.id))
+      .map((n) => n.data);
+    const seen = new Set();
+    const related = [...outgoing, ...incoming].filter((d) => {
+      const k = String(d.id);
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    }).map(brief);
+
     return ok(res, {
       data: node.data,
       body: node.body,
       file: path.relative(store.ROOT, node.file),
+      related,
       due: review.isDue(node.data),
       overdue_days: (() => { const d = review.dueIn(node.data); return d === null ? null : -d; })()
     });
@@ -163,6 +187,9 @@ function handleApi(req, res, url) {
       if (!d.parent) problems.orphans.push(d.id);
       else if (!ids.has(String(d.parent))) problems.badParent.push({ id: d.id, parent: d.parent });
       if (d.kind !== 'branch' && !/##\s+Memory Hooks/i.test(n.body)) problems.noHooks.push(d.id);
+      for (const l of (Array.isArray(d.links) ? d.links : [])) {
+        if (!ids.has(String(l))) (problems.badLinks = problems.badLinks || []).push({ id: d.id, link: l });
+      }
       if (d.status && d.status !== 'unset' && d.last_reviewed
           && review.daysBetween(d.last_reviewed, review.today()) > 30) {
         problems.stale.push({ id: d.id, last_reviewed: d.last_reviewed });

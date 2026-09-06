@@ -7,13 +7,14 @@ label: Indexing & Query Performance
 subtitle: ""
 glyph: 📇
 picture: "A card catalogue: without it, a librarian reads every book to find one word."
-status: unset
 tags: [fundamental, must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: [SD-034, SD-026, SD-017]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Indexes turn full scans into logarithmic lookups by maintaining a sorted or hash
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

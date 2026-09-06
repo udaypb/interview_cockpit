@@ -7,13 +7,14 @@ label: "Failure, Retries & Backpressure"
 subtitle: ""
 glyph: 🛑
 picture: "A dam with a spillway: when the flood comes you release pressure rather than burst."
-status: unset
 tags: [senior-signal, must-know]
 memory_technique: dual-coding
 difficulty: hard
 source: distributed-systems
 trap: false
+links: [SD-007, SD-054]
 order: 60
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ In distributed systems the interesting failures are partial and correlated. Time
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

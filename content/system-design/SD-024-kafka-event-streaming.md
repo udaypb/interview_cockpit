@@ -7,13 +7,14 @@ label: Kafka & Event Streaming
 subtitle: ""
 glyph: 🌊
 picture: "A conveyor of numbered crates that everyone can read at their own pace, and nobody removes."
-status: unset
 tags: [technology, high-frequency, must-know]
 memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
+links: [SD-032, SD-027, SD-035]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -45,4 +46,4 @@ Kafka decouples producers from consumers in time as well as space, absorbs burst
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

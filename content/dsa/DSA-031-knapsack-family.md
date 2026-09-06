@@ -7,13 +7,14 @@ label: Knapsack Family
 subtitle: ""
 glyph: 🎒
 picture: "A rucksack with a weight limit and a pile of loot: take it or leave it."
-status: unset
 tags: [pattern]
 memory_technique: dual-coding
 difficulty: hard
 source: algomonster
 trap: false
+links: []
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -44,4 +45,4 @@ State is (index, remaining capacity); transition is max(skip, take). Subset-sum,
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

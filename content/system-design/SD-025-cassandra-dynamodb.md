@@ -7,13 +7,14 @@ label: Cassandra & DynamoDB
 subtitle: ""
 glyph: 🗃️
 picture: "A warehouse with numbered aisles: instant if you know the aisle, hopeless if you must search every one."
-status: unset
 tags: [technology]
 memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
+links: []
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -45,4 +46,4 @@ These are horizontally scalable, high-availability stores built on consistent ha
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

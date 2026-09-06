@@ -1,0 +1,48 @@
+---
+id: DSA-048
+tab: dsa
+parent: DSA-015
+kind: topic
+label: Histogram & Rectangle Family
+subtitle: ""
+glyph: 🏙️
+picture: A city skyline where each building asks how far left and right it can stretch.
+tags: [pattern, trap]
+memory_technique: dual-coding
+difficulty: hard
+source: neetcode
+trap: false
+links: []
+order: 10
+status: unset
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Each bar is limited by the first shorter bar on each side** — which is exactly two monotonic-stack queries. Popping gives you both boundaries at once.
+
+## Core Idea
+
+When a bar is popped, the new top is its left boundary and the current index is its right boundary, so the maximal rectangle through that bar is computable in O(1) at pop time.
+
+## Recognition Signals
+
+- "largest rectangle in histogram"
+- "maximal rectangle" in a binary matrix
+- "trapping rain water" (stack variant)
+
+## Pitfalls
+
+- Forgetting the sentinel bar of height 0 that drains the stack at the end.
+
+## Practice
+
+- Largest Rectangle in Histogram
+- Maximal Rectangle
+- Trapping Rain Water
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

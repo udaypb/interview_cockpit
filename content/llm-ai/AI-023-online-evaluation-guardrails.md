@@ -7,13 +7,14 @@ label: Online Evaluation & Guardrails
 subtitle: ""
 glyph: 🛡️
 picture: A bouncer at the entrance and a supervisor watching the floor.
-status: unset
 tags: [senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: ai-engineering
 trap: false
+links: [AI-042, AI-028]
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Online you rely on implicit signals (thumbs, edits, retries, escalation rate), s
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -7,13 +7,14 @@ label: The Agent Loop & Tool Calling
 subtitle: ""
 glyph: 🔁
 picture: "A hamster wheel with a brake: think, act, observe — and a hard stop after N turns."
-status: unset
 tags: [must-know, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-engineering
 trap: false
+links: [AI-015, AI-039, AI-040, AI-017]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -44,4 +45,4 @@ Tool calling turns the model into a controller: it emits a structured call, your
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

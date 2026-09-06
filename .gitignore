@@ -3,3 +3,4 @@ node_modules/
 *.log
 .cache/
 .env
+_to_delete/

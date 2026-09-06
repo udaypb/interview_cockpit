@@ -7,13 +7,14 @@ label: Why Evals Are The Whole Game
 subtitle: ""
 glyph: 🥇
 picture: "A gym scale: without it, everyone believes their diet is working."
-status: unset
 tags: [must-know, senior-signal, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-engineering
 trap: false
+links: [AI-021, AI-022, AI-023]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Evaluation converts subjective quality into a number you can regress against. It
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

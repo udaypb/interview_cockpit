@@ -7,13 +7,14 @@ label: Going Beyond Scope
 subtitle: ""
 glyph: 🚀
 picture: A gap in the floor nobody else stepped over — you filled it in.
-status: unset
 tags: [ownership, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: BI022 / BI030 / BI038
 trap: false
+links: [BEH-009, BEH-023]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Ownership questions probe whether you optimise your assigned ticket or the actua
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

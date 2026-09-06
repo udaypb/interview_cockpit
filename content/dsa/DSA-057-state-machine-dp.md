@@ -1,0 +1,48 @@
+---
+id: DSA-057
+tab: dsa
+parent: DSA-030
+kind: topic
+label: State-Machine DP
+subtitle: ""
+glyph: 🚦
+picture: "A traffic light: you are always in exactly one state, and each day you may move."
+tags: [pattern]
+memory_technique: dual-coding
+difficulty: hard
+source: algomonster
+trap: false
+links: []
+order: 40
+status: unset
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Name the states out loud: holding / sold / cooling.** Then write one transition per arrow. Stock problems become mechanical the moment the states are named.
+
+## Core Idea
+
+When the constraint is about what you are allowed to do next given what you just did, the state is that mode, and the DP is a small set of interacting recurrences.
+
+## Recognition Signals
+
+- stock buy/sell with cooldown or fees
+- "at most k transactions"
+- paint house / no two adjacent
+
+## Pitfalls
+
+- Initialising the "holding" state to 0 rather than −infinity, allowing a free purchase.
+
+## Practice
+
+- Best Time to Buy and Sell Stock with Cooldown
+- Best Time to Buy and Sell Stock IV
+- House Robber II
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

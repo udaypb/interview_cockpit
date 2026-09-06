@@ -7,13 +7,14 @@ label: RAG Architecture End-to-End
 subtitle: ""
 glyph: 🔄
 picture: "Two loops: one offline that builds the library, one online that fetches from it."
-status: unset
 tags: [must-know, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-engineering
 trap: false
+links: [AI-010, AI-011, AI-012, AI-044]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ RAG grounds generation in retrieved evidence, giving freshness, citability and d
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

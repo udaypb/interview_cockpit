@@ -7,13 +7,14 @@ label: Short-Term vs Long-Term Trade-offs
 subtitle: ""
 glyph: ⏳
 picture: "A shortcut taken deliberately, written down, and paid back on schedule."
-status: unset
 tags: [judgement]
 memory_technique: dual-coding
 difficulty: medium
 source: BI005 / BI036
 trap: false
+links: []
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ This probes pragmatism versus perfectionism. The best answers show a conscious c
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -82,9 +82,11 @@ function findNode(id) {
  * no parent (or kind: root) is the trunk. Orphans are re-homed under the root so
  * a bad edit never makes a topic vanish from the map.
  */
-function buildTree(tabId) {
-  const nodes = readTab(tabId);
-  const byId = new Map(nodes.map((n) => [String(n.data.id), n]));
+function buildTree(tabId, { includeArchived = false } = {}) {
+  const all = readTab(tabId);
+  const nodes = includeArchived
+    ? all
+    : all.filter((n) => !(n.data.archived === true || n.data.status_note === 'deprecated'));
 
   const root = nodes.find((n) => n.data.kind === 'root')
     || nodes.find((n) => !n.data.parent)
@@ -104,6 +106,8 @@ function buildTree(tabId) {
     source: n.data.source || '',
     difficulty: n.data.difficulty || '',
     trap: n.data.trap === true,
+    archived: n.data.archived === true || n.data.status_note === 'deprecated',
+    links: Array.isArray(n.data.links) ? n.data.links.map(String) : [],
     collapsed: n.data.collapsed === true,
     order: Number(n.data.order) || 0,
     parent: n.data.parent ? String(n.data.parent) : null,
@@ -217,8 +221,28 @@ function updateNode(id, patch) {
   if (typeof patch.picture === 'string') data.picture = patch.picture.trim();
   if (typeof patch.collapsed === 'boolean') data.collapsed = patch.collapsed;
   if (typeof patch.parent === 'string' && patch.parent.trim()) data.parent = patch.parent.trim();
+  if (patch.order !== undefined && patch.order !== null && !Number.isNaN(Number(patch.order))) {
+    data.order = Number(patch.order);
+  }
+  if (Array.isArray(patch.links)) {
+    data.links = [...new Set(patch.links.map((x) => String(x).trim()).filter(Boolean))];
+  }
+  if (typeof patch.archived === 'boolean') {
+    data.archived = patch.archived;
+    if (patch.archived) data.next_review = null;   // archived topics leave the queue
+  }
 
   data.last_updated = review.today();
+
+  // Keep the filename in step with the label so the folder stays browsable.
+  const desired = fileFor(data.tab, data.id, data.label);
+  if (desired !== node.file && !fs.existsSync(desired)) {
+    writeNode(node, data, body);
+    try { fs.renameSync(node.file, desired); node = { ...node, file: desired, name: path.basename(desired) }; }
+    catch (err) { console.error(`[store] could not rename ${node.name}: ${err.message}`); }
+    return { ...node, data, body };
+  }
+
   writeNode(node, data, body);
   return { ...node, data, body };
 }

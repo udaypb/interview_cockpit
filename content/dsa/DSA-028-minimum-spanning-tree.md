@@ -7,13 +7,14 @@ label: Minimum Spanning Tree
 subtitle: ""
 glyph: 🌉
 picture: "Wiring every house with the least cable, and never closing a loop."
-status: unset
 tags: [pattern, rare]
 memory_technique: dual-coding
 difficulty: hard
 source: algomonster
 trap: false
+links: []
 order: 60
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ An MST connects all nodes with minimum total edge weight and no cycles. Both cla
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

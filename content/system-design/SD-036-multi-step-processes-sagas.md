@@ -7,13 +7,14 @@ label: Multi-Step Processes & Sagas
 subtitle: ""
 glyph: 🪜
 picture: A relay race where every runner also knows how to run backwards.
-status: unset
 tags: [pattern, senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
+links: [SD-033, SD-047]
 order: 60
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Long multi-service workflows are coordinated by orchestration (a central workflo
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

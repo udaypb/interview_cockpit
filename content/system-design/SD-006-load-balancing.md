@@ -7,13 +7,14 @@ label: Load Balancing
 subtitle: ""
 glyph: ⚖️
 picture: "A maître d' seating diners: round the tables, or to whoever has the fewest guests."
-status: unset
 tags: [fundamental]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: []
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ A load balancer is also your health-check and failure-isolation point. Health ch
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

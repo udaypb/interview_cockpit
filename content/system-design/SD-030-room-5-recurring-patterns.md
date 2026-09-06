@@ -8,13 +8,13 @@ subtitle: Push · Queue · Lock · Read · Write · Blob · Steps · Geo
 glyph: ♻️
 picture: "Eight pre-built room kits: recognise the room, drop in the kit."
 acronym: Push · Queue · Lock · Read · Write · Blob · Steps · Geo
-status: unset
 tags: [room]
 memory_technique: chunking
 source: seed
 order: 50
-review_count: 0
 walk_order: 5
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -40,4 +40,4 @@ This room groups 7 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

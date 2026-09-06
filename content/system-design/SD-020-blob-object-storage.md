@@ -7,13 +7,14 @@ label: Blob & Object Storage
 subtitle: ""
 glyph: 📦
 picture: "A loading bay: crates never come through the front office, they go straight to the warehouse."
-status: unset
 tags: [pattern]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: [SD-034, SD-007]
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Object stores are cheap, effectively unbounded, and serve well through a CDN, bu
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

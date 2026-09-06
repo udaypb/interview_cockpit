@@ -7,13 +7,14 @@ label: API Gateway & Service Mesh
 subtitle: ""
 glyph: 🚪
 picture: "The building's reception: checks ID, logs the visit, and turns people away politely."
-status: unset
 tags: [technology]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: []
 order: 60
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Centralising cross-cutting concerns at the edge keeps services focused, at the c
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

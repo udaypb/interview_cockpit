@@ -7,13 +7,14 @@ label: Intervals
 subtitle: ""
 glyph: 📏
 picture: "Sticky notes on a calendar; sort by start, then glue any two that touch."
-status: unset
 tags: [pattern]
 memory_technique: dual-coding
 difficulty: medium
 source: neetcode
 trap: false
+links: [DSA-012, DSA-033]
 order: 60
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -45,4 +46,4 @@ Sorting imposes the order that makes a single sweep sufficient: once sorted by s
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -7,13 +7,14 @@ label: "Latency, Streaming & TTFT"
 subtitle: ""
 glyph: ⏱️
 picture: A waiter who brings bread immediately so the wait for the main course feels short.
-status: unset
 tags: [must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-engineering
 trap: false
+links: [AI-029, AI-026]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Prefill (processing the prompt) is parallel and compute-bound; decode is sequent
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -7,13 +7,14 @@ label: Linked Lists
 subtitle: ""
 glyph: ⛓️
 picture: "A paper chain; you can only see the next link, and cutting one loses everything after it."
-status: unset
 tags: [fundamental, high-frequency]
 memory_technique: dual-coding
 difficulty: easy
 source: neetcode
 trap: false
+links: []
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -48,4 +49,4 @@ Linked lists trade O(1) random access for O(1) splice. Nearly every problem is p
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

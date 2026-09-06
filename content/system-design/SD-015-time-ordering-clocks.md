@@ -7,13 +7,14 @@ label: "Time, Ordering & Clocks"
 subtitle: ""
 glyph: ⏰
 picture: "Two wall clocks in different rooms that disagree, and a numbered logbook that does not."
-status: unset
 tags: [senior-signal, underrated]
 memory_technique: dual-coding
 difficulty: hard
 source: distributed-systems
 trap: false
+links: []
 order: 70
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Without a global clock, "happened before" is only knowable through causality tra
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

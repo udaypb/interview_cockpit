@@ -7,13 +7,14 @@ label: Observability & Tracing
 subtitle: ""
 glyph: 🔬
 picture: "A flight recorder capturing every prompt, tool call and token on the way down."
-status: unset
 tags: [senior-signal, underrated]
 memory_technique: dual-coding
 difficulty: hard
 source: ai-engineering
 trap: false
+links: [SD-042, AI-021]
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ AI observability extends distributed tracing with the model-specific payloads. O
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

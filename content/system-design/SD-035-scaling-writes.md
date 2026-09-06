@@ -7,13 +7,14 @@ label: Scaling Writes
 subtitle: ""
 glyph: ✍️
 picture: "Many tills instead of one, plus a habit of batching small purchases."
-status: unset
 tags: [pattern, must-know]
 memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
+links: [SD-011, SD-024]
 order: 50
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Writes cannot be cached away, so scaling them means either splitting the keyspac
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

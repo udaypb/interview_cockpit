@@ -7,13 +7,14 @@ label: Sorting & Custom Comparators
 subtitle: ""
 glyph: 🔤
 picture: A librarian who will sort by any rule you can state in one sentence.
-status: unset
 tags: [fundamental]
 memory_technique: dual-coding
 difficulty: easy
 source: foundations
 trap: false
+links: []
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -45,4 +46,4 @@ Comparison sorts bottom out at O(n log n); counting/radix sorts beat that by exp
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

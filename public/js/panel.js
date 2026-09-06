@@ -67,15 +67,25 @@
 
     if (isTopic || d.kind === 'branch') {
       parts.push(`<div class="section">
-        <h3>🏷️ Tags <span style="font-weight:600;text-transform:none;letter-spacing:0;color:#a9a9b0">— click to toggle, saves instantly</span></h3>
+        <h3>🏷️ Tags<span class="hint">Click to toggle — saves to the markdown file instantly.</span></h3>
         <div class="tagrow" id="tagRow">${tagsHtml(d.tags || [])}</div>
+      </div>`);
+    }
+
+    if (payload.related && payload.related.length) {
+      const chips = payload.related.map((r) => `<button class="linkchip" data-goto="${MD.esc(r.id)}" data-tab="${MD.esc(r.tab)}" type="button">
+          <span class="dot ${r.status}"></span>${r.glyph ? MD.esc(r.glyph) + ' ' : ''}${MD.esc(r.label)}
+        </button>`).join('');
+      parts.push(`<div class="section">
+        <h3>⇄ Connected Topics<span class="hint">Drawn as dashed edges on the map while this box is selected.</span></h3>
+        <div class="tagrow">${chips}</div>
       </div>`);
     }
 
     if (rest) parts.push(`<div class="section"><div class="md-body">${MD.render(rest)}</div></div>`);
 
     parts.push(`<div class="section">
-      <h3>✍️ My Notes <span style="font-weight:600;text-transform:none;letter-spacing:0;color:#a9a9b0">— your words beat the given ones</span></h3>
+      <h3>✍️ My Notes<span class="hint">Your wording beats the given wording — this saves into the markdown.</span></h3>
       <textarea class="notes" id="notesBox" placeholder="Explain it in your own words. Where did you get stuck?">${MD.esc(notes)}</textarea>
       <div class="savebar">
         <button class="mini-btn" id="saveNotes" type="button">Save to markdown</button>

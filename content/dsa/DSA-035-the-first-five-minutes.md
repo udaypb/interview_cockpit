@@ -7,13 +7,14 @@ label: The First Five Minutes
 subtitle: ""
 glyph: ⏱️
 picture: A pilot reading the pre-flight checklist out loud before touching a single switch.
-status: unset
 tags: [meta, must-know]
 memory_technique: dual-coding
 difficulty: easy
 source: execution
 trap: false
+links: []
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Interviewers grade signal, not just the final code. The opening is where you dem
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

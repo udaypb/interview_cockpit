@@ -8,13 +8,13 @@ subtitle: Latency · Cost · Trace · Fallback
 glyph: 🚀
 picture: "The 3am pager: latency budget, cost per request, and a trace that tells you what the model actually saw."
 acronym: Latency · Cost · Trace · Fallback
-status: unset
 tags: [room]
 memory_technique: isolation-effect
 source: seed
 order: 50
-review_count: 0
 walk_order: 5
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -37,4 +37,4 @@ This room groups 4 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

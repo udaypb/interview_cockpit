@@ -8,11 +8,11 @@ subtitle: "Retrieve by signal, not by project."
 glyph: 🎭
 picture: "A casting board: each slot is a signal, and you already know which story walks on stage."
 acronym: "OOCFA — Open, Ownership, Conflict, Failure, Ambiguity"
-status: unset
 tags: [root]
 memory_technique: method-of-loci
 source: seed
 order: 0
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -30,3 +30,11 @@ Behavioral rounds are a retrieval test under social pressure. The failure mode i
 ## Linked Story Bank
 
 Full STAR write-ups live in the knowledge brain at `udaypb-knowledge-brain/wiki/behavioral-interviews/`. The ids referenced here (BI###, STR###, WEAK###) are those pages.
+
+## Linked Story Bank
+
+Full STAR write-ups live in the knowledge brain at `udaypb-knowledge-brain/wiki/behavioral-interviews/`. The ids referenced here (BI###, STR###, WEAK###) are those pages.
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

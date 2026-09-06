@@ -7,13 +7,14 @@ label: Scaling Reads
 subtitle: ""
 glyph: 📖
 picture: "Ten photocopies of the popular book, and the most-borrowed one kept at the desk."
-status: unset
 tags: [pattern, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: [SD-019, SD-011]
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Reads scale by adding copies at successively wider layers. Each layer adds stale
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

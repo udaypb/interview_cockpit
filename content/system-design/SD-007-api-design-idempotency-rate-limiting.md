@@ -7,13 +7,14 @@ label: "API Design, Idempotency & Rate Limiting"
 subtitle: ""
 glyph: 🔌
 picture: "A ticket window with a numbered stub: hand the same stub twice, you still get one ticket."
-status: unset
 tags: [fundamental, must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: []
 order: 50
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Networks retry. Therefore any non-idempotent write is eventually executed more t
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -8,13 +8,13 @@ subtitle: Sorted? Contiguous? Seen-before?
 glyph: ➡️
 picture: "A conveyor belt: you may walk along it, but you may never walk back to the start."
 acronym: Sorted? Contiguous? Seen-before?
-status: unset
 tags: [room]
 memory_technique: chunking
 source: seed
 order: 10
-review_count: 0
 walk_order: 1
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -39,4 +39,4 @@ This room groups 6 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

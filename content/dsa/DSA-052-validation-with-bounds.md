@@ -1,0 +1,46 @@
+---
+id: DSA-052
+tab: dsa
+parent: DSA-019
+kind: topic
+label: Validation With Bounds
+subtitle: ""
+glyph: 🚧
+picture: "Every node handed a permitted range by its parent, not just a glance at its two children."
+tags: [pattern, trap]
+memory_technique: dual-coding
+difficulty: medium
+source: neetcode
+trap: true
+links: []
+order: 10
+status: unset
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Pass (min, max) down; do not compare only with the immediate children.** The local check passes on trees that are not BSTs — this is the single most common wrong answer in the whole tree family.
+
+## Core Idea
+
+The BST property is global: every node in a left subtree must be below the ancestor, not merely below its parent. Carrying bounds downward enforces the global invariant in one pass.
+
+## Recognition Signals
+
+- "validate BST"
+- "recover BST"
+
+## Pitfalls
+
+- Using int min/max as sentinels when node values can equal them — use null or long.
+
+## Practice
+
+- Validate Binary Search Tree
+- Recover Binary Search Tree
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

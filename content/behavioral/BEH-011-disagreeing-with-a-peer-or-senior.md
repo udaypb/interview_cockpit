@@ -7,13 +7,14 @@ label: Disagreeing With a Peer or Senior
 subtitle: ""
 glyph: 🗣️
 picture: "A whiteboard between two people, not a table with two sides."
-status: unset
 tags: [conflict, high-frequency, must-know]
 memory_technique: dual-coding
 difficulty: hard
 source: BI026 / BI041 / BI042
 trap: false
+links: [BEH-012, BEH-031, BEH-032]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -44,4 +45,4 @@ This is the highest-frequency behavioral question at senior level because it tes
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -7,13 +7,14 @@ label: Backtracking
 subtitle: ""
 glyph: 🚪
 picture: A maze where you chalk the path behind you and rub it out as you retreat.
-status: unset
 tags: [pattern, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: algomonster
 trap: false
+links: [DSA-030, DSA-018]
 order: 50
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -48,4 +49,4 @@ Backtracking is DFS over a decision tree, building a partial candidate and aband
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

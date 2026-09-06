@@ -7,13 +7,14 @@ label: Questions You Ask Them
 subtitle: ""
 glyph: ❔
 picture: "The last five minutes, where the candidate quietly becomes the interviewer."
-status: unset
 tags: [closing]
 memory_technique: dual-coding
 difficulty: easy
 source: framework
 trap: false
+links: []
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Your questions signal seniority and genuine interest, and this is the last impre
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

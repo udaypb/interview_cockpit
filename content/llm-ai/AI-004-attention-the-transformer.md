@@ -7,13 +7,14 @@ label: Attention & the Transformer
 subtitle: ""
 glyph: 👁️
 picture: Every word in the sentence looking at every other word and deciding who matters.
-status: unset
 tags: [fundamental, must-know]
 memory_technique: dual-coding
 difficulty: hard
 source: ai-fundamentals
 trap: false
+links: []
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Self-attention lets each position build a representation weighted by every other
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

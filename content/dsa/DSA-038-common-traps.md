@@ -7,13 +7,14 @@ label: Common Traps
 subtitle: ""
 glyph: ⚠️
 picture: "A red-flagged minefield map: the same six mines blow up the same candidates every week."
-status: unset
 tags: [trap, must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: execution
 trap: true
+links: [DSA-003, DSA-052, DSA-053]
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -40,4 +41,4 @@ The same small set of mistakes accounts for most failed on-sites. Making them vi
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

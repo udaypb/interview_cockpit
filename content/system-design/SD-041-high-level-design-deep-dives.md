@@ -7,13 +7,14 @@ label: High-Level Design & Deep Dives
 subtitle: ""
 glyph: 🔬
 picture: "A floor plan first, then a microscope on the two rooms most likely to leak."
-status: unset
 tags: [framework, senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
+links: [SD-039, SD-040]
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ The deep dive is where you demonstrate the fundamentals from Rooms 1-2. Choose c
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

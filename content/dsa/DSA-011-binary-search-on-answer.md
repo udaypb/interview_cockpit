@@ -7,13 +7,14 @@ label: Binary Search on Answer
 subtitle: ""
 glyph: 🎚️
 picture: "A dial you turn: too slow, too slow, too slow — just fast enough. Stop there."
-status: unset
 tags: [pattern, underrated]
 memory_technique: dual-coding
 difficulty: hard
 source: algomonster
 trap: false
+links: []
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -44,4 +45,4 @@ When a problem asks for the minimum/maximum value that satisfies a feasibility c
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

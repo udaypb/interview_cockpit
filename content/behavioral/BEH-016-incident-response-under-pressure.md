@@ -7,13 +7,14 @@ label: Incident Response Under Pressure
 subtitle: ""
 glyph: 🚨
 picture: "A pager at 3am and a calm, ordered sequence of moves."
-status: unset
 tags: [incident, senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: BI003 / BI016 / BI021 / BI035
 trap: false
+links: [BEH-015, BEH-036]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Incident stories carry ownership, technical depth and calm under pressure in one
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -7,13 +7,14 @@ label: MCP & Tool Interoperability
 subtitle: ""
 glyph: 🔌
 picture: A universal socket so any tool plugs into any model without a custom adapter.
-status: unset
 tags: [technology]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-engineering
 trap: false
+links: []
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ A protocol layer for tool exposure means capabilities become composable and inde
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -214,6 +214,11 @@
     el.techBtn.addEventListener('click', showTechniques);
     el.drawerClose.addEventListener('click', closeDrawer);
     el.scrim.addEventListener('click', closeDrawer);
+    document.getElementById('sideBody').addEventListener('click', (e) => {
+      const chip = e.target.closest('.linkchip[data-goto]');
+      if (chip) gotoNode(chip.getAttribute('data-tab'), chip.getAttribute('data-goto'));
+    });
+
     el.drawerBody.addEventListener('click', (e) => {
       const row = e.target.closest('[data-goto]');
       if (row) gotoNode(row.getAttribute('data-tab'), row.getAttribute('data-goto'));

@@ -166,6 +166,7 @@
     if (n.trap) pills.push('<span class="pill trap">TRAP</span>');
     if (n.difficulty) pills.push(`<span class="pill diff-${n.difficulty}">${n.difficulty}</span>`);
     if ((n.tags || []).includes('high-frequency')) pills.push('<span class="pill src">high-freq</span>');
+    if ((n.links || []).length) pills.push(`<span class="pill xlink-pill" title="cross-linked topics">⇄ ${n.links.length}</span>`);
 
     const dot = n.kind === 'topic'
       ? `<span class="dot ${n.status || 'unset'}" title="${n.status || 'untouched'}"></span>` : '';
@@ -265,7 +266,38 @@
         }
       }
     }
+    // Cross-links are drawn only for the selected node - drawing every one at once
+    // turns the map into spaghetti, and the relationship only matters in context.
+    if (state.activeId) {
+      const from = positions.get(state.activeId);
+      if (from) {
+        const partners = crossPartners(state.activeId);
+        for (const pid of partners) {
+          const to = positions.get(pid);
+          if (!to) continue;
+          const x1 = from.x + from.w / 2, y1 = from.y + from.h / 2;
+          const x2 = to.x + to.w / 2, y2 = to.y + to.h / 2;
+          const mx = (x1 + x2) / 2;
+          const bow = Math.min(140, Math.abs(y2 - y1) * 0.35 + 40);
+          paths.push(`<path class="xlink" d="M ${x1} ${y1} Q ${mx} ${Math.min(y1, y2) - bow} ${x2} ${y2}"/>`);
+        }
+      }
+    }
+
     el.links.innerHTML = paths.join('');
+  }
+
+  /** Ids cross-linked to `id`, in either direction. */
+  function crossPartners(id) {
+    const out = new Set();
+    const walk = (n) => {
+      if (n.id === id) (n.links || []).forEach((l) => out.add(String(l)));
+      else if ((n.links || []).map(String).includes(String(id))) out.add(n.id);
+      (n.children || []).forEach(walk);
+    };
+    if (state.root) walk(state.root);
+    out.delete(id);
+    return [...out];
   }
 
   /** The active node plus its ancestors and direct children - used to highlight the branch. */

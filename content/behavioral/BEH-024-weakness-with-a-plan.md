@@ -7,13 +7,14 @@ label: Weakness With a Plan
 subtitle: ""
 glyph: 🩹
 picture: "A crack you point at yourself, with the repair visibly already underway."
-status: unset
 tags: [self-knowledge, must-know]
 memory_technique: dual-coding
 difficulty: hard
 source: WEAK001-WEAK005 / BI007
 trap: false
+links: [BEH-017, BEH-038]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ This tests self-awareness and honesty. The mitigation is the actual answer — w
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

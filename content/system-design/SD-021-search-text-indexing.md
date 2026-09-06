@@ -7,13 +7,14 @@ label: Search & Text Indexing
 subtitle: ""
 glyph: 🔎
 picture: "A book index at the back: word → the pages it appears on."
-status: unset
 tags: [pattern]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: []
 order: 50
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Search engines pre-tokenise and invert documents so a query is a set intersectio
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

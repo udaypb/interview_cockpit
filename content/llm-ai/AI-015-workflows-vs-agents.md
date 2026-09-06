@@ -7,13 +7,14 @@ label: Workflows vs Agents
 subtitle: ""
 glyph: 🗺️
 picture: "A railway with fixed stations, next to an off-road vehicle that picks its own route."
-status: unset
 tags: [senior-signal, must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-engineering
 trap: false
+links: [SD-032, SD-036]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Prompt chaining, routing and parallelisation are predictable orchestration patte
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

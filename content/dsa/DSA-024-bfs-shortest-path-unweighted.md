@@ -7,13 +7,14 @@ label: BFS & Shortest Path (Unweighted)
 subtitle: ""
 glyph: 🌊
 picture: "Ink dropped in water: it reaches everything one ring at a time, so the first arrival is the shortest."
-status: unset
 tags: [pattern, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: neetcode
 trap: false
+links: [DSA-027, DSA-023, DSA-051]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -45,4 +46,4 @@ BFS explores in order of distance, so it answers "fewest steps" on unweighted gr
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

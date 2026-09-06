@@ -7,13 +7,14 @@ label: Testing & Self-Debugging
 subtitle: ""
 glyph: 🧪
 picture: "Walking your own code with a pencil, playing the role of the machine."
-status: unset
 tags: [meta]
 memory_technique: dual-coding
 difficulty: easy
 source: execution
 trap: false
+links: []
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Dry-running is where correctness is actually established in an interview, since 
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -8,13 +8,13 @@ subtitle: "Halve it, heap it, or stack it"
 glyph: 🔍
 picture: "A library where every shelf is sorted; you never read a shelf, you bisect it."
 acronym: "Halve it, heap it, or stack it"
-status: unset
 tags: [room]
 memory_technique: method-of-loci
 source: seed
 order: 20
-review_count: 0
 walk_order: 2
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -37,4 +37,4 @@ This room groups 4 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

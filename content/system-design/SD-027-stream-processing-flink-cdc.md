@@ -7,13 +7,14 @@ label: Stream Processing (Flink) & CDC
 subtitle: ""
 glyph: 🔁
 picture: "A machine on the conveyor that reshapes crates as they pass, and never stops the belt."
-status: unset
 tags: [technology, senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
+links: [SD-024, SD-021, SD-019]
 order: 50
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Stream processors maintain continuous stateful computations over unbounded data 
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

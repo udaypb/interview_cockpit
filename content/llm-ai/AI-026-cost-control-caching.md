@@ -7,13 +7,14 @@ label: Cost Control & Caching
 subtitle: ""
 glyph: 💰
 picture: "A meter that ticks on every token, and a shortcut that skips the meter entirely."
-status: unset
 tags: [must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-engineering
 trap: false
+links: [SD-019, AI-006]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Cost scales with tokens in × price plus tokens out × (higher) price, multiplie
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -7,13 +7,14 @@ label: "Processes, Threads & Concurrency"
 subtitle: ""
 glyph: 🧵
 picture: "One kitchen (process), several cooks (threads) sharing one set of knives — and fighting over them."
-status: unset
 tags: [fundamental, must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: cs-fundamentals
 trap: false
+links: []
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -44,4 +45,4 @@ Threads share heap memory, so coordination (locks, atomics, immutability) is req
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -8,13 +8,13 @@ subtitle: Visited set or infinite loop
 glyph: 🕸️
 picture: "A subway map: stations, tunnels, and a rule that you never re-ride a tunnel you already took."
 acronym: Visited set or infinite loop
-status: unset
 tags: [room]
 memory_technique: dual-coding
 source: seed
 order: 40
-review_count: 0
 walk_order: 4
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -39,4 +39,4 @@ This room groups 6 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

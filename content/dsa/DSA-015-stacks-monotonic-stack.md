@@ -7,13 +7,14 @@ label: Stacks & Monotonic Stack
 subtitle: ""
 glyph: 🥞
 picture: A stack of plates where you refuse to put a bigger plate on a smaller one — so you pop until you can.
-status: unset
 tags: [pattern, underrated]
 memory_technique: dual-coding
 difficulty: medium
 source: algomonster
 trap: false
+links: []
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -49,4 +50,4 @@ Keeping the stack sorted means each element is pushed once and popped once, so a
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

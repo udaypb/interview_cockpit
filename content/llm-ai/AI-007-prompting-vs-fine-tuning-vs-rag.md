@@ -7,13 +7,14 @@ label: Prompting vs Fine-tuning vs RAG
 subtitle: ""
 glyph: 🎛️
 picture: "Three knobs: tell it, teach it, or hand it the book."
-status: unset
 tags: [must-know, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-fundamentals
 trap: false
+links: []
 order: 50
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Order of escalation: prompt engineering (cheapest, fastest to iterate), retrieva
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

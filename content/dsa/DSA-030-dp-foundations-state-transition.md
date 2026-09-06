@@ -7,13 +7,14 @@ label: "DP Foundations: State & Transition"
 subtitle: ""
 glyph: 📓
 picture: "A notebook: the page number is the state, the sentence on it is the transition."
-status: unset
 tags: [pattern, must-know, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: algomonster
 trap: false
+links: [DSA-021, DSA-003]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -48,4 +49,4 @@ DP applies when a problem has optimal substructure (the best answer is built fro
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

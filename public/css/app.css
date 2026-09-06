@@ -213,3 +213,39 @@ button,input,select,textarea{font:inherit}
 
 /* Collapse toggle sitting on the connector rail for stacked nodes */
 .toggle.toggle-rail{left:14px;bottom:-11px;transform:none}
+
+/* ---- cross-links ---- */
+.links path.xlink{
+  stroke:rgba(125,95,255,.62);stroke-width:2;stroke-dasharray:5 5;fill:none;
+}
+.pill.xlink-pill{background:#f1edff;color:#6145c9}
+.linkchip{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--hair);border-radius:999px;padding:4px 10px 4px 8px;
+  font-size:11.5px;background:#fff;cursor:pointer;color:#424245;
+}
+.linkchip:hover{border-color:var(--purple);background:#faf8ff;color:#5a3fd6}
+
+/* ---- clearer section separation in the side panel ---- */
+.side-body .section{
+  margin-bottom:0;
+  padding:16px 0;
+  border-bottom:1px solid #e0e0e6;
+}
+.side-body .section:first-child{padding-top:2px}
+.side-body .section:last-of-type{border-bottom:none}
+.side-body .section h3{
+  font-size:10.5px;font-weight:800;color:#7c7c82;margin:0 0 10px;
+  display:block;              /* hint drops to its own line instead of crowding */
+}
+.side-body .section h3 .hint{
+  display:block;margin-top:3px;
+  font-weight:500;text-transform:none;letter-spacing:0;color:#a9a9b0;font-size:10.5px;
+}
+/* Body prose is one section, so its own H2s get the dividers instead */
+.side-body .md-body h2{
+  margin-top:20px;padding-top:16px;border-top:1px solid #e0e0e6;
+}
+.side-body .md-body h2:first-child{margin-top:0;padding-top:0;border-top:none}
+.drawer-body .qrow + .qrow{margin-top:6px}
+.drawer-body .tech-item{margin-bottom:10px}

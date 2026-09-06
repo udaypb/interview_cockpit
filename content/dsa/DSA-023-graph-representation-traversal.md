@@ -7,13 +7,14 @@ label: Graph Representation & Traversal
 subtitle: ""
 glyph: 🗺️
 picture: "An address book of stations, each listing only its direct neighbours."
-status: unset
 tags: [fundamental, must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: neetcode
 trap: false
+links: []
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -45,4 +46,4 @@ Every graph algorithm is a traversal plus bookkeeping. The visited set is not an
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -7,13 +7,14 @@ label: Dealing With Contention
 subtitle: ""
 glyph: 🎟️
 picture: "One concert seat, ten hands reaching — exactly one must close on it."
-status: unset
 tags: [pattern, must-know]
 memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
+links: [SD-026, SD-052]
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Contention is resolved either by serialising access (locks, single-partition own
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -7,13 +7,14 @@ label: Managing Long-Running Tasks
 subtitle: ""
 glyph: ⏳
 picture: "A cloakroom ticket: you get the stub immediately, the coat is fetched later."
-status: unset
 tags: [pattern, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: [SD-024, SD-065]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Decoupling request acceptance from execution via a queue and worker pool keeps t
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

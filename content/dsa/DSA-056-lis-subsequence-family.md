@@ -1,0 +1,48 @@
+---
+id: DSA-056
+tab: dsa
+parent: DSA-030
+kind: topic
+label: LIS & Subsequence Family
+subtitle: ""
+glyph: 📶
+picture: Building the longest rising staircase from scattered blocks.
+tags: [pattern]
+memory_technique: dual-coding
+difficulty: hard
+source: neetcode
+trap: false
+links: []
+order: 30
+status: unset
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **O(n²) DP is "best ending at i"; the O(n log n) trick is patience sorting** — keep the smallest possible tail for each length and binary search it.
+
+## Core Idea
+
+Subsequence problems allow skipping, so the state is an index plus what you have committed to. Longest Increasing Subsequence is the canonical form, and its tails array is why binary search appears in a DP problem.
+
+## Recognition Signals
+
+- "longest increasing subsequence"
+- "russian doll envelopes"
+- "number of LIS"
+
+## Pitfalls
+
+- Confusing subsequence with substring — the latter is contiguous and usually a window.
+
+## Practice
+
+- Longest Increasing Subsequence
+- Russian Doll Envelopes
+- Longest String Chain
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

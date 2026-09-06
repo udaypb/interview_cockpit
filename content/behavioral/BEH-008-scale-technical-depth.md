@@ -7,13 +7,14 @@ label: Scale & Technical Depth
 subtitle: ""
 glyph: 📈
 picture: "A graph that goes up and to the right, with your fingerprints on the inflection."
-status: unset
 tags: [depth, senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: BI014 / BI029 / BI032
 trap: false
+links: [BEH-030, BEH-016]
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Senior loops want evidence you have operated something real and hit real limits.
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

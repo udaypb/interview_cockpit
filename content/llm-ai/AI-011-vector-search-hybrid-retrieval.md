@@ -7,13 +7,14 @@ label: Vector Search & Hybrid Retrieval
 subtitle: ""
 glyph: 🧭
 picture: "Two search dogs: one follows meaning, one follows the exact scent of the word."
-status: unset
 tags: [must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-engineering
 trap: false
+links: [AI-003, AI-037, SD-021]
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Dense retrieval matches meaning through embedding proximity; sparse/BM25 matches
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

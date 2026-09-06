@@ -7,13 +7,14 @@ label: ZooKeeper / etcd
 subtitle: ""
 glyph: 🐘
 picture: The building's notice board that everyone trusts because only a majority can change it.
-status: unset
 tags: [technology, rare]
 memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
+links: []
 order: 70
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ These are consensus-backed key-value stores. They are for control-plane state, d
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

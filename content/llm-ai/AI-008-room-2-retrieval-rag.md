@@ -8,13 +8,13 @@ subtitle: Chunk · Embed · Search · Rerank · Cite
 glyph: 📚
 picture: A librarian who fetches three relevant pages before you are allowed to answer.
 acronym: Chunk · Embed · Search · Rerank · Cite
-status: unset
 tags: [room]
 memory_technique: story-linking
 source: seed
 order: 20
-review_count: 0
 walk_order: 2
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -37,4 +37,4 @@ This room groups 4 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

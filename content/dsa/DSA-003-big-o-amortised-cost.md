@@ -7,13 +7,14 @@ label: Big-O & Amortised Cost
 subtitle: ""
 glyph: 📈
 picture: "A price tag on every line of code; the loop multiplies the tag, the hash lookup is free."
-status: unset
 tags: [complexity, must-know]
 memory_technique: dual-coding
 difficulty: easy
 source: foundations
 trap: false
+links: []
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Complexity is a statement about growth rate as input grows without bound, not ab
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

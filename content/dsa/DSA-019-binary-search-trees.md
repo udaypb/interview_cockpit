@@ -7,13 +7,14 @@ label: Binary Search Trees
 subtitle: ""
 glyph: 🎋
 picture: "A tree where every left branch whispers \"smaller\" and every right branch \"bigger\"."
-status: unset
 tags: [fundamental]
 memory_technique: dual-coding
 difficulty: medium
 source: neetcode
 trap: false
+links: []
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -47,4 +48,4 @@ The BST invariant makes search O(height). Balanced that is O(log n); degenerate 
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

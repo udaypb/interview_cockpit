@@ -8,13 +8,13 @@ subtitle: Clarify · Plan · Narrate · Test
 glyph: 🎙️
 picture: "A glass box: the interviewer scores what you say, not what you think."
 acronym: Clarify · Plan · Narrate · Test
-status: unset
 tags: [room]
 memory_technique: feynman
 source: seed
 order: 60
-review_count: 0
 walk_order: 6
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -37,4 +37,4 @@ This room groups 4 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

@@ -7,13 +7,14 @@ label: "Networking: DNS → TCP → TLS → HTTP"
 subtitle: ""
 glyph: 🌐
 picture: "A parcel: address lookup, handshake at the door, sealed envelope, then the letter inside."
-status: unset
 tags: [fundamental, must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: []
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Almost all latency in a distributed system is round trips multiplied by distance
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

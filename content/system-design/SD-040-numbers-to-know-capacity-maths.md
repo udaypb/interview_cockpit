@@ -7,13 +7,14 @@ label: Numbers To Know & Capacity Maths
 subtitle: ""
 glyph: 🔢
 picture: "A cheat card in your pocket: memory nanoseconds, disk milliseconds, ocean hundreds of milliseconds."
-status: unset
 tags: [framework, must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: []
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Back-of-envelope maths turns hand-waving into engineering. Storage per record ×
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

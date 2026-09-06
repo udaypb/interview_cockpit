@@ -7,13 +7,14 @@ label: Context Window & Context Engineering
 subtitle: ""
 glyph: 📜
 picture: "A desk with limited surface: everything you put on it competes for space and attention."
-status: unset
 tags: [must-know, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-fundamentals
 trap: false
+links: [AI-010, AI-046, AI-016]
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Context engineering is the discipline of deciding what the model sees: instructi
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

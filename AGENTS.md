@@ -30,16 +30,21 @@ You will usually be asked to do one of these:
    `interval_days`, the `## My Notes` section, and the `## Review Log` table.
    Rewriting any of these destroys their spaced-repetition schedule.
 2. **Never delete a file** unless explicitly told to. To retire a node, set
-   `status_note: deprecated` in front matter and re-parent it, or tell the user.
+   `archived: true` in front matter — it disappears from the map, the stats and
+   the review queue, but the file and its history survive.
 3. **`id` must be unique within a tab and must never change** once created —
    `parent` fields reference it.
 4. **Every node needs `## Memory Hooks`.** A node without hooks is a flashcard, not
    a memory aid, and the whole system is built on hooks.
 5. **Respect the chunking limit** — if a branch would exceed ~7 direct children,
    split it into two branches instead. Working memory is the constraint being
-   designed around.
-6. **Write hooks, not summaries.** See the quality bar below.
-7. After a batch of changes, run `npm run lint:content` and fix what it reports.
+   designed around. Depth is unlimited: prefer nesting a sub-topic under its
+   parent topic over widening a room.
+6. **Cross-link generously, but only where the connection is load-bearing.** Two to
+   four links per topic. `links` is directionless in the UI — declaring it on one
+   side shows it on both — so do not declare it twice.
+7. **Write hooks, not summaries.** See the quality bar below.
+8. After a batch of changes, run `npm run lint:content` and fix what it reports.
 
 ---
 
@@ -77,6 +82,8 @@ memory_technique: dual-coding   # id from scripts/seed-data/memory-techniques.js
 difficulty: medium              # easy | medium | hard
 source: neetcode                # where this came from - shown as a pill
 trap: false                     # true renders the box with a red hazard style
+archived: false                 # true hides it from the map, stats and review queue
+links: [SD-019, SD-041]         # cross-links to related topics, any tab
 order: 40                       # sort order among siblings (steps of 10)
 collapsed: false                # UI state, written by the app
 walk_order: 1                   # branches only: position in the memory-palace walk
@@ -165,7 +172,51 @@ in a `## Resources` section.
 
 ```bash
 npm start              # serve at http://localhost:4173
-npm run seed           # create any missing seed files (never overwrites)
+npm run seed           # create missing + merge content updates (safe, default)
+npm run seed:create    # only create missing files, change nothing else
 npm run reseed         # DESTRUCTIVE - rewrites seed files, wiping marks
-npm run lint:content   # orphans, bad parents, missing hooks, stale topics
+npm run lint:content   # orphans, bad parents, bad links, missing hooks, oversized branches
 ```
+
+---
+
+## Two ways to add content
+
+**1. Write the markdown directly** (best for one-off additions). Drop a file into
+`content/<tab>/`, reload the page. Nothing else needed.
+
+**2. Extend the seed data** (best for research batches, and it is reproducible).
+Each tab has an optional expansion module `scripts/seed-data/<tab>-deep.js`:
+
+```js
+module.exports = {
+  // new sub-topics, keyed by the EXACT label of the parent topic
+  children: {
+    'Caching Strategies': [
+      { label: 'Write-Behind Caching', glyph: '🖊️', difficulty: 'hard',
+        source: 'hellointerview', tags: ['pattern'],
+        picture: 'A note scribbled now and filed properly later.',
+        hooks: ['**...**'], core: '...', signals: ['...'], pitfalls: ['...'], practice: ['...'] }
+    ]
+  },
+  // cross-links, declared by label in either direction (one side is enough)
+  links: {
+    'Caching Strategies': ['Scaling Reads', 'Redis']
+  }
+};
+```
+
+Then `npm run seed`. **ids are stable**: existing nodes are matched by (tab, label)
+and keep the id they already have, so inserting sub-topics anywhere never
+renumbers anything and never orphans a mark.
+
+### What `npm run seed` does to an EXISTING file
+
+Refreshed from seed data: `parent, kind, glyph, picture, acronym, difficulty,
+source, trap, order, memory_technique, links, walk_order, subtitle` and the
+sections `Memory Hooks, Core Idea, Recognition Signals, Pitfalls, Practice, Contents`.
+
+Never touched: `status, last_reviewed, next_review, review_count, review_streak,
+interval_days, tags, collapsed, archived, created`, the `## My Notes` and
+`## Review Log` sections, **and any section heading the seeder does not own** —
+so an agent can add `## Resources` or `## Production Example` and reseeding keeps it.

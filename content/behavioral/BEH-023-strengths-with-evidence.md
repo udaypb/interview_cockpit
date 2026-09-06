@@ -7,13 +7,14 @@ label: Strengths With Evidence
 subtitle: ""
 glyph: 💪
 picture: "Two claims, each with a receipt stapled to it."
-status: unset
 tags: [self-knowledge]
 memory_technique: dual-coding
 difficulty: medium
 source: STR001-STR006 / BI006
 trap: false
+links: [BEH-007, BEH-008]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -41,4 +42,4 @@ Strength answers are only credible when instantly backed by evidence. Choose str
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

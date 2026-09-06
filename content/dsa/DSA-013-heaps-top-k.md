@@ -7,13 +7,14 @@ label: Heaps & Top-K
 subtitle: ""
 glyph: ⛰️
 picture: A small trolley that only ever holds the best K books; a worse one falls off the back.
-status: unset
 tags: [pattern, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: neetcode
 trap: false
+links: [DSA-012]
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -47,4 +48,4 @@ A binary heap maintains the min (or max) at the root with O(log n) inserts and r
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

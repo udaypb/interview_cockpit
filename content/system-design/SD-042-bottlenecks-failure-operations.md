@@ -7,13 +7,14 @@ label: "Bottlenecks, Failure & Operations"
 subtitle: ""
 glyph: 🚨
 picture: "The fire plan on the back of the door: what breaks, how you see it, what you do."
-status: unset
 tags: [framework, senior-signal, underrated]
 memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
+links: [SD-014, SD-006]
 order: 40
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Availability comes from redundancy plus graceful degradation plus fast detection
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

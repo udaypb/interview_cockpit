@@ -8,13 +8,13 @@ subtitle: CAP · Consistency · Consensus · Clocks
 glyph: 🕸️
 picture: "A frame of steel beams: the building only stands because of how the joints handle movement."
 acronym: CAP · Consistency · Consensus · Clocks
-status: unset
 tags: [room]
 memory_technique: elaborative-interrogation
 source: seed
 order: 20
-review_count: 0
 walk_order: 2
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -40,4 +40,4 @@ This room groups 7 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

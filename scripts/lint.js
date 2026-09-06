@@ -5,7 +5,7 @@ const review = require('../server/review');
 
 const all = store.readAll();
 const ids = new Set(all.map((n) => String(n.data.id)));
-const problems = { orphans: [], badParent: [], noHooks: [], dupes: [], oversized: [], stale: [] };
+const problems = { orphans: [], badParent: [], badLinks: [], noHooks: [], dupes: [], oversized: [], stale: [] };
 const seen = new Map();
 const childCount = new Map();
 
@@ -23,6 +23,9 @@ for (const n of all) {
   if (d.kind !== 'branch' && d.kind !== 'root' && !/##\s+Memory Hooks/i.test(n.body)) {
     problems.noHooks.push(`${d.id} ${d.label}`);
   }
+  for (const link of (Array.isArray(d.links) ? d.links : [])) {
+    if (!ids.has(String(link))) problems.badLinks.push(`${d.id} → unknown link ${link}`);
+  }
   if (d.status && d.status !== 'unset' && d.last_reviewed &&
       review.daysBetween(d.last_reviewed, review.today()) > 30) {
     problems.stale.push(`${d.id} ${d.label} (last seen ${d.last_reviewed})`);
@@ -39,6 +42,7 @@ for (const [pid, count] of childCount) {
 const labels = {
   orphans: 'Nodes with no parent',
   badParent: 'Nodes pointing at a missing parent',
+  badLinks: 'Cross-links pointing at a missing id',
   noHooks: 'Topics missing ## Memory Hooks',
   dupes: 'Duplicate ids',
   oversized: 'Branches over the chunking limit',

@@ -7,13 +7,14 @@ label: Complexity Narration & Trade-offs
 subtitle: ""
 glyph: ⚖️
 picture: Two price tags held up side by side before you pick a lane.
-status: unset
 tags: [meta]
 memory_technique: dual-coding
 difficulty: easy
 source: execution
 trap: false
+links: []
 order: 20
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -40,4 +41,4 @@ Naming a baseline and then improving it demonstrates deliberate engineering rath
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

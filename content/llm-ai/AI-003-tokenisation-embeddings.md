@@ -7,13 +7,14 @@ label: Tokenisation & Embeddings
 subtitle: ""
 glyph: 🔤
 picture: "A shredder that cuts words into familiar scraps, then files each scrap by meaning."
-status: unset
 tags: [fundamental, must-know]
 memory_technique: dual-coding
 difficulty: medium
 source: ai-fundamentals
 trap: false
+links: []
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -44,4 +45,4 @@ Subword tokenisation (BPE and friends) balances vocabulary size against sequence
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

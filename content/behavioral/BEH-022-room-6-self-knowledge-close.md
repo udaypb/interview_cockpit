@@ -8,13 +8,13 @@ subtitle: Strengths · Weakness · Questions
 glyph: 🪞
 picture: "A mirror you have already looked into, so nothing in it surprises you on the day."
 acronym: Strengths · Weakness · Questions
-status: unset
 tags: [room]
 memory_technique: active-recall
 source: seed
 order: 60
-review_count: 0
 walk_order: 6
+status: unset
+review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
 ---
@@ -36,4 +36,4 @@ This room groups 3 topics. Chunking works because working memory holds only a ha
 
 ## My Notes
 
-_(empty)_
+_(empty — write your own explanation here; the generation effect is real)_

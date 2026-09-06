@@ -7,13 +7,14 @@ label: Memory & State
 subtitle: ""
 glyph: 🧠
 picture: "A notebook the worker carries: a scratch page for today, a filed section for what matters."
-status: unset
 tags: [senior-signal]
 memory_technique: dual-coding
 difficulty: hard
 source: ai-engineering
 trap: false
+links: [AI-032, AI-009]
 order: 30
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -42,4 +43,4 @@ Working state lives in the context window and must be compacted (summarise, prun
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_

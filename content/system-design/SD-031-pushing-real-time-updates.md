@@ -7,13 +7,14 @@ label: Pushing Real-Time Updates
 subtitle: ""
 glyph: 📲
 picture: "A loudspeaker in every room, wired back to one control desk."
-status: unset
 tags: [pattern, high-frequency]
 memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
+links: [SD-005, SD-023]
 order: 10
+status: unset
 review_count: 0
 created: 2026-09-06
 last_updated: 2026-09-06
@@ -43,4 +44,4 @@ Client pulls (polling) are simple and wasteful; server pushes (SSE/WebSocket) ar
 
 ## My Notes
 
-_(empty - write your own explanation here; the generation effect is real)_
+_(empty — write your own explanation here; the generation effect is real)_
