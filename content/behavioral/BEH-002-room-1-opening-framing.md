@@ -1,0 +1,39 @@
+---
+id: BEH-002
+tab: behavioral
+parent: BEH-001
+kind: branch
+label: Room 1 · Opening & Framing
+subtitle: Now · Then · Why you
+glyph: 🎬
+picture: "The first ninety seconds: the frame everything else hangs on."
+acronym: Now · Then · Why you
+status: unset
+tags: [room]
+memory_technique: story-linking
+source: seed
+order: 10
+review_count: 0
+walk_order: 1
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Acronym** — Now · Then · Why you
+- **Picture** — The first ninety seconds: the frame everything else hangs on.
+- **Walk the room** — You say where you are now, the arc that got you here, and why this role is the obvious next step.
+
+## Core Idea
+
+This room groups 3 topics. Chunking works because working memory holds only a handful of slots — one room is one slot.
+
+## Contents
+
+- "Tell Me About Yourself"
+- Story Bank & Ranking
+- STAR Under Pressure
+
+## My Notes
+
+_(empty)_

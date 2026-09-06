@@ -1,0 +1,45 @@
+---
+id: BEH-020
+tab: behavioral
+parent: BEH-018
+kind: topic
+label: Short-Term vs Long-Term Trade-offs
+subtitle: ""
+glyph: ⏳
+picture: "A shortcut taken deliberately, written down, and paid back on schedule."
+status: unset
+tags: [judgement]
+memory_technique: dual-coding
+difficulty: medium
+source: BI005 / BI036
+trap: false
+order: 20
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Deliberate debt with a written payback plan is engineering. Undocumented shortcuts are just debt.** Say which one yours was.
+
+## Core Idea
+
+This probes pragmatism versus perfectionism. The best answers show a conscious choice with an explicit revisit trigger, not an accidental one rationalised later.
+
+## Recognition Signals
+
+- "technical debt"
+- "ship fast vs build right"
+- "pressure to cut corners"
+
+## Pitfalls
+
+- Painting yourself as always choosing the pure engineering answer — that reads as impractical.
+
+## Practice
+
+- Name the debt, the payback trigger, and whether you actually paid it.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

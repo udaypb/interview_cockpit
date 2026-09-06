@@ -1,0 +1,45 @@
+---
+id: AI-009
+tab: llm-ai
+parent: AI-008
+kind: topic
+label: RAG Architecture End-to-End
+subtitle: ""
+glyph: 🔄
+picture: "Two loops: one offline that builds the library, one online that fetches from it."
+status: unset
+tags: [must-know, high-frequency]
+memory_technique: dual-coding
+difficulty: medium
+source: ai-engineering
+trap: false
+order: 10
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Two pipelines, not one** — an offline ingestion pipeline (load, chunk, embed, index) and an online query pipeline (embed query, retrieve, rerank, generate). Candidates who only describe the online half get marked down.
+
+## Core Idea
+
+RAG grounds generation in retrieved evidence, giving freshness, citability and domain knowledge without retraining. Quality is dominated by retrieval quality — if the right chunk is not retrieved, no amount of prompting saves the answer.
+
+## Recognition Signals
+
+- "chatbot over our docs"
+- "reduce hallucination"
+- any knowledge-grounded assistant
+
+## Pitfalls
+
+- Debugging generation when the actual failure is retrieval — always measure retrieval recall separately.
+
+## Practice
+
+- Draw both pipelines and mark where you would measure quality in each.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

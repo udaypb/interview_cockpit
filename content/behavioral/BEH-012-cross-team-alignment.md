@@ -1,0 +1,44 @@
+---
+id: BEH-012
+tab: behavioral
+parent: BEH-010
+kind: topic
+label: Cross-Team Alignment
+subtitle: ""
+glyph: 🤝
+picture: "Three teams with three roadmaps, and one shared document that finally made them one."
+status: unset
+tags: [influence, senior-signal]
+memory_technique: dual-coding
+difficulty: hard
+source: BI018 / BI028 / BI037
+trap: false
+order: 20
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Influence without authority is the senior signal.** How did you get people who do not report to you to change their plan?
+
+## Core Idea
+
+Cross-team work is where senior engineering time actually goes. The mechanism matters: a written proposal, a demo, a shared metric, a migration path that made saying yes cheap.
+
+## Recognition Signals
+
+- "aligned multiple teams"
+- "drove a decision across orgs"
+
+## Pitfalls
+
+- Escalating to a manager as the primary mechanism.
+
+## Practice
+
+- Name the specific artefact (doc, demo, prototype) that moved the decision.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

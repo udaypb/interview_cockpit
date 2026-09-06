@@ -1,0 +1,45 @@
+---
+id: BEH-016
+tab: behavioral
+parent: BEH-014
+kind: topic
+label: Incident Response Under Pressure
+subtitle: ""
+glyph: 🚨
+picture: "A pager at 3am and a calm, ordered sequence of moves."
+status: unset
+tags: [incident, senior-signal]
+memory_technique: dual-coding
+difficulty: hard
+source: BI003 / BI016 / BI021 / BI035
+trap: false
+order: 20
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Mitigate first, root-cause second.** Stopping user pain before understanding the cause is the correct instinct and many candidates get this backwards in the retelling.
+
+## Core Idea
+
+Incident stories carry ownership, technical depth and calm under pressure in one package — which is why they are usually the highest-leverage stories in the bank.
+
+## Recognition Signals
+
+- "a time you handled a crisis"
+- "debugged something difficult"
+- "under pressure"
+
+## Pitfalls
+
+- Jumping to the clever root cause and skipping how you stopped the bleeding.
+
+## Practice
+
+- Structure it: detection → mitigation → root cause → prevention. Four beats.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

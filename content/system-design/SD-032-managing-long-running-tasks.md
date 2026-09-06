@@ -1,0 +1,46 @@
+---
+id: SD-032
+tab: system-design
+parent: SD-030
+kind: topic
+label: Managing Long-Running Tasks
+subtitle: ""
+glyph: ⏳
+picture: "A cloakroom ticket: you get the stub immediately, the coat is fetched later."
+status: unset
+tags: [pattern, high-frequency]
+memory_technique: dual-coding
+difficulty: medium
+source: hellointerview
+trap: false
+order: 20
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Accept, enqueue, return an id, poll or push the result.** Never hold an HTTP connection open for a minute-long job.
+
+## Core Idea
+
+Decoupling request acceptance from execution via a queue and worker pool keeps the API responsive, gives you retry and backpressure, and lets you scale workers independently.
+
+## Recognition Signals
+
+- video encoding
+- report generation
+- bulk import
+- image processing
+
+## Pitfalls
+
+- No dead-letter queue, so poison messages retry forever.
+
+## Practice
+
+- Design a video upload-to-playable pipeline with status visible to the user throughout.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

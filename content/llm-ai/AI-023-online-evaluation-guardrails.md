@@ -1,0 +1,45 @@
+---
+id: AI-023
+tab: llm-ai
+parent: AI-019
+kind: topic
+label: Online Evaluation & Guardrails
+subtitle: ""
+glyph: 🛡️
+picture: A bouncer at the entrance and a supervisor watching the floor.
+status: unset
+tags: [senior-signal]
+memory_technique: dual-coding
+difficulty: hard
+source: ai-engineering
+trap: false
+order: 40
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Input guardrails catch injection and abuse; output guardrails catch PII, unsafe content and malformed structure.** Both, plus a human path for the tail.
+
+## Core Idea
+
+Online you rely on implicit signals (thumbs, edits, retries, escalation rate), shadow deployments and canaries. Guardrails are deterministic checks around a probabilistic core — schema validation, allowlists, and blocking policies that never depend on the model behaving.
+
+## Recognition Signals
+
+- production rollout
+- safety questions
+- "what if it says something wrong"
+
+## Pitfalls
+
+- Relying on the model to police itself with no deterministic layer.
+
+## Practice
+
+- List the guardrails for an agent that can send customer emails.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

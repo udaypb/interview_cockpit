@@ -1,0 +1,51 @@
+---
+id: DSA-017
+tab: dsa
+parent: DSA-016
+kind: topic
+label: Linked Lists
+subtitle: ""
+glyph: ⛓️
+picture: "A paper chain; you can only see the next link, and cutting one loses everything after it."
+status: unset
+tags: [fundamental, high-frequency]
+memory_technique: dual-coding
+difficulty: easy
+source: neetcode
+trap: false
+order: 10
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Dummy head kills edge cases** — allocate a fake node in front, and deleting or inserting at the head stops being a special case. Free correctness.
+- **Fast & slow pointers** — one hops two, one hops one. Meets in a cycle, lands on the middle, or finds the n-th from the end in one pass.
+
+## Core Idea
+
+Linked lists trade O(1) random access for O(1) splice. Nearly every problem is pointer bookkeeping: hold the previous node, or you cannot rewire anything.
+
+## Recognition Signals
+
+- "reverse"/"reorder"/"detect cycle"
+- "middle of the list"
+- merge two sorted lists
+
+## Pitfalls
+
+- Losing the rest of the list by reassigning `next` before saving it.
+- Not handling a null head or a single-node list.
+
+## Practice
+
+- Reverse Linked List
+- Linked List Cycle
+- Merge Two Sorted Lists
+- Remove Nth Node From End
+- LRU Cache
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

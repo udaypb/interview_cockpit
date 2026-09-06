@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Cockpit</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="title">
+      <h1 id="tabTitle">Interview Cockpit</h1>
+      <p id="tabBlurb">Markdown-backed mind maps with memory hooks and a spaced-repetition queue.</p>
+    </div>
+    <div class="controls">
+      <input id="search" class="search" type="search" placeholder="Search topics, hooks, tags…">
+      <select id="statusFilter" class="select" aria-label="Filter by status">
+        <option value="all">All marks</option>
+        <option value="due">⏰ Due for review</option>
+        <option value="red">🔴 Blank</option>
+        <option value="orange">🟠 Shaky</option>
+        <option value="yellow">🟡 Warm</option>
+        <option value="green">🟢 Cold-teachable</option>
+        <option value="unset">⚪ Untouched</option>
+      </select>
+      <div class="zoomgroup">
+        <button id="zoomOut" class="btn" type="button" title="Zoom out">−</button>
+        <button id="zoomIn" class="btn" type="button" title="Zoom in">+</button>
+        <button id="fitBtn" class="btn" type="button" title="Fit to screen">Fit</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-strip" id="tabStrip">
+    <div class="strip-right">
+      <button id="expandBtn" class="btn" type="button" title="Expand or collapse every branch">Collapse all</button>
+      <button id="drillBtn" class="btn" type="button" title="Interleaved retrieval set">🔀 Drill</button>
+      <button id="techBtn" class="btn" type="button" title="The memory system behind this app">🧠 Method</button>
+      <button id="queueBtn" class="btn primary" type="button">⏰ Memory Queue <span id="queueCount"></span></button>
+    </div>
+  </nav>
+
+  <div class="content-area">
+    <main class="workspace" id="workspace">
+      <div class="map-shell" id="mapShell">
+        <div class="stage" id="stage">
+          <svg class="links" id="links"></svg>
+        </div>
+      </div>
+      <div class="empty" id="empty">Nothing matches. Clear the search or filter.</div>
+    </main>
+
+    <aside class="side" id="side">
+      <div class="side-head">
+        <div class="side-eyebrow" id="sideEyebrow">Mind map</div>
+        <h2 id="sideTitle">Pick a box</h2>
+        <p class="side-pic" id="sidePic">Click any box to open its memory hooks, mark how well you know it, and tag it for revisit.</p>
+      </div>
+      <div class="side-body" id="sideBody"></div>
+    </aside>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Memory Queue</h2>
+    <button class="mini-btn" id="drawerClose" type="button">Close</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="/js/md.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/map.js"></script>
+<script src="/js/panel.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

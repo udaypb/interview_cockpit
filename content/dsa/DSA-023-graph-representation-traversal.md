@@ -1,0 +1,48 @@
+---
+id: DSA-023
+tab: dsa
+parent: DSA-022
+kind: topic
+label: Graph Representation & Traversal
+subtitle: ""
+glyph: 🗺️
+picture: "An address book of stations, each listing only its direct neighbours."
+status: unset
+tags: [fundamental, must-know]
+memory_technique: dual-coding
+difficulty: medium
+source: neetcode
+trap: false
+order: 10
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Adjacency list unless dense** — a map from node to neighbour list. Matrices only when the graph is dense or you need O(1) edge lookup.
+- **A grid is a graph** — cells are nodes, the four directions are edges. Half of "matrix" problems are graph problems in disguise.
+
+## Core Idea
+
+Every graph algorithm is a traversal plus bookkeeping. The visited set is not an optimisation, it is what makes termination possible on cyclic graphs.
+
+## Recognition Signals
+
+- "islands"/"regions"/"connected"
+- grid flood-fill
+- anything with dependencies
+
+## Pitfalls
+
+- Marking visited on dequeue instead of enqueue in BFS — nodes get queued many times.
+
+## Practice
+
+- Number of Islands
+- Clone Graph
+- Pacific Atlantic Water Flow
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

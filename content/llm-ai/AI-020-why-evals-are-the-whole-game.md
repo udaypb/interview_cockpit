@@ -1,0 +1,44 @@
+---
+id: AI-020
+tab: llm-ai
+parent: AI-019
+kind: topic
+label: Why Evals Are The Whole Game
+subtitle: ""
+glyph: 🥇
+picture: "A gym scale: without it, everyone believes their diet is working."
+status: unset
+tags: [must-know, senior-signal, high-frequency]
+memory_technique: dual-coding
+difficulty: medium
+source: ai-engineering
+trap: false
+order: 10
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **"How do you know it got better?" is the question that separates candidates.** Prompt tweaks without an eval set are vibes, and vibes regress silently.
+- **Start with 20 hand-labelled examples.** Perfect eval infrastructure never gets built; twenty real failures examined by hand always pay off.
+
+## Core Idea
+
+Evaluation converts subjective quality into a number you can regress against. It also forces you to define what "good" means, which is usually where the real product ambiguity lives.
+
+## Recognition Signals
+
+- Every AI engineering interview, guaranteed
+
+## Pitfalls
+
+- Only measuring end-to-end quality — you also need component-level metrics (retrieval recall, tool-choice accuracy) to know *where* it broke.
+
+## Practice
+
+- Describe the eval suite you would build in week one for a doc assistant.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

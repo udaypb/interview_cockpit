@@ -1,0 +1,41 @@
+---
+id: SD-016
+tab: system-design
+parent: SD-001
+kind: branch
+label: Room 3 · Data & Storage
+subtitle: Model · Index · Cache · Blob
+glyph: 🗄️
+picture: "A warehouse: shelves (tables), a card catalogue (indexes), a hot desk near the door (cache), and a loading bay for crates (blobs)."
+acronym: Model · Index · Cache · Blob
+status: unset
+tags: [room]
+memory_technique: chunking
+source: seed
+order: 30
+review_count: 0
+walk_order: 3
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Acronym** — Model · Index · Cache · Blob
+- **Picture** — A warehouse: shelves (tables), a card catalogue (indexes), a hot desk near the door (cache), and a loading bay for crates (blobs).
+- **Walk the room** — You model the data, index the access paths, cache the hot reads, and push the big crates out to object storage where they belong.
+
+## Core Idea
+
+This room groups 5 topics. Chunking works because working memory holds only a handful of slots — one room is one slot.
+
+## Contents
+
+- SQL vs NoSQL & Data Modelling
+- Indexing & Query Performance
+- Caching Strategies
+- Blob & Object Storage
+- Search & Text Indexing
+
+## My Notes
+
+_(empty)_

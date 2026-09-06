@@ -1,0 +1,46 @@
+---
+id: SD-012
+tab: system-design
+parent: SD-008
+kind: topic
+label: Consistent Hashing
+subtitle: ""
+glyph: ⭕
+picture: A clock face with servers pinned at hours; adding one only steals the minutes just before it.
+status: unset
+tags: [fundamental]
+memory_technique: dual-coding
+difficulty: medium
+source: hellointerview
+trap: false
+order: 40
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Plain `hash % N` remaps almost everything when N changes.** Consistent hashing remaps only ~1/N of keys. That is the entire reason it exists.
+- **Virtual nodes fix lumpiness** — each physical server occupies many points on the ring, or load distributes unevenly.
+
+## Core Idea
+
+Mapping both keys and servers onto one ring means a server joining or leaving only affects its immediate arc, which is what makes elastic scaling of caches and partitioned stores practical.
+
+## Recognition Signals
+
+- cache clusters
+- DynamoDB/Cassandra internals
+- "what happens when you add a node"
+
+## Pitfalls
+
+- Forgetting virtual nodes and getting a badly skewed distribution with few servers.
+
+## Practice
+
+- Explain what happens to in-flight cache hits when a node dies mid-request.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

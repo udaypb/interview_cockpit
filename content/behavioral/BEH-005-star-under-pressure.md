@@ -1,0 +1,45 @@
+---
+id: BEH-005
+tab: behavioral
+parent: BEH-002
+kind: topic
+label: STAR Under Pressure
+subtitle: ""
+glyph: ⭐
+picture: Four coloured blocks stacked in the same order every time.
+status: unset
+tags: [framework, must-know]
+memory_technique: dual-coding
+difficulty: easy
+source: framework
+trap: false
+order: 30
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Time budget: S 15s, T 15s, A 90s, R 30s.** Most people burn three minutes on setup and never reach the result. The Action is where the signal is.
+- **"I" not "we" in the Action.** The team shipped it; the interviewer is hiring you. Be explicit about your specific decisions.
+
+## Core Idea
+
+STAR is a retrieval scaffold as much as a narrative one — the fixed slots stop you improvising structure while also recalling content.
+
+## Recognition Signals
+
+- Every behavioral answer
+
+## Pitfalls
+
+- No quantified Result.
+- Drifting into architecture description instead of your decisions.
+
+## Practice
+
+- Time three stories against the budget above; cut the Situation ruthlessly.
+
+## My Notes
+
+_(empty)_

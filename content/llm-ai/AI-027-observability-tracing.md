@@ -1,0 +1,45 @@
+---
+id: AI-027
+tab: llm-ai
+parent: AI-024
+kind: topic
+label: Observability & Tracing
+subtitle: ""
+glyph: 🔬
+picture: "A flight recorder capturing every prompt, tool call and token on the way down."
+status: unset
+tags: [senior-signal, underrated]
+memory_technique: dual-coding
+difficulty: hard
+source: ai-engineering
+trap: false
+order: 30
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Trace the whole span tree: prompt, retrieved chunks, tool calls, tokens, cost, latency, outcome.** Without the exact context, an AI bug is not reproducible and therefore not fixable.
+
+## Core Idea
+
+AI observability extends distributed tracing with the model-specific payloads. OpenTelemetry spans per step, plus captured inputs/outputs, is what lets you answer "why did it do that?" days later — and feeds your golden set.
+
+## Recognition Signals
+
+- debugging production AI
+- "a user says it gave a wrong answer"
+
+## Pitfalls
+
+- Logging only the final answer, making every incident unreproducible.
+- Capturing prompts containing PII with no redaction policy.
+
+## Practice
+
+- Design the span tree for one agent turn and name the attributes on each span.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

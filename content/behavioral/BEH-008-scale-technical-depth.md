@@ -1,0 +1,44 @@
+---
+id: BEH-008
+tab: behavioral
+parent: BEH-006
+kind: topic
+label: Scale & Technical Depth
+subtitle: ""
+glyph: 📈
+picture: "A graph that goes up and to the right, with your fingerprints on the inflection."
+status: unset
+tags: [depth, senior-signal]
+memory_technique: dual-coding
+difficulty: hard
+source: BI014 / BI029 / BI032
+trap: false
+order: 20
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Name the constraint you were fighting.** Throughput? Latency? Cost? Correctness? A scale story with no named constraint reads as vague.
+
+## Core Idea
+
+Senior loops want evidence you have operated something real and hit real limits. The interesting part is always the trade-off you accepted, not the technology you used.
+
+## Recognition Signals
+
+- "most technically challenging project"
+- "how did you scale X"
+
+## Pitfalls
+
+- Describing the system without your specific contribution and decisions.
+
+## Practice
+
+- State the constraint, the two options you weighed, and why you chose one.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

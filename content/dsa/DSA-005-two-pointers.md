@@ -1,0 +1,52 @@
+---
+id: DSA-005
+tab: dsa
+parent: DSA-002
+kind: topic
+label: Two Pointers
+subtitle: ""
+glyph: 👉👈
+picture: "Two fingers walking toward each other along a sorted ruler, squeezing out the answer."
+status: unset
+tags: [pattern, high-frequency]
+memory_technique: dual-coding
+difficulty: easy
+source: algomonster
+trap: false
+order: 30
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **Only works on order** — opposite-direction two pointers requires sorted (or palindromic) input, because each move must *provably* change the answer in one direction.
+- **Same-direction = read/write** — the slow pointer is where you write, the fast pointer is what you read. That is the whole in-place removal family.
+
+## Core Idea
+
+When the input has order, moving one pointer strictly increases the candidate and moving the other strictly decreases it. That monotonicity means you never need to revisit a pair, so O(n²) pair enumeration collapses to O(n).
+
+## Recognition Signals
+
+- sorted array + target sum
+- "palindrome"
+- "remove/dedupe in place"
+- container/trapping problems
+
+## Pitfalls
+
+- Using opposite-direction pointers on unsorted data — the monotonicity argument silently fails.
+- Off-by-one on the `while (l < r)` vs `l <= r` boundary.
+
+## Practice
+
+- Valid Palindrome
+- Two Sum II
+- 3Sum
+- Container With Most Water
+- Trapping Rain Water
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_

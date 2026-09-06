@@ -1,0 +1,48 @@
+---
+id: SD-024
+tab: system-design
+parent: SD-022
+kind: topic
+label: Kafka & Event Streaming
+subtitle: ""
+glyph: 🌊
+picture: "A conveyor of numbered crates that everyone can read at their own pace, and nobody removes."
+status: unset
+tags: [technology, high-frequency, must-know]
+memory_technique: dual-coding
+difficulty: hard
+source: hellointerview
+trap: false
+order: 20
+review_count: 0
+created: 2026-09-06
+last_updated: 2026-09-06
+---
+## Memory Hooks
+
+- **A partitioned, ordered, replayable log — not a queue.** Consumers hold offsets; the log keeps the data. Replay is the feature that changes architectures.
+- **Ordering is per partition only.** If you need per-user ordering, the user id is your partition key. This is the single most-asked Kafka detail.
+
+## Core Idea
+
+Kafka decouples producers from consumers in time as well as space, absorbs bursts, and lets you add new consumers that reprocess history. The costs are at-least-once delivery (so consumers must be idempotent) and partition-count decisions that are painful to change later.
+
+## Recognition Signals
+
+- "decouple these services"
+- "handle traffic spikes"
+- CDC/event sourcing
+- fan-out to many consumers
+
+## Pitfalls
+
+- Assuming global ordering across partitions.
+- Too few partitions capping consumer parallelism forever.
+
+## Practice
+
+- Design an order pipeline where each user's events stay ordered but total throughput still scales.
+
+## My Notes
+
+_(empty - write your own explanation here; the generation effect is real)_
