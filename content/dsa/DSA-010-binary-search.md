@@ -17,12 +17,18 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **It is not about sorted arrays, it is about monotonic predicates** — if you can write an `isOk(x)` that is false-false-false-true-true-true, you can binary search it even with no array in sight.
 - **Find the boundary, not the value** — write every binary search as "leftmost x where isOk(x)". One template kills the whole family and eliminates off-by-one panic.
+
+## Complexity & Derivation
+
+- **Typical time:** O(log n) over a sorted array or monotonic answer range.
+- **Typical space:** O(1) iterative; O(log n) if written recursively.
+- **Quick derivation:** Every check halves the remaining candidate interval, so n candidates become n/2, n/4, ... until one remains.
 
 ## Core Idea
 
@@ -51,3 +57,19 @@ Each comparison discards half the remaining candidates, giving O(log n). The req
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Warm-up
+
+- [ ] [Binary Search](https://leetcode.com/problems/binary-search/)
+
+### Core
+
+- [ ] [Search Insert Position](https://leetcode.com/problems/search-insert-position/)
+- [ ] [First Bad Version](https://leetcode.com/problems/first-bad-version/)
+- [ ] [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/)
+
+### Stretch
+
+- [ ] [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)

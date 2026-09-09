@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Short-term memory is context; long-term memory is retrieval.** They are different systems with different failure modes — do not conflate them in your answer.
+- **Context is working memory; retrieval is long-term memory** — context disappears when the window moves, retrieval persists outside the prompt.
+- **Memory needs write policy and read policy** — decide what gets stored, who can see it, when it is fetched, and how stale or sensitive facts are forgotten.
 
 ## Core Idea
 

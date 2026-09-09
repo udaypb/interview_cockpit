@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Temperature 0 is not deterministic in production** — batching, hardware and floating-point non-associativity still introduce variation. Say this; it shows you have shipped something.
+- **Temperature zero is not a contract** — batching, hardware, kernels, and floating-point order can still nudge outputs. Say "more stable," not "guaranteed deterministic."
+- **Sampling controls shape probability, not product behavior alone** — top-p, temperature, seeds, model version, and prompt prefix all affect repeatability. Pin what you can, monitor the rest.
 
 ## Core Idea
 

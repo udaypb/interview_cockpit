@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **No distributed transaction across services — use a saga with compensating actions.** Each step has an undo, because you cannot roll back someone else's database.
+- **No magic rollback across services** — once another service commits, you need a compensating action, not a pretend distributed transaction.
+- **A saga is a business workflow with undo steps** — reserve inventory, charge payment, create shipment; if step three fails, steps one and two need explicit repair.
 
 ## Core Idea
 

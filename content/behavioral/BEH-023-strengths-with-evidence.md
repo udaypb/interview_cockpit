@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Two strengths, each with a one-line proof story.** More than two dilutes; zero proof sounds like a personality quiz answer.
+- **Two strengths, one proof each** — more than two dilutes the answer; no proof sounds like a personality quiz.
+- **Strengths should predict future behavior** — choose evidence that shows how you will operate on their team, not just what you once did.
 
 ## Core Idea
 

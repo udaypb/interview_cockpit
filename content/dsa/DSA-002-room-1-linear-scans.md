@@ -16,13 +16,20 @@ walk_order: 1
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
+collapsed: false
 ---
 ## Memory Hooks
 
 - **Acronym** — Sorted? Contiguous? Seen-before?
 - **Picture** — A conveyor belt: you may walk along it, but you may never walk back to the start.
 - **Walk the room** — You walk the belt with one hand (hash), then two hands (two pointers), then a stretchy frame (window), then a running tally (prefix), then you tidy the overlapping boxes (intervals).
+
+## Complexity & Derivation
+
+- **Typical time:** O(n) to O(n log n), depending on whether sorting is required before the scan.
+- **Typical space:** O(1) for pointer scans, O(k) to O(n) when counts, seen sets, or prefix maps are carried.
+- **Quick derivation:** Linear rooms win by making every index enter and leave the maintained state a bounded number of times.
 
 ## Core Idea
 
@@ -36,6 +43,23 @@ This room groups 6 topics. Chunking works because working memory holds only a ha
 - Sliding Window
 - Prefix Sums & Difference Arrays
 - Intervals
+
+## Practice Questions
+
+### Core
+
+- [ ] [Two Sum](https://leetcode.com/problems/two-sum/)
+- [ ] [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
+- [ ] [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+
+### Medium
+
+- [ ] [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+- [ ] [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
+
+### Hard
+
+- [ ] [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
 
 ## My Notes
 

@@ -17,11 +17,18 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **Allocate a dummy node before the head and return `dummy.next`.** Head insertion and head deletion stop being edge cases — free correctness for one line.
+- **Put a fake node before the head** — return `dummy.next` and head deletion stops being special. One extra node buys simpler code.
+- **Rewire with a previous pointer, not hope** — keep the node before the edit site. Linked-list bugs happen when you lose the handle that reconnects the chain.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n) for traversal or rewiring.
+- **Typical space:** O(1) for iterative rewiring; O(n) if recursion or auxiliary maps are used.
+- **Quick derivation:** There is no random access, so any operation that must find a position pays one pointer walk.
 
 ## Core Idea
 
@@ -46,3 +53,15 @@ Most linked-list bugs are the head being special. A sentinel makes every node ha
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/)
+- [ ] [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
+- [ ] [Swap Nodes in Pairs](https://leetcode.com/problems/swap-nodes-in-pairs/)
+
+### Stretch
+
+- [ ] [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/)

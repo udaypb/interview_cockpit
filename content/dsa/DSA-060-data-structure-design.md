@@ -17,16 +17,28 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Read the method signatures first** — design problems are really "which primitive gives me this operation for free": hash map for O(1) lookup, heap for running best, sorted structure for range queries, doubly linked list for O(1) reorder.
 - **Lazy deletion is a cheat code** — when a structure doesn't support fast removal, mark entries stale and skip them on read instead of eagerly deleting.
 
+## Complexity & Derivation
+
+- **Typical time:** Target O(1) or O(log n) per operation, depending on the required API.
+- **Typical space:** O(n) for stored items and indexes.
+- **Quick derivation:** Derive per method, not per class: each API call should name its lookup, update, eviction, or ordering cost.
+
 ## Core Idea
 
 Every "design a class with these methods" problem reduces to picking (or combining) the standard primitives whose native operation matches each required method's complexity target.
+
+## Strategy Cheatcode
+
+- Build a table: method, required result, required complexity, backing structure.
+- Pair structures when one cannot do all operations: map+list for O(1) recency, map+heap for running best, map+tree for ordered ranges.
+- Keep a single source of truth and make derived structures lazily discard stale entries when deletion is expensive.
 
 ## Recognition Signals
 
@@ -45,9 +57,30 @@ Every "design a class with these methods" problem reduces to picking (or combini
 - Detect Squares (LC 2013)
 - My Calendar I (LC 729)
 - Stock Price Fluctuation (LC 2034)
+- Logger Rate Limiter (LC 359)
+- LFU Cache (LC 460)
+- Design Search Autocomplete System (LC 642)
+- Chunk Upload Acknowledgment Tracker
+- Design a rate limiter
 - LRU Cache
 - Insert Delete GetRandom O(1)
 
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [LRU Cache](https://leetcode.com/problems/lru-cache/)
+- [ ] [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/)
+- [ ] [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/)
+
+### Stretch
+
+- [ ] [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/)
+- [ ] [Logger Rate Limiter](https://leetcode.com/problems/logger-rate-limiter/)
+- [ ] [LFU Cache](https://leetcode.com/problems/lfu-cache/)
+- [ ] Chunk Upload Acknowledgment Tracker
+- [ ] Design a rate limiter

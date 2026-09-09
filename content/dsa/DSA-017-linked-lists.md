@@ -17,12 +17,19 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
+collapsed: true
 ---
 ## Memory Hooks
 
 - **Dummy head kills edge cases** — allocate a fake node in front, and deleting or inserting at the head stops being a special case. Free correctness.
 - **Fast & slow pointers** — one hops two, one hops one. Meets in a cycle, lands on the middle, or finds the n-th from the end in one pass.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n) for traversal or rewiring.
+- **Typical space:** O(1) for iterative rewiring; O(n) if recursion or auxiliary maps are used.
+- **Quick derivation:** There is no random access, so any operation that must find a position pays one pointer walk.
 
 ## Core Idea
 
@@ -50,3 +57,19 @@ Linked lists trade O(1) random access for O(1) splice. Nearly every problem is p
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Warm-up
+
+- [ ] [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)
+
+### Core
+
+- [ ] [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/)
+- [ ] [Reorder List](https://leetcode.com/problems/reorder-list/)
+- [ ] [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
+
+### Stretch
+
+- [ ] [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/)

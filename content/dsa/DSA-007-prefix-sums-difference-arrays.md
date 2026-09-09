@@ -17,12 +17,18 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Range = difference of two prefixes** — sum(i..j) is prefix[j+1] − prefix[i]. That one identity is the entire technique.
 - **Prefix + hash = subarray counting** — "how many subarrays sum to k" becomes "how many earlier prefixes equal current − k". This is the trick people miss.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n) to build; O(1) per range query or range update marker.
+- **Typical space:** O(n) for the prefix or difference array; O(n) more if a prefix-count map is needed.
+- **Quick derivation:** Pay once to store cumulative state, then any range becomes subtraction of two stored boundaries.
 
 ## Core Idea
 
@@ -49,3 +55,16 @@ Precomputing cumulative totals turns every range query from O(n) into O(1), at t
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/)
+- [ ] [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
+- [ ] [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/)
+
+### Stretch
+
+- [ ] [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/)
+- [ ] [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/)

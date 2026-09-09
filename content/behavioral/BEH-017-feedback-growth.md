@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Specific feedback, specific change, specific evidence it stuck.** Vague growth stories are indistinguishable from invented ones.
+- **Specific feedback, specific change, specific evidence** — what you heard, what you changed, and how you know it stuck. Vague growth sounds invented.
+- **Make the before-and-after visible** — show the habit you replaced, not just the lesson you learned. The delta is the story.
 
 ## Core Idea
 

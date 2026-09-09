@@ -17,11 +17,18 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **Snapshot the queue length at the top of the loop — that is one level.** Every "per level" problem is that one line.
+- **Queue length snapshot equals one level** — take `size = queue.length` before the loop, process exactly that many nodes, then the next level is already waiting.
+- **BFS reads the tree by floors** — use it for right side view, averages, zigzag, and anything that says "per level". DFS can do it, but BFS speaks the prompt's language.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n) for DFS/BFS over all nodes.
+- **Typical space:** O(h) for recursive DFS stack, O(w) for BFS queue, O(n) worst case.
+- **Quick derivation:** Each node contributes constant work once; the auxiliary bound is the largest active frontier or call stack.
 
 ## Core Idea
 
@@ -47,3 +54,15 @@ Processing exactly the nodes queued at the start of an iteration isolates a leve
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/)
+- [ ] [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/)
+- [ ] [Average of Levels in Binary Tree](https://leetcode.com/problems/average-of-levels-in-binary-tree/)
+
+### Stretch
+
+- [ ] [Populating Next Right Pointers in Each Node](https://leetcode.com/problems/populating-next-right-pointers-in-each-node/)

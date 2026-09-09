@@ -17,11 +17,18 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **Say the proof out loud before you code: "swapping to the greedy choice never makes the answer worse."** If you cannot say it, the problem is DP.
+- **Greedy needs a swap proof** — say: "replacing the chosen item with the greedy item never makes the answer worse." If that sentence fails, reach for DP.
+- **The proof is part of the algorithm** — sorting by end time, taking the smaller coin, or choosing the shortest job only counts when you can explain why the local choice survives globally.
+
+## Complexity & Derivation
+
+- **Typical time:** Usually O(n log n) when sorting is needed, otherwise O(n).
+- **Typical space:** Usually O(1) beyond input/output unless a heap or set backs the choice.
+- **Quick derivation:** Count preprocessing first, then the one-pass local-choice sweep; correctness comes from the exchange argument, not the loop count.
 
 ## Core Idea
 
@@ -46,3 +53,15 @@ Greedy correctness rests on the exchange argument — any optimal solution can b
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/)
+- [ ] [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/)
+- [ ] [Task Scheduler](https://leetcode.com/problems/task-scheduler/)
+
+### Stretch
+
+- [ ] [Candy](https://leetcode.com/problems/candy/)

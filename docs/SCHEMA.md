@@ -55,10 +55,12 @@ Drop that file into `content/dsa/`, reload the page, and it appears under Room 1
 | Heading | Rendered as |
 |---------|-------------|
 | `## Memory Hooks` | amber card at the top of the panel |
+| `## Complexity & Derivation` | top-of-panel runtime/space note with a quick derivation |
 | `## Core Idea` | body prose |
 | `## Recognition Signals` | body list |
-| `## Pitfalls` | body list |
+| `## Pitfalls` | editable textarea in the panel; saves back to markdown |
 | `## Practice` | body list |
+| `## Practice Questions` | checkboxed problem links; the checkbox is the completion state |
 | `## My Notes` | the editable textarea — **app-owned** |
 | `## Review Log` | the mark history table — **app-owned** |
 | anything else | rendered in document order |

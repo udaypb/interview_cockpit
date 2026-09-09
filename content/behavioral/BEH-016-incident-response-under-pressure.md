@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Mitigate first, root-cause second.** Stopping user pain before understanding the cause is the correct instinct and many candidates get this backwards in the retelling.
+- **Mitigate first, root-cause second** — stop user pain before chasing the elegant explanation. That ordering is the incident-response instinct.
+- **Run the room, not just the debugger** — assign owners, communicate status, narrow blast radius, and keep a timeline. Leadership is part of the technical answer.
 
 ## Core Idea
 

@@ -170,6 +170,59 @@ function appendReviewLog(body, row) {
   return `${text.trimEnd()}\n\n## Review Log\n\n${header}\n${line}\n`;
 }
 
+function parsePracticeQuestions(body) {
+  const raw = section(body, 'Practice Questions');
+  if (!raw) return [];
+  const questions = [];
+  let bucket = '';
+
+  raw.split(/\r?\n/).forEach((line) => {
+    const h = line.match(/^###\s+(.+?)\s*$/);
+    if (h) {
+      bucket = h[1].trim();
+      return;
+    }
+
+    const q = line.match(/^\s*[-*+]\s+\[([ xX])\]\s+(?:\[([^\]]+)\]\(([^)]+)\)|(.+?))\s*$/);
+    if (!q) return;
+    questions.push({
+      index: questions.length,
+      done: q[1].toLowerCase() === 'x',
+      title: (q[2] || q[4] || '').trim(),
+      url: (q[3] || '').trim(),
+      bucket
+    });
+  });
+
+  return questions;
+}
+
+function section(body, heading) {
+  const re = new RegExp(`(?:^|\\n)##\\s+${heading}\\s*\\n([\\s\\S]*?)(?=\\n##\\s|$)`, 'i');
+  const m = String(body || '').match(re);
+  return m ? m[1].trim() : '';
+}
+
+function setPracticeQuestionDone(body, index, done) {
+  let seen = -1;
+  let changed = false;
+  const re = /(^|\n)(##\s+Practice Questions\s*\n)([\s\S]*?)(?=\n##\s|$)/i;
+  const next = String(body || '').replace(re, (match, lead, heading, block) => {
+    const lines = block.split(/\r?\n/).map((line) => {
+      if (/^\s*[-*+]\s+\[[ xX]\]\s+/.test(line)) {
+        seen += 1;
+        if (seen === Number(index)) {
+          changed = true;
+          return line.replace(/\[([ xX])\]/, done ? '[x]' : '[ ]');
+        }
+      }
+      return line;
+    });
+    return `${lead}${heading}${lines.join('\n')}`;
+  });
+  return changed ? next : body;
+}
+
 function writeNode(node, data, body) {
   const tmp = `${node.file}.tmp`;
   fs.writeFileSync(tmp, fm.stringify(data, body), 'utf8');
@@ -214,6 +267,14 @@ function updateNode(id, patch) {
 
   if (typeof patch.hooks === 'string' && patch.hooks.trim()) {
     body = upsertSection(body, 'Memory Hooks', patch.hooks.trim());
+  }
+
+  if (typeof patch.pitfalls === 'string') {
+    body = upsertSection(body, 'Pitfalls', patch.pitfalls.trim() || '- _Add the pressure traps here._');
+  }
+
+  if (patch.practiceQuestion && Number.isInteger(Number(patch.practiceQuestion.index))) {
+    body = setPracticeQuestionDone(body, Number(patch.practiceQuestion.index), patch.practiceQuestion.done === true);
   }
 
   if (typeof patch.label === 'string' && patch.label.trim()) data.label = patch.label.trim();
@@ -284,11 +345,25 @@ function createNode({ tab, parent, label, subtitle = '', kind = 'topic', glyph =
     last_updated: review.today()
   };
 
-  const body = [
+  const bodyParts = [
     '## Memory Hooks',
     '',
     '- _Add the hook that makes this stick - an image, an analogy, a one-line story._',
-    '',
+    ''
+  ];
+
+  if (tab === 'dsa') {
+    bodyParts.push(
+      '## Complexity & Derivation',
+      '',
+      '- **Typical time:** _State the dominant runtime._',
+      '- **Typical space:** _State auxiliary space separately from output._',
+      '- **Quick derivation:** _Count the repeated operation and explain why it happens that many times._',
+      ''
+    );
+  }
+
+  const body = bodyParts.concat([
     '## Core Idea',
     '',
     '_Write the mechanism in your own words. If you cannot, you have not learned it yet._',
@@ -301,7 +376,7 @@ function createNode({ tab, parent, label, subtitle = '', kind = 'topic', glyph =
     '',
     '- _What goes wrong under pressure?_',
     ''
-  ].join('\n');
+  ]).join('\n');
 
   const file = fileFor(tab, id, data.label);
   fs.writeFileSync(file, fm.stringify(data, body), 'utf8');
@@ -311,5 +386,6 @@ function createNode({ tab, parent, label, subtitle = '', kind = 'topic', glyph =
 module.exports = {
   ROOT, CONTENT_DIR, TABS, TAB_IDS, tabById, slugify, fileFor,
   readTab, readAll, findNode, buildTree,
-  updateNode, createNode, upsertSection, appendReviewLog, SAFE_ID
+  updateNode, createNode, upsertSection, appendReviewLog,
+  parsePracticeQuestions, setPracticeQuestionDone, SAFE_ID
 };

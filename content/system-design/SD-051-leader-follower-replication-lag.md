@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Sync replication trades latency for durability; async trades durability for latency.** Semi-sync (one sync follower) is the common production compromise.
+- **Sync buys durability with latency; async buys speed with risk** — semi-sync is the middle: wait for one follower, not all of them.
+- **Lag creates stale reads and failover holes** — replicas are not just read capacity; they are delayed copies. Always ask how far behind they can be.
 
 ## Core Idea
 

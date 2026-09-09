@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Ask what you actually need to know to decide.** Team-specific, role-specific, and impossible to answer from the careers page.
+- **Ask what would change your decision** — team-specific, role-specific, and impossible to answer from the careers page.
+- **Good questions inspect reality** — ask about current priorities, failure modes, decision-making, onboarding, and what success looks like after six months.
 
 ## Core Idea
 

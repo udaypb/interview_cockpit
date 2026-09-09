@@ -17,12 +17,18 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **"Next greater / next smaller" ⇒ monotonic stack.** No exceptions worth remembering. The stack holds indices still waiting for their answer.
 - **What you pop is what you answer** — the moment an element is popped, the current element is its answer. That reframing makes the code write itself.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n).
+- **Typical space:** O(n) worst case for the stack.
+- **Quick derivation:** Each element is pushed once and popped at most once, so the nested-looking while loop is still linear.
 
 ## Core Idea
 
@@ -51,3 +57,19 @@ Keeping the stack sorted means each element is pushed once and popped once, so a
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Warm-up
+
+- [ ] [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/)
+
+### Core
+
+- [ ] [Min Stack](https://leetcode.com/problems/min-stack/)
+- [ ] [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/)
+- [ ] [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/)
+
+### Stretch
+
+- [ ] [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/)

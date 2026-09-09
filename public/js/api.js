@@ -24,6 +24,7 @@
       body: JSON.stringify(payload)
     }),
     queue: (tab) => json(`/api/queue${tab ? `?tab=${encodeURIComponent(tab)}` : ''}`),
+    tags: () => json('/api/tags'),
     drill: (tab, n) => json(`/api/drill?n=${n || 8}${tab ? `&tab=${encodeURIComponent(tab)}` : ''}`),
     lint: () => json('/api/lint')
   };

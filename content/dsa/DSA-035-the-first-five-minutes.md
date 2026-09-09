@@ -17,12 +17,18 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Restate, constrain, example, then pattern** — restate the problem in your words, ask for input size and edge constraints, run one tiny example by hand, *then* name the pattern you plan to use.
 - **Never code in silence for more than ~30 seconds.** Silence reads as being stuck even when you are not.
+
+## Complexity & Derivation
+
+- **Typical time:** Not an algorithm; it controls solution selection before implementation.
+- **Typical space:** Not applicable except for the design you choose.
+- **Quick derivation:** Use the opening minutes to identify n, constraints, sortedness, contiguity, graph shape, and whether brute force can be collapsed.
 
 ## Core Idea
 
@@ -39,6 +45,25 @@ Interviewers grade signal, not just the final code. The opening is where you dem
 ## Practice
 
 - Rehearse the opening script on three problems this week; time yourself at under four minutes.
+
+## Practice Questions
+
+### Warm-up
+
+- [ ] [Two Sum](https://leetcode.com/problems/two-sum/)
+
+### Core
+
+- [ ] [Group Anagrams](https://leetcode.com/problems/group-anagrams/)
+- [ ] [Merge Intervals](https://leetcode.com/problems/merge-intervals/)
+
+### Medium
+
+- [ ] [Course Schedule](https://leetcode.com/problems/course-schedule/)
+
+### Drill
+
+- [ ] For each prompt, restate constraints, run one tiny example, then name the pattern.
 
 ## My Notes
 

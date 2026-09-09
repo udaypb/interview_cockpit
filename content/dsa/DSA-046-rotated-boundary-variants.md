@@ -17,12 +17,18 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **One half is always still sorted — find which, then decide if the target lives there.** That single test drives every rotated-array problem.
 - **Write every search as "leftmost index where isOk is true".** One template removes the off-by-one panic from the entire family.
+
+## Complexity & Derivation
+
+- **Typical time:** O(log n) over a sorted array or monotonic answer range.
+- **Typical space:** O(1) iterative; O(log n) if written recursively.
+- **Quick derivation:** Every check halves the remaining candidate interval, so n candidates become n/2, n/4, ... until one remains.
 
 ## Core Idea
 
@@ -47,3 +53,15 @@ Rotation preserves local monotonicity: comparing mid against the endpoints revea
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/)
+- [ ] [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)
+- [ ] [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/)
+
+### Stretch
+
+- [ ] [Find Peak Element](https://leetcode.com/problems/find-peak-element/)

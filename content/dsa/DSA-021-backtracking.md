@@ -17,16 +17,29 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
+collapsed: true
 ---
 ## Memory Hooks
 
 - **Choose, explore, un-choose** — three lines around the recursive call. If you forget the un-choose, state leaks into sibling branches and you get baffling duplicates.
 - **Prune early or die** — the difference between passing and TLE is almost always a constraint check *before* recursing, not after.
 
+## Complexity & Derivation
+
+- **Typical time:** O(branching^depth) before pruning; common families are O(2^n), O(n!), or O(k^n).
+- **Typical space:** O(depth) recursion stack plus O(output size) if materialising answers.
+- **Quick derivation:** Draw the decision tree: choices per level multiplied across levels gives the upper bound.
+
 ## Core Idea
 
 Backtracking is DFS over a decision tree, building a partial candidate and abandoning branches that cannot extend to a solution. Complexity is the size of the search tree, so pruning is the only real optimisation.
+
+## Strategy Cheatcode
+
+- Name the choices at one position, then write `choose -> recurse -> unchoose`.
+- Carry a visited set or mutate the board when reuse is forbidden; undo it on return.
+- Prune before recursing: wrong character, out of bounds, duplicate choice, or impossible remaining length.
 
 ## Recognition Signals
 
@@ -50,3 +63,16 @@ Backtracking is DFS over a decision tree, building a partial candidate and aband
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Subsets](https://leetcode.com/problems/subsets/)
+- [ ] [Combination Sum](https://leetcode.com/problems/combination-sum/)
+- [ ] [Permutations](https://leetcode.com/problems/permutations/)
+- [ ] [Word Search](https://leetcode.com/problems/word-search/)
+
+### Stretch
+
+- [ ] [N-Queens](https://leetcode.com/problems/n-queens/)

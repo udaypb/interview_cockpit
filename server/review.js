@@ -9,17 +9,17 @@
  *   red    - blank / could not explain it      -> see it tomorrow
  *   orange - shaky, needed hints               -> 3 days
  *   yellow - solid but slow, missed an edge    -> 7 days, stretching
- *   green  - could teach it cold               -> 21 days, stretching
+ *   green  - could teach it cold               -> 1, 1.5, 2, then 3 days
  *
- * Stretching: each consecutive review at yellow/green multiplies the interval by
- * 1.6 (capped) - the expanding-interval schedule that spaced-repetition research
- * consistently beats massed review with.
+ * Teachable topics use a short four-step ramp so the material is reinforced while
+ * it is still fresh. The schedule is capped at three days.
  */
 
 const STATUSES = ['red', 'orange', 'yellow', 'green'];
 
-const BASE_INTERVAL = { red: 1, orange: 3, yellow: 7, green: 21 };
-const MAX_INTERVAL = { red: 2, orange: 7, yellow: 45, green: 120 };
+const BASE_INTERVAL = { red: 1, orange: 3, yellow: 7, green: 1 };
+const MAX_INTERVAL = { red: 2, orange: 7, yellow: 45 };
+const TEACHABLE_INTERVALS = [1, 1.5, 2, 3];
 const STRETCH = 1.6;
 
 const STATUS_META = {
@@ -52,6 +52,9 @@ function intervalFor(status, streak) {
   const base = BASE_INTERVAL[status];
   if (base === undefined) return null;
   if (status === 'red' || status === 'orange') return base;
+  if (status === 'green') {
+    return TEACHABLE_INTERVALS[Math.min(Math.max(Number(streak) || 1, 1), TEACHABLE_INTERVALS.length) - 1];
+  }
   const stretched = base * Math.pow(STRETCH, Math.max(0, streak - 1));
   return Math.min(stretched, MAX_INTERVAL[status]);
 }
@@ -71,7 +74,7 @@ function grade(fm, status, when) {
     next_review: interval == null ? null : addDays(date, interval),
     review_count: (Number(fm.review_count) || 0) + 1,
     review_streak: streak,
-    interval_days: interval == null ? null : Math.round(interval)
+    interval_days: interval == null ? null : interval
   };
 }
 

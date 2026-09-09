@@ -15,6 +15,7 @@
       <p id="tabBlurb">Markdown-backed mind maps with memory hooks and a spaced-repetition queue.</p>
     </div>
     <div class="controls">
+      <div id="practiceProgress" class="progress-pill" title="Practice question completion">Practice 0%</div>
       <input id="search" class="search" type="search" placeholder="Search topics, hooks, tags…">
       <select id="statusFilter" class="select" aria-label="Filter by status">
         <option value="all">All marks</option>
@@ -36,6 +37,8 @@
   <nav class="tab-strip" id="tabStrip">
     <div class="strip-right">
       <button id="expandBtn" class="btn" type="button" title="Expand or collapse every branch">Collapse all</button>
+      <button id="roomChildrenBtn" class="btn" type="button" title="Collapse or expand nested children under top-level rooms">Collapse room children</button>
+      <button id="tagsBtn" class="btn" type="button" title="Search items by tag">Tags</button>
       <button id="drillBtn" class="btn" type="button" title="Interleaved retrieval set">🔀 Drill</button>
       <button id="techBtn" class="btn" type="button" title="The memory system behind this app">🧠 Method</button>
       <button id="queueBtn" class="btn primary" type="button">⏰ Memory Queue <span id="queueCount"></span></button>

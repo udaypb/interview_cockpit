@@ -17,12 +17,18 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Three questions, in order** — (1) What is the *state*, i.e. the smallest set of variables that fully describes a subproblem? (2) What is the *transition*, i.e. how does a state depend on smaller ones? (3) What are the *base cases*? If you cannot name the state, do not write code.
 - **Recursion + memo first, table second** — get the top-down version right, then convert. Trying to write the table directly is how people lose twenty minutes.
+
+## Complexity & Derivation
+
+- **Typical time:** O(number_of_states * choices_per_state).
+- **Typical space:** O(number_of_states), reducible when dependencies are local.
+- **Quick derivation:** Define the state variables, multiply their ranges, then multiply by the work to compute one state.
 
 ## Core Idea
 
@@ -50,3 +56,19 @@ DP applies when a problem has optimal substructure (the best answer is built fro
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Warm-up
+
+- [ ] [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)
+
+### Core
+
+- [ ] [House Robber](https://leetcode.com/problems/house-robber/)
+- [ ] [Coin Change](https://leetcode.com/problems/coin-change/)
+- [ ] [Decode Ways](https://leetcode.com/problems/decode-ways/)
+
+### Stretch
+
+- [ ] [Word Break](https://leetcode.com/problems/word-break/)

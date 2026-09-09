@@ -17,12 +17,18 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Greedy needs a proof, DP does not** — if you cannot argue an exchange argument ("swapping to the greedy choice never hurts"), use DP.
 - **Kadane is the greedy you must know cold** — at each index, extend the running sum or restart from here.
+
+## Complexity & Derivation
+
+- **Typical time:** Usually O(n log n) when sorting is needed, otherwise O(n).
+- **Typical space:** Usually O(1) beyond input/output unless a heap or set backs the choice.
+- **Quick derivation:** Count preprocessing first, then the one-pass local-choice sweep; correctness comes from the exchange argument, not the loop count.
 
 ## Core Idea
 
@@ -49,3 +55,16 @@ Greedy makes the locally optimal choice and never reconsiders. It is correct onl
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/)
+- [ ] [Jump Game](https://leetcode.com/problems/jump-game/)
+- [ ] [Jump Game II](https://leetcode.com/problems/jump-game-ii/)
+- [ ] [Gas Station](https://leetcode.com/problems/gas-station/)
+
+### Stretch
+
+- [ ] [Hand of Straights](https://leetcode.com/problems/hand-of-straights/)

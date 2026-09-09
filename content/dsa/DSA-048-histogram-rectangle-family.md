@@ -17,11 +17,18 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **Each bar is limited by the first shorter bar on each side** — which is exactly two monotonic-stack queries. Popping gives you both boundaries at once.
+- **A bar can only stretch until a shorter bar stops it** — find the first shorter bar on the left and right; that width times height is the rectangle.
+- **Popping is the moment of certainty** — when a shorter bar arrives, the popped bar finally knows its right boundary. The stack already remembers its left boundary.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n).
+- **Typical space:** O(n) worst case for the stack.
+- **Quick derivation:** Each element is pushed once and popped at most once, so the nested-looking while loop is still linear.
 
 ## Core Idea
 
@@ -46,3 +53,14 @@ When a bar is popped, the new top is its left boundary and the current index is 
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/)
+- [ ] [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/)
+
+### Stretch
+
+- [ ] [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)

@@ -17,12 +17,18 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Two counters, one loop**: a map of what is inside, and how many requirements are currently satisfied. Shrink `while` invalid, not `if`.
 - **Record the answer at the right moment** — after shrinking for minimum-length problems, before shrinking for maximum-length ones. Getting this backwards is the classic bug.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n) for most windows; O(n log k) if the window uses a heap or balanced tree.
+- **Typical space:** O(k) or O(distinct) for the maintained window state.
+- **Quick derivation:** The right edge advances n times and the left edge advances at most n times, so the loop is linear.
 
 ## Core Idea
 
@@ -47,3 +53,16 @@ The window carries a running count of its contents plus a "how many constraints 
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+- [ ] [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/)
+- [ ] [Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/)
+- [ ] [Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/)
+
+### Stretch
+
+- [ ] [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)

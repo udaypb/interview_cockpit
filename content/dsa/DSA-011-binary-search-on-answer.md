@@ -17,15 +17,28 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **The array is imaginary** — you binary search the *answer range* (1..max) and the check is a simulation. Recognising this converts a lot of "hard" problems into medium ones.
+- **The answer space is the array** — do not look for sorted input. Look for a monotonic question like "can we finish within x?" or "is x enough?", then binary search that invisible line.
+- **The check function is the real solution** — once `can(x)` is correct and monotonic, the search template is mechanical. Spend your brain on proving the check, not on pointer gymnastics.
+
+## Complexity & Derivation
+
+- **Typical time:** O(check_cost * log range), commonly O(n log M).
+- **Typical space:** Usually O(1) beyond the input unless the feasibility check builds state.
+- **Quick derivation:** Binary search tries O(log M) candidate answers; each candidate runs one monotonic feasibility check.
 
 ## Core Idea
 
 When a problem asks for the minimum/maximum value that satisfies a feasibility condition, and feasibility is monotonic in that value, binary search the value itself and write feasibility as a linear scan.
+
+## Strategy Cheatcode
+
+- Write `can(x)` before writing binary search. If `x` works and every larger/smaller value also works, the answer space is searchable.
+- Test the two extremes first: the definitely impossible value and the definitely possible value. This catches the monotonic direction.
+- Keep `can(x)` boring and linear. If the feasibility check becomes clever, isolate and explain its own invariant.
 
 ## Recognition Signals
 
@@ -42,7 +55,21 @@ When a problem asks for the minimum/maximum value that satisfies a feasibility c
 - Capacity To Ship Packages Within D Days
 - Split Array Largest Sum
 - Minimize Max Distance to Gas Station
+- Minimum Security Clearance Level for Graph Traversal
 
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/)
+- [ ] [Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/)
+- [ ] [Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/)
+
+### Stretch
+
+- [ ] [Minimize Max Distance to Gas Station](https://leetcode.com/problems/minimize-max-distance-to-gas-station/)
+- [ ] Minimum Security Clearance Level for Graph Traversal

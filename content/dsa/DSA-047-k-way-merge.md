@@ -7,21 +7,32 @@ label: K-Way Merge
 subtitle: ""
 glyph: 🪢
 picture: "K sorted queues feeding one conveyor, a referee always picking the smallest head."
-tags: [pattern]
+tags: [pattern, revisit, weak, must-know]
 memory_technique: dual-coding
 difficulty: hard
 source: algomonster
 trap: false
 links: []
 order: 20
-status: unset
-review_count: 0
+status: yellow
+review_count: 2
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
+last_reviewed: 2026-09-09
+next_review: 2026-09-16
+review_streak: 1
+interval_days: 7
 ---
 ## Memory Hooks
 
-- **Heap holds one candidate per list — never the whole data.** Size k, not n. That is the memory pitch and the reason this scales to streams.
+- **One candidate per list** — the heap holds only the current head from each stream, never the whole data. That is why the space is k, not N.
+- **Pop one, push its successor** — every output advances exactly one list. The heap is the tournament table for the next smallest item.
+
+## Complexity & Derivation
+
+- **Typical time:** O(N log k), where N is total items and k is the number of sorted streams.
+- **Typical space:** O(k) for the heap, plus output.
+- **Quick derivation:** Each output item causes one heap pop and usually one replacement push; heap height is log k.
 
 ## Core Idea
 
@@ -46,3 +57,21 @@ Pushing only the current head of each list keeps the heap at size k, giving O(N 
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [x] [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/)
+- [ ] [Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/)
+
+### Stretch
+
+- [ ] [Find K Pairs with Smallest Sums](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/)
+
+## Review Log
+
+| Date | Marked | Interval | Note |
+|------|--------|----------|------|
+| 2026-09-09 | orange | 3d |  |
+| 2026-09-09 | yellow | 7d |  |

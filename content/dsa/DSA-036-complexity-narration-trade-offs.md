@@ -17,11 +17,18 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **Always offer the brute force first, priced.** "The naive scan is O(n²) time, O(1) space; I can trade O(n) space for O(n) time with a hash map." That single sentence is a hiring signal.
+- **Price the brute force before selling the upgrade** — "naive is O(n^2); a hash map buys O(n) time for O(n) space" sounds deliberate instead of memorized.
+- **Every optimization is a trade** — faster usually means extra memory, preprocessing, weaker ordering, or more complex code. Name the cost before the interviewer has to ask.
+
+## Complexity & Derivation
+
+- **Typical time:** Not a standalone runtime; it is the explanation of the selected algorithm runtime.
+- **Typical space:** Not a standalone space bound; include auxiliary and implicit stack costs.
+- **Quick derivation:** Derive aloud from counted events, then contrast the trade-off that bought the improvement.
 
 ## Core Idea
 
@@ -38,6 +45,25 @@ Naming a baseline and then improving it demonstrates deliberate engineering rath
 ## Practice
 
 - For each solved problem, write one sentence of the form "I traded X for Y because Z."
+
+## Practice Questions
+
+### Warm-up
+
+- [ ] [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
+
+### Core
+
+- [ ] [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/)
+- [ ] [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/)
+
+### Medium
+
+- [ ] [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
+
+### Drill
+
+- [ ] Say: "I trade X space/preprocessing for Y runtime because Z."
 
 ## My Notes
 

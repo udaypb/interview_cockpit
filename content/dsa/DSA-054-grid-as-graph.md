@@ -17,16 +17,28 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Cell = node, the four directions = edges.** Half of all "matrix" problems are graph problems wearing a disguise.
 - **Mutate the grid as your visited set** when you are allowed to — no extra memory, and no set lookups.
 
+## Complexity & Derivation
+
+- **Typical time:** O(rows * cols), equivalent to O(V + E) with at most four edges per cell.
+- **Typical space:** O(rows * cols) for visited/frontier in the worst case.
+- **Quick derivation:** Each cell becomes a vertex; each direction check is constant, so traversal is linear in cell count.
+
 ## Core Idea
 
 Treating a grid as an implicit graph means BFS/DFS apply unchanged; you just generate neighbours arithmetically instead of reading an adjacency list.
+
+## Strategy Cheatcode
+
+- Treat each cell as a node and write the four direction deltas once.
+- For counting components, start DFS/BFS only from unseen matching cells and mark the whole component immediately.
+- For "closed/contained" islands, traverse the whole component and accumulate a boolean; do not return early before marking every cell.
 
 ## Recognition Signals
 
@@ -44,7 +56,25 @@ Treating a grid as an implicit graph means BFS/DFS apply unchanged; you just gen
 - Number of Islands
 - Surrounded Regions
 - Pacific Atlantic Water Flow
+- Count Lakes
+- Count Sub Islands
+- Number of Closed Islands
 
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Number of Islands](https://leetcode.com/problems/number-of-islands/)
+- [ ] [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)
+- [ ] [Walls and Gates](https://leetcode.com/problems/walls-and-gates/)
+
+### Stretch
+
+- [ ] [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/)
+- [ ] Count Lakes
+- [ ] [Count Sub Islands](https://leetcode.com/problems/count-sub-islands/)
+- [ ] [Number of Closed Islands](https://leetcode.com/problems/number-of-closed-islands/)

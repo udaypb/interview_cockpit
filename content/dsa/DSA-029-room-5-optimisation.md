@@ -16,13 +16,19 @@ walk_order: 5
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Acronym** — State, transition, base case
 - **Picture** — A notebook of answers you already worked out, so you never solve the same subproblem twice.
 - **Walk the room** — You write down what you already solved (memoisation), then fill the table bottom-up (tabulation), then discover some problems need no table at all because greed happens to work.
+
+## Complexity & Derivation
+
+- **Typical time:** O(states * transition_cost) for DP; O(n log n) or O(n) for many greedy patterns.
+- **Typical space:** O(states), often reducible when only the previous row/state is needed.
+- **Quick derivation:** DP counts the table cells; greedy counts the sorting/sweep and separately justifies why local choices are enough.
 
 ## Core Idea
 
@@ -32,6 +38,22 @@ This room groups 2 topics. Chunking works because working memory holds only a ha
 
 - DP Foundations: State & Transition
 - Greedy
+
+## Practice Questions
+
+### Core
+
+- [ ] [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)
+- [ ] [House Robber](https://leetcode.com/problems/house-robber/)
+- [ ] [Coin Change](https://leetcode.com/problems/coin-change/)
+
+### Medium
+
+- [ ] [Jump Game](https://leetcode.com/problems/jump-game/)
+
+### Hard
+
+- [ ] [Edit Distance](https://leetcode.com/problems/edit-distance/)
 
 ## My Notes
 

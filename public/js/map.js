@@ -320,21 +320,69 @@
   /* --------------------------------------------------------------- events */
 
   function enableDrag() {
-    let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
-    el.shell.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.node')) return;
-      dragging = true; sx = e.clientX; sy = e.clientY;
+    let dragging = false, suppressClick = false, ignoreNextClick = false;
+    let sx = 0, sy = 0, sl = 0, st = 0, downNodeId = null;
+
+    el.workspace.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey || e.altKey)) return;
+      e.preventDefault();
+      const next = state.scale * Math.exp(-e.deltaY * 0.002);
+      zoomAt(next, e.clientX, e.clientY);
+    }, { passive: false });
+
+    el.workspace.addEventListener('pointerdown', (e) => {
+      const startsOnToggle = Boolean(e.target.closest('[data-toggle]'));
+      const node = e.target.closest('.node');
+      const shouldPan = !startsOnToggle && (e.button === 0 || e.button === 1);
+      if (!shouldPan) return;
+      dragging = true;
+      suppressClick = false;
+      downNodeId = node ? node.getAttribute('data-id') : null;
+      sx = e.clientX; sy = e.clientY;
       sl = el.workspace.scrollLeft; st = el.workspace.scrollTop;
       el.shell.classList.add('dragging');
+      el.workspace.setPointerCapture(e.pointerId);
+      if (e.button === 1) e.preventDefault();
     });
-    window.addEventListener('mousemove', (e) => {
+
+    el.workspace.addEventListener('pointermove', (e) => {
       if (!dragging) return;
+      if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 4) suppressClick = true;
       el.workspace.scrollLeft = sl - (e.clientX - sx);
       el.workspace.scrollTop = st - (e.clientY - sy);
     });
-    window.addEventListener('mouseup', () => { dragging = false; el.shell.classList.remove('dragging'); });
+
+    const stopDrag = (e) => {
+      if (!dragging) return;
+      const wasClick = !suppressClick;
+      const nodeId = downNodeId;
+      dragging = false;
+      downNodeId = null;
+      el.shell.classList.remove('dragging');
+      try { el.workspace.releasePointerCapture(e.pointerId); } catch (_) {}
+
+      if (wasClick && nodeId && e.button === 0) {
+        ignoreNextClick = true;
+        select(nodeId);
+        if (state.onSelect) state.onSelect(nodeId);
+      }
+    };
+    el.workspace.addEventListener('pointerup', stopDrag);
+    el.workspace.addEventListener('pointercancel', stopDrag);
 
     el.stage.addEventListener('click', (e) => {
+      if (ignoreNextClick) {
+        ignoreNextClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      if (suppressClick) {
+        suppressClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       const toggle = e.target.closest('[data-toggle]');
       if (toggle) {
         e.stopPropagation();
@@ -382,6 +430,19 @@
     return [...state.collapsed];
   }
 
+  function collapseRoomChildren(on) {
+    const walk = (n, d) => {
+      if (d === 2 && (n.children || []).length) {
+        if (on) state.collapsed.add(n.id);
+        else state.collapsed.delete(n.id);
+      }
+      (n.children || []).forEach((c) => walk(c, d + 1));
+    };
+    if (state.root) walk(state.root, 0);
+    render();
+    return [...state.collapsed];
+  }
+
   function select(id) {
     state.activeId = id;
     el.stage.querySelectorAll('.node').forEach((n) => n.classList.toggle('active', n.getAttribute('data-id') === id));
@@ -423,6 +484,22 @@
 
   function getScale() { return state.scale; }
 
+  function zoomAt(s, clientX, clientY) {
+    const before = state.scale;
+    const next = setScale(s);
+    if (next === before) return next;
+
+    const rect = el.workspace.getBoundingClientRect();
+    const offsetX = clientX - rect.left;
+    const offsetY = clientY - rect.top;
+    const mapX = (el.workspace.scrollLeft + offsetX) / before;
+    const mapY = (el.workspace.scrollTop + offsetY) / before;
+
+    el.workspace.scrollLeft = Math.max(0, mapX * next - offsetX);
+    el.workspace.scrollTop = Math.max(0, mapY * next - offsetY);
+    return next;
+  }
+
   function fit() {
     const w = parseFloat(el.stage.style.width) || 1;
     const avail = el.workspace.clientWidth - 28;
@@ -456,7 +533,7 @@
   }
 
   global.MindMap = {
-    init, setTree, setFilter, select, updateNode, collapseAll,
+    init, setTree, setFilter, select, updateNode, collapseAll, collapseRoomChildren,
     setScale, getScale, fit, focusNode, revealNode, render,
     get collapsed() { return [...state.collapsed]; }
   };

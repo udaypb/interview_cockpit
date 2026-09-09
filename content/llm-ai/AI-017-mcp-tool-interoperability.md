@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **MCP standardises the model-to-tool boundary** — servers expose tools/resources, clients (the model host) consume them. It turns an N×M integration problem into N+M.
+- **MCP is the model-tool adapter** — servers expose tools and resources; clients host the model and call them. It turns N by M integrations into N plus M.
+- **Schemas are the contract** — good tool names, arguments, descriptions, and error shapes matter more than the transport detail in an interview answer.
 
 ## Core Idea
 

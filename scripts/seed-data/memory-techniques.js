@@ -23,7 +23,7 @@ const TECHNIQUES = [
     glyph: '📅',
     what: 'Review at expanding intervals, timed to just before you would forget.',
     why: 'Each successful retrieval near the edge of forgetting resets the decay curve flatter. Massed cramming decays within days.',
-    cue: 'The colour you mark a topic IS its Leitner box. Red 1d, orange 3d, yellow 7d, green 21d - and yellow/green stretch x1.6 each consecutive pass.'
+    cue: 'The colour you mark a topic IS its Leitner box. Red 1d, orange 3d, yellow 7d, green 1d -> 1.5d -> 2d -> 3d. Yellow stretches on repeated warm passes.'
   },
   {
     id: 'dual-coding',

@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Index → cache → replicas → CDN**, in that order of cheapness. Most "scale reads" answers should start with "first, is the query indexed?"
+- **Index, cache, replica, CDN** — walk that ladder before inventing a distributed system. The cheapest read is the one you avoid or precompute.
+- **First ask whether the query is shaped correctly** — bad access patterns do not scale just because you add replicas. Fix indexing and data layout before adding machines.
 
 ## Core Idea
 

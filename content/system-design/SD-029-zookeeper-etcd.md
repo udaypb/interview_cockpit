@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Strongly consistent metadata store for coordination** — leader election, service discovery, configuration, distributed locks. Small data, high trust.
+- **Small data, high trust** — ZooKeeper/etcd store coordination facts: leaders, locks, config, membership. They are not your product database.
+- **Coordination needs consensus, not cache speed** — when two workers must not both believe they are leader, pay the consistency cost and keep the payload tiny.
 
 ## Core Idea
 

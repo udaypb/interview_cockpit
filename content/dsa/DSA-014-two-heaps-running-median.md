@@ -17,11 +17,18 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **Max-heap of the low half, min-heap of the high half** — rebalance so sizes differ by at most one, and the median is at one or both tops.
+- **Low half on a max-heap, high half on a min-heap** — the median lives at the two heap tops. Keep the halves balanced and the answer is always sitting in front of you.
+- **Insert, swap if crossed, rebalance** — if the low top is bigger than the high top, trade the roots; if one heap is too large, move one root across. That rhythm prevents drift.
+
+## Complexity & Derivation
+
+- **Typical time:** O(log n) per insert, O(1) per median read.
+- **Typical space:** O(n) for all stream elements split across the two heaps.
+- **Quick derivation:** Rebalancing moves at most one root between heaps; every heap insertion/removal costs logarithmic height.
 
 ## Core Idea
 
@@ -44,3 +51,14 @@ Splitting the stream at the median lets both halves stay heaps, so insertion is 
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
+- [ ] [Sliding Window Median](https://leetcode.com/problems/sliding-window-median/)
+
+### Stretch
+
+- [ ] [IPO](https://leetcode.com/problems/ipo/)

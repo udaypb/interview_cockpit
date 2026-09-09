@@ -17,11 +17,18 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **Iterate by interval length, and pick the element handled LAST, not first.** Thinking last is what makes the two sides independent.
+- **Solve by length, not by start** — fill small intervals first so larger intervals can reuse their inside pieces. The table grows outward.
+- **Pick the last action** — bursting the last balloon or choosing the final cut makes the left and right sides independent. Picking first keeps them tangled.
+
+## Complexity & Derivation
+
+- **Typical time:** Usually O(n^3) for split-point interval DP, sometimes O(n^2) when transitions are constant.
+- **Typical space:** O(n^2).
+- **Quick derivation:** There are O(n^2) intervals, and each interval may try O(n) split points.
 
 ## Core Idea
 
@@ -46,3 +53,15 @@ State is (i, j) over a range, and the transition splits on a partition point ins
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/)
+- [ ] [Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/)
+- [ ] [Burst Balloons](https://leetcode.com/problems/burst-balloons/)
+
+### Stretch
+
+- [ ] [Minimum Cost to Cut a Stick](https://leetcode.com/problems/minimum-cost-to-cut-a-stick/)

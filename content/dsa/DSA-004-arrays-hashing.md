@@ -17,12 +17,18 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Hash = memory of the past** — the moment a problem says "have I seen this before / what index was it at / how many times", you are holding a hash map.
 - **Trade space for a pass** — a hash map turns a nested O(n²) scan into one O(n) walk. That trade is the single most common optimisation in the whole interview.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n) for one pass with O(1) expected hash lookups.
+- **Typical space:** O(n) worst case for seen values, counts, or grouped buckets.
+- **Quick derivation:** Each element is visited once; the hash table replaces an inner scan with expected constant-time lookup/update.
 
 ## Core Idea
 
@@ -50,3 +56,18 @@ A hash map buys you O(1) lookup of anything you have already walked past, which 
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Two Sum](https://leetcode.com/problems/two-sum/)
+- [ ] [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
+- [ ] [Valid Anagram](https://leetcode.com/problems/valid-anagram/)
+- [ ] [Group Anagrams](https://leetcode.com/problems/group-anagrams/)
+- [ ] [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/)
+- [ ] [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/)
+
+### Stretch
+
+- [ ] [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/)

@@ -17,12 +17,18 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Dijkstra = BFS with a priority queue** — replace the FIFO queue with a min-heap keyed on cost. That is literally the only structural change.
 - **Negative edges break it** — a cheap edge discovered late can undercut a finalised node. Negative weights mean Bellman-Ford.
+
+## Complexity & Derivation
+
+- **Typical time:** O((V + E) log V) with adjacency lists and a binary heap.
+- **Typical space:** O(V + E) for graph plus O(V) distances and heap entries, sometimes O(E) heap entries with lazy deletion.
+- **Quick derivation:** Each edge relaxation may push a heap candidate; heap operations cost log V.
 
 ## Core Idea
 
@@ -47,3 +53,15 @@ Greedily finalising the cheapest unvisited node is correct only when extending a
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Network Delay Time](https://leetcode.com/problems/network-delay-time/)
+- [ ] [Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/)
+- [ ] [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/)
+
+### Stretch
+
+- [ ] [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/)

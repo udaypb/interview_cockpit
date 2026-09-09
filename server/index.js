@@ -60,6 +60,29 @@ function serveStatic(req, res, pathname) {
   });
 }
 
+function practiceProgress(nodes) {
+  const empty = () => ({ done: 0, total: 0, percent: 0 });
+  const all = empty();
+  const byTab = {};
+
+  for (const n of nodes) {
+    if (n.data.archived === true || n.data.status_note === 'deprecated') continue;
+    const questions = store.parsePracticeQuestions(n.body);
+    if (!questions.length) continue;
+    const done = questions.filter((q) => q.done).length;
+    byTab[n.data.tab] = byTab[n.data.tab] || empty();
+    byTab[n.data.tab].done += done;
+    byTab[n.data.tab].total += questions.length;
+    all.done += done;
+    all.total += questions.length;
+  }
+
+  for (const bucket of [all, ...Object.values(byTab)]) {
+    bucket.percent = bucket.total ? Math.round((bucket.done / bucket.total) * 100) : 0;
+  }
+  return { all, byTab };
+}
+
 /* ------------------------------------------------------------------ API */
 
 function handleApi(req, res, url) {
@@ -72,6 +95,7 @@ function handleApi(req, res, url) {
     return ok(res, {
       tabs: store.TABS,
       stats: review.stats(all),
+      practiceProgress: practiceProgress(all),
       statusMeta: review.STATUS_META,
       techniques: techniques.TECHNIQUES,
       queueCount: review.buildQueue(all, { limit: 999 }).length,
@@ -117,6 +141,7 @@ function handleApi(req, res, url) {
       body: node.body,
       file: path.relative(store.ROOT, node.file),
       related,
+      practiceQuestions: store.parsePracticeQuestions(node.body),
       due: review.isDue(node.data),
       overdue_days: (() => { const d = review.dueIn(node.data); return d === null ? null : -d; })()
     });
@@ -127,7 +152,12 @@ function handleApi(req, res, url) {
     return readJsonBody(req).then((patch) => {
       const updated = store.updateNode(arg, patch);
       if (!updated) return fail(res, 404, 'unknown node');
-      return ok(res, { data: updated.data, body: updated.body, saved: true });
+      return ok(res, {
+        data: updated.data,
+        body: updated.body,
+        practiceQuestions: store.parsePracticeQuestions(updated.body),
+        saved: true
+      });
     }).catch((err) => fail(res, 400, err.message));
   }
 
@@ -145,6 +175,44 @@ function handleApi(req, res, url) {
     const limit = Number(url.searchParams.get('limit')) || 60;
     const nodes = tab && store.tabById(tab) ? store.readTab(tab) : store.readAll();
     return ok(res, { queue: review.buildQueue(nodes, { limit }), asOf: review.today() });
+  }
+
+  // GET /api/tags - searchable index of tagged topics.
+  if (req.method === 'GET' && head === 'tags') {
+    const all = store.readAll()
+      .filter((n) => n.data.kind !== 'root'
+        && !(n.data.archived === true || n.data.status_note === 'deprecated')
+        && Array.isArray(n.data.tags)
+        && n.data.tags.length);
+    const counts = new Map();
+    const items = all.map((n) => {
+      const tags = [...new Set(n.data.tags.map((t) => String(t).trim()).filter(Boolean))];
+      tags.forEach((tag) => counts.set(tag, (counts.get(tag) || 0) + 1));
+      return {
+        id: n.data.id,
+        tab: n.data.tab,
+        kind: n.data.kind || 'topic',
+        label: n.data.label,
+        glyph: n.data.glyph || '',
+        picture: n.data.picture || '',
+        status: n.data.status || 'unset',
+        source: n.data.source || '',
+        difficulty: n.data.difficulty || '',
+        tags,
+        due: review.isDue(n.data),
+        overdue_days: (() => { const d = review.dueIn(n.data); return d === null ? null : -d; })(),
+        last_reviewed: n.data.last_reviewed || null,
+        next_review: n.data.next_review || null
+      };
+    }).filter((item) => item.tags.length);
+
+    items.sort((a, b) => a.label.localeCompare(b.label));
+    return ok(res, {
+      tags: [...counts.entries()]
+        .map(([tag, count]) => ({ tag, count }))
+        .sort((a, b) => (b.count - a.count) || a.tag.localeCompare(b.tag)),
+      items
+    });
   }
 
   // GET /api/drill?n= - interleaved retrieval set across branches

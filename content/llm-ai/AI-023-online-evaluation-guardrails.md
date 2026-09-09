@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Input guardrails catch injection and abuse; output guardrails catch PII, unsafe content and malformed structure.** Both, plus a human path for the tail.
+- **Guard both doors** — input guardrails catch injection and abuse; output guardrails catch PII, unsafe text, bad schema, and policy violations.
+- **Online evals are tripwires, not proofs** — they catch drift in live traffic, but they need human review paths for ambiguous or high-impact failures.
 
 ## Core Idea
 

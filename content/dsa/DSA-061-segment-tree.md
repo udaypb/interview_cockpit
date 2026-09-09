@@ -17,12 +17,18 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Prefix sums freeze; segment trees flex** — reach for this the moment a problem needs range queries *and* point/range updates. Prefix sums answer "sum so far" but break the instant a value changes; segment trees keep O(log n) for both.
 - **Build once, query/update in log n** — every node stores the merged answer (sum/min/max) of its range; updates ripple up, queries walk down.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n) to build, O(log n) per point/range update or query.
+- **Typical space:** O(n), commonly up to 4n slots for an array-backed tree.
+- **Quick derivation:** Each query/update descends one root-to-leaf path or visits a bounded number of nodes per level across log n levels.
 
 ## Core Idea
 
@@ -47,3 +53,14 @@ Precompute a balanced tree where each node summarizes a contiguous range; becaus
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/)
+- [ ] [Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/)
+
+### Stretch
+
+- [ ] [My Calendar III](https://leetcode.com/problems/my-calendar-iii/)

@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Match on small chunks for precision, return the parent for sufficiency.** It beats picking one chunk size for both jobs, because the two jobs conflict.
+- **Match small, answer big** — retrieve precise chunks, then return the parent section/document so the model gets enough surrounding context.
+- **One chunk size cannot serve two masters** — small chunks improve matching; large chunks improve sufficiency. Small-to-big separates those jobs.
 
 ## Core Idea
 

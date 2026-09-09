@@ -17,11 +17,18 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **Two strings ⇒ 2D table indexed by both lengths.** Edit distance, LCS and regex matching are the same skeleton with different transitions.
+- **Two strings means a 2D table of prefixes** — cell `dp[i][j]` answers "what can I do with the first i chars and first j chars?" Edit distance, LCS, and regex matching all wear this skeleton.
+- **Match moves diagonal; skip moves sideways or down** — diagonal consumes both inputs, horizontal/vertical consumes one. Draw the arrows before writing the recurrence.
+
+## Complexity & Derivation
+
+- **Typical time:** O(rows * cols) or O(lenA * lenB).
+- **Typical space:** O(rows * cols), often reducible to one row/column if reconstruction is not needed.
+- **Quick derivation:** Every cell depends on a fixed set of neighboring cells, so one fill of the matrix gives the bound.
 
 ## Core Idea
 
@@ -48,3 +55,15 @@ When the state needs two independent positions, the table is 2D and each cell de
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Unique Paths](https://leetcode.com/problems/unique-paths/)
+- [ ] [Minimum Path Sum](https://leetcode.com/problems/minimum-path-sum/)
+- [ ] [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)
+
+### Stretch
+
+- [ ] [Edit Distance](https://leetcode.com/problems/edit-distance/)

@@ -101,10 +101,12 @@ Sections are matched by their `##` heading. Use exactly these names:
 
 ```markdown
 ## Memory Hooks        <- REQUIRED. Rendered in the amber card at the top of the panel.
+## Complexity & Derivation <- REQUIRED for DSA boxes. Runtime, space, and quick derivation.
 ## Core Idea           <- The mechanism, in plain words.
 ## Recognition Signals <- What in a question tells you to reach for this.
 ## Pitfalls            <- What goes wrong under pressure.
 ## Practice            <- Problems or drills.
+## Practice Questions  <- Checkboxed problem links; [ ]/[x] is the completion state.
 ## My Notes            <- USER-OWNED. Never write here.
 ## Review Log          <- USER-OWNED. Never write here.
 ```
@@ -138,10 +140,11 @@ Two to three hooks per node. More than four and none of them stick.
 3. Set `order` to slot it where it belongs among siblings (steps of 10).
 4. Write `glyph` + `picture` (dual coding) — both, always.
 5. Write 2-3 hooks that meet the bar above.
-6. Fill Core Idea, Recognition Signals, Pitfalls, Practice.
-7. Leave every user-owned field at its default (`status: unset`, `review_count: 0`,
+6. For DSA boxes, fill Complexity & Derivation directly after Memory Hooks.
+7. Fill Core Idea, Recognition Signals, Pitfalls, Practice.
+8. Leave every user-owned field at its default (`status: unset`, `review_count: 0`,
    no `last_reviewed`/`next_review`).
-8. Run `npm run lint:content`.
+9. Run `npm run lint:content`.
 
 ## Adding a whole branch
 

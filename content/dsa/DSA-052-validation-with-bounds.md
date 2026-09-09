@@ -17,11 +17,18 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **Pass (min, max) down; do not compare only with the immediate children.** The local check passes on trees that are not BSTs — this is the single most common wrong answer in the whole tree family.
+- **Every node carries a legal range** — pass min and max down from ancestors, not just from the parent. A local child check misses deep violations.
+- **The ancestor is the trap** — a right-left grandchild can be less than the root and still pass local checks. Bounds remember the ancestors you cannot see.
+
+## Complexity & Derivation
+
+- **Typical time:** O(h) per search/insert/delete, O(log n) when balanced and O(n) when skewed.
+- **Typical space:** O(h) recursive, O(1) iterative.
+- **Quick derivation:** Each comparison chooses one child and discards the other subtree; the number of choices equals tree height.
 
 ## Core Idea
 
@@ -44,3 +51,14 @@ The BST property is global: every node in a left subtree must be below the ances
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
+- [ ] [Recover Binary Search Tree](https://leetcode.com/problems/recover-binary-search-tree/)
+
+### Stretch
+
+- [ ] [Verify Preorder Serialization of a Binary Tree](https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/)

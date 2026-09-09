@@ -4,7 +4,7 @@
   'use strict';
 
   const SUGGESTED_TAGS = ['revisit', 'weak', 'must-know', 'high-frequency', 'trap', 'ask-ai', 'mock-me'];
-  const HIDDEN_SECTIONS = ['Memory Hooks', 'My Notes', 'Review Log'];
+  const HIDDEN_SECTIONS = ['Memory Hooks', 'Pitfalls', 'Practice Questions', 'My Notes', 'Review Log'];
 
   const state = { node: null, body: '', meta: null, recall: false, onChange: null, techniques: [] };
   let el = null;
@@ -24,7 +24,7 @@
       red: { label: 'Blank', hint: 'Could not explain it — restudy from scratch.', days: 1 },
       orange: { label: 'Shaky', hint: 'Needed hints — re-derive it, do not reread.', days: 3 },
       yellow: { label: 'Warm', hint: 'Right but slow, or missed an edge case.', days: 7 },
-      green: { label: 'Teachable', hint: 'Could teach it cold, with no notes.', days: 21 }
+      green: { label: 'Teachable', hint: 'Could teach it cold, with no notes.', days: 1 }
     }[status] || null;
   }
 
@@ -51,6 +51,7 @@
     el.pic.textContent = d.picture || d.subtitle || '';
 
     const hooks = MD.section(payload.body, 'Memory Hooks');
+    const pitfalls = MD.section(payload.body, 'Pitfalls');
     const notes = MD.section(payload.body, 'My Notes').replace(/^_\(empty[^)]*\)_$/i, '');
     const rest = MD.without(payload.body, HIDDEN_SECTIONS);
 
@@ -64,6 +65,19 @@
         <div class="hooks-card"><div class="md-body">${MD.render(hooks)}</div></div>
       </div>`);
     }
+
+    if (payload.practiceQuestions && payload.practiceQuestions.length) {
+      parts.push(practiceHtml(payload.practiceQuestions));
+    }
+
+    parts.push(`<div class="section">
+      <h3>⚠️ Pitfalls<span class="hint">Edit the mistakes you want to watch for — this saves into the markdown.</span></h3>
+      <textarea class="notes pitfalls" id="pitfallsBox" placeholder="- What goes wrong under pressure?">${MD.esc(pitfalls)}</textarea>
+      <div class="savebar">
+        <button class="mini-btn" id="savePitfalls" type="button">Save to markdown</button>
+        <span class="saved" id="pitfallsSaved">Saved ✓</span>
+      </div>
+    </div>`);
 
     if (isTopic || d.kind === 'branch') {
       parts.push(`<div class="section">
@@ -120,7 +134,7 @@
     if (meta && d.next_review) {
       sched = `Marked <b>${meta.label}</b> on ${d.last_reviewed}. Next review <b>${d.next_review}</b>${d.interval_days ? ` (${d.interval_days}d interval)` : ''}. Reviewed ${d.review_count || 0}×.`;
     } else {
-      sched = 'Not marked yet. Marking sets the review date automatically — red 1 day, orange 3, yellow 7, green 21, then stretching.';
+      sched = 'Not marked yet. Marking sets the review date automatically — red 1 day, orange 3, yellow 7, green 1 → 1.5 → 2 → 3 days.';
     }
 
     return `<div class="section">
@@ -140,6 +154,33 @@
     return all.map((t) =>
       `<button class="tagchip ${set.has(t) ? 'on' : ''}" data-tag="${MD.esc(t)}" type="button">${MD.esc(t)}</button>`
     ).join('') + '<button class="tagchip custom" id="addTag" type="button">+ tag</button>';
+  }
+
+  function practiceHtml(questions) {
+    const total = questions.length;
+    const done = questions.filter((q) => q.done).length;
+    let currentBucket = null;
+    const rows = [];
+
+    questions.forEach((q) => {
+      if ((q.bucket || '') !== currentBucket) {
+        currentBucket = q.bucket || '';
+        if (currentBucket) rows.push(`<div class="practice-bucket">${MD.esc(currentBucket)}</div>`);
+      }
+      const label = MD.esc(q.title);
+      const title = q.url
+        ? `<a href="${MD.esc(q.url)}" target="_blank" rel="noopener">${label}</a>`
+        : `<span>${label}</span>`;
+      rows.push(`<label class="practice-row ${q.done ? 'done' : ''}">
+        <input type="checkbox" data-practice-index="${q.index}" ${q.done ? 'checked' : ''}>
+        <span class="practice-main">${title}</span>
+      </label>`);
+    });
+
+    return `<div class="section">
+      <h3>☑️ Practice Questions<span class="hint">${done}/${total} complete — checks save into this topic's markdown.</span></h3>
+      <div class="practice-list">${rows.join('')}</div>
+    </div>`;
   }
 
   function bind() {
@@ -195,6 +236,28 @@
         });
       });
     }
+
+    const savePitfalls = el.body.querySelector('#savePitfalls');
+    if (savePitfalls) {
+      savePitfalls.addEventListener('click', () => {
+        const box = el.body.querySelector('#pitfallsBox');
+        state.onChange({ pitfalls: box.value }, () => {
+          const flag = el.body.querySelector('#pitfallsSaved');
+          if (flag) { flag.classList.add('show'); setTimeout(() => flag.classList.remove('show'), 1600); }
+        });
+      });
+    }
+
+    el.body.querySelectorAll('[data-practice-index]').forEach((box) => {
+      box.addEventListener('change', () => {
+        state.onChange({
+          practiceQuestion: {
+            index: Number(box.getAttribute('data-practice-index')),
+            done: box.checked
+          }
+        });
+      });
+    });
   }
 
   function placeholder(tab) {

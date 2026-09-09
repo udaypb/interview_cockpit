@@ -42,6 +42,10 @@ button,input,select,textarea{font:inherit}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.primary:hover{background:#0062c4}
 .btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.progress-pill{
+  border:1px solid #d8d8de;border-radius:999px;background:#fff;color:var(--ink);
+  padding:7px 10px;font-size:12px;font-weight:750;white-space:nowrap;
+}
 .zoomgroup{display:flex;gap:4px}
 .zoomgroup .btn{min-width:32px;text-align:center;padding:7px 8px}
 
@@ -56,12 +60,12 @@ button,input,select,textarea{font:inherit}
 
 /* ------------------------------------------------------------------- map */
 .content-area{position:relative;flex:1;min-height:0;display:flex}
-.workspace{position:relative;overflow:auto;flex:1;min-height:0}
+.workspace{position:relative;overflow:auto;flex:1;min-height:0;touch-action:none}
 .map-shell{position:relative;min-width:100%;min-height:100%;cursor:grab;
   background:linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px),
              linear-gradient(0deg,rgba(0,0,0,.035) 1px,transparent 1px);
   background-size:48px 48px;}
-.map-shell.dragging{cursor:grabbing}
+.map-shell.dragging{cursor:grabbing;user-select:none}
 .stage{position:absolute;left:0;top:0;transform-origin:0 0}
 .links{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .links path{fill:none;stroke:rgba(0,113,227,.26);stroke-width:2}
@@ -165,13 +169,34 @@ button,input,select,textarea{font:inherit}
 .md-body blockquote{margin:0 0 9px;padding:7px 11px;border-left:3px solid var(--purple);background:#faf8ff;border-radius:0 8px 8px 0}
 .md-body hr{border:none;border-top:1px solid var(--hair);margin:12px 0}
 
-.hooks-card{border:1px solid #ffe2b8;background:linear-gradient(135deg,#fffaf0,#fff6e6);border-radius:12px;padding:11px 12px}
+.hooks-card{border:1px solid #f0d098;background:#fffaf0;border-radius:12px;padding:12px}
 .hooks-card .md-body h2{display:none}
-.hooks-card .md-body ul{padding-left:16px;margin-bottom:0}
+.hooks-card .md-body ul{display:flex;flex-direction:column;gap:9px;padding-left:0;margin-bottom:0;list-style:none}
+.hooks-card .md-body li{
+  margin:0;padding:10px 11px 10px 13px;border-left:4px solid #d9951f;border-radius:8px;
+  background:#fff;color:#2f2414;box-shadow:0 1px 0 rgba(0,0,0,.04);
+}
+.hooks-card .md-body li strong{display:block;margin-bottom:3px;font-size:13.5px;color:#6f4300}
+.hooks-card .md-body li p:last-child{margin-bottom:0}
+
+.practice-list{display:flex;flex-direction:column;gap:6px}
+.practice-bucket{font-size:11px;font-weight:800;color:#6e6e73;margin:6px 0 0;text-transform:uppercase;letter-spacing:.5px}
+.practice-row{
+  display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:8px;
+  border:1px solid var(--hair);border-radius:8px;background:#fff;padding:8px 9px;
+  font-size:12.5px;line-height:1.35;color:var(--ink);
+}
+.practice-row:hover{border-color:#b9d9ff;background:#fbfdff}
+.practice-row input{width:15px;height:15px;margin:1px 0 0;accent-color:var(--blue)}
+.practice-row a{color:#0057b8;text-decoration:none}
+.practice-row a:hover{text-decoration:underline}
+.practice-row.done{background:#f7f7f9;color:#7c7c82}
+.practice-row.done .practice-main{text-decoration:line-through;text-decoration-thickness:1px}
 
 .notes{width:100%;min-height:110px;resize:vertical;border:1px solid #d8d8de;border-radius:9px;padding:9px;
   color:var(--ink);background:#fbfbfd;outline:none;font:13px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
 .notes:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(0,113,227,.12)}
+.notes.pitfalls{min-height:82px}
 .savebar{display:flex;align-items:center;gap:8px;margin-top:7px}
 .saved{font-size:11px;color:var(--green);font-weight:700;opacity:0;transition:opacity .2s}
 .saved.show{opacity:1}
@@ -249,3 +274,12 @@ button,input,select,textarea{font:inherit}
 .side-body .md-body h2:first-child{margin-top:0;padding-top:0;border-top:none}
 .drawer-body .qrow + .qrow{margin-top:6px}
 .drawer-body .tech-item{margin-bottom:10px}
+.tag-browser{display:flex;flex-direction:column;gap:10px}
+.tag-search{width:100%}
+.tag-status{width:100%}
+.tag-palette{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag-palette .tagchip span{font-size:10px;color:inherit;opacity:.72;margin-left:3px}
+.tag-results{display:flex;flex-direction:column}
+.tag-result .qmain{display:flex;flex-direction:column;gap:3px}
+.tag-result-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.pill.tag-pill{background:#f5f5f7;color:#5b5b60}

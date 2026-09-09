@@ -51,8 +51,9 @@ app for the full list. The load-bearing ones:
 - **Dual coding** — every box carries a glyph *and* a picture phrase, so you see an
   image before you read words.
 - **Spaced repetition** — the colour you mark IS your Leitner box.
-  Red → 1 day, orange → 3, yellow → 7, green → 21, with yellow/green stretching ×1.6
-  each consecutive pass. Marking is the only action; the schedule is automatic.
+  Red → 1 day, orange → 3, yellow → 7, green → 1 → 1.5 → 2 → 3 days.
+  Yellow still stretches with repeated warm passes. Marking is the only action;
+  the schedule is automatic.
 - **Active recall** — **Cover & Recall** blurs the panel so you answer from memory first.
 - **Chunking** — branches are capped at ~7 children.
 - **Memory palace** — each tab is a palace, each branch a room with a fixed walk order.
@@ -68,7 +69,7 @@ app for the full list. The load-bearing ones:
 | 🔴 Blank | Could not explain it | 1 day |
 | 🟠 Shaky | Needed hints | 3 days |
 | 🟡 Warm | Right but slow, or missed an edge | 7 days, stretching |
-| 🟢 Teachable | Could teach it cold, no notes | 21 days, stretching |
+| 🟢 Teachable | Could teach it cold, no notes | 1, 1.5, 2, then 3 days |
 
 Green is a *teaching* bar, not a reading bar. Be honest — the schedule is only as
 good as the marks.

@@ -17,11 +17,18 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
-- **Name the states out loud: holding / sold / cooling.** Then write one transition per arrow. Stock problems become mechanical the moment the states are named.
+- **Name the states before the recurrence** — holding, sold, cooling, free. Once the boxes are named, each transition is just an arrow between boxes.
+- **One variable per state, one update per day** — stock DP is not about prices; it is about which state you are allowed to be in after seeing today's price.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n * states * transitions), usually O(n) when states and transitions are constant.
+- **Typical space:** O(states), often O(1).
+- **Quick derivation:** For each index/day, update a fixed set of legal states from the previous step.
 
 ## Core Idea
 
@@ -46,3 +53,15 @@ When the constraint is about what you are allowed to do next given what you just
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
+- [ ] [Best Time to Buy and Sell Stock II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/)
+- [ ] [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
+
+### Stretch
+
+- [ ] [Best Time to Buy and Sell Stock IV](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/)

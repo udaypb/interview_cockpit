@@ -18,12 +18,18 @@ status: unset
 review_count: 0
 collapsed: false
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Grow right, shrink left** — always. Right pointer adds; while the window is invalid, left pointer removes. Every sliding window you will ever write is that one loop.
 - **Contiguity is the tell** — the word *substring* or *subarray* means contiguous, which means window. The word *subsequence* means skipping is allowed, which means DP.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n) for most windows; O(n log k) if the window uses a heap or balanced tree.
+- **Typical space:** O(k) or O(distinct) for the maintained window state.
+- **Quick derivation:** The right edge advances n times and the left edge advances at most n times, so the loop is linear.
 
 ## Core Idea
 
@@ -50,3 +56,20 @@ A window keeps a running summary of a contiguous range so extending or contracti
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Warm-up
+
+- [ ] [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
+
+### Core
+
+- [ ] [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+- [ ] [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/)
+- [ ] [Permutation in String](https://leetcode.com/problems/permutation-in-string/)
+
+### Stretch
+
+- [ ] [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
+- [ ] [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)

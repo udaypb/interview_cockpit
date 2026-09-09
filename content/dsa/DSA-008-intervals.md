@@ -17,12 +17,18 @@ order: 60
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Sort by start, then one pass** — 90% of interval problems open with that line. If merging fails, try sorting by *end* (that is the greedy scheduling variant).
 - **Overlap test** — two intervals overlap iff `a.start <= b.end && b.start <= a.end`. Memorise it; deriving it under pressure wastes a minute.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n log n) from sorting, then O(n) for the sweep.
+- **Typical space:** O(1) extra if sorting in place and output is excluded; O(n) including merged output.
+- **Quick derivation:** Sorting creates local adjacency, so each interval only needs to compare with the currently open interval.
 
 ## Core Idea
 
@@ -47,3 +53,16 @@ Sorting imposes the order that makes a single sweep sufficient: once sorted by s
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Merge Intervals](https://leetcode.com/problems/merge-intervals/)
+- [ ] [Insert Interval](https://leetcode.com/problems/insert-interval/)
+- [ ] [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/)
+- [ ] [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
+
+### Stretch
+
+- [ ] [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/)

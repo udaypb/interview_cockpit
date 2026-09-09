@@ -7,9 +7,9 @@
   const $ = (id) => document.getElementById(id);
   const el = {
     tabStrip: $('tabStrip'), tabTitle: $('tabTitle'), tabBlurb: $('tabBlurb'),
-    search: $('search'), statusFilter: $('statusFilter'),
+    practiceProgress: $('practiceProgress'), search: $('search'), statusFilter: $('statusFilter'),
     zoomIn: $('zoomIn'), zoomOut: $('zoomOut'), fitBtn: $('fitBtn'),
-    expandBtn: $('expandBtn'), drillBtn: $('drillBtn'), techBtn: $('techBtn'),
+    expandBtn: $('expandBtn'), roomChildrenBtn: $('roomChildrenBtn'), tagsBtn: $('tagsBtn'), drillBtn: $('drillBtn'), techBtn: $('techBtn'),
     queueBtn: $('queueBtn'), queueCount: $('queueCount'),
     drawer: $('drawer'), drawerTitle: $('drawerTitle'), drawerBody: $('drawerBody'),
     drawerClose: $('drawerClose'), scrim: $('scrim'), toast: $('toast')
@@ -52,12 +52,27 @@
     right.insertAdjacentHTML('beforebegin', html);
   }
 
+  function renderPracticeProgress() {
+    const progress = state.boot && state.boot.practiceProgress;
+    const bucket = progress && state.tab && progress.byTab
+      ? progress.byTab[state.tab]
+      : progress && progress.all;
+    if (!bucket || !bucket.total) {
+      el.practiceProgress.textContent = 'Practice 0%';
+      el.practiceProgress.title = 'No practice checkboxes yet';
+      return;
+    }
+    el.practiceProgress.textContent = `Practice ${bucket.percent}%`;
+    el.practiceProgress.title = `${bucket.done}/${bucket.total} practice questions complete`;
+  }
+
   async function loadTab(tabId) {
     state.tab = tabId;
     const tab = state.tabs.find((t) => t.id === tabId);
     el.tabTitle.textContent = `${tab.glyph}  ${tab.label}`;
     el.tabBlurb.textContent = tab.blurb;
     renderTabs();
+    renderPracticeProgress();
 
     const tree = await API.tree(tabId);
     const collapsed = [];
@@ -88,7 +103,7 @@
     const id = state.node.data.id;
     try {
       const res = await API.patch(id, patch);
-      state.node = { ...state.node, data: res.data, body: res.body };
+      state.node = { ...state.node, data: res.data, body: res.body, practiceQuestions: res.practiceQuestions || [] };
       Panel.render(state.node);
       MindMap.updateNode(id, {
         status: res.data.status || 'unset',
@@ -101,6 +116,8 @@
         toast(`Marked ${patch.status} · next review ${res.data.next_review}`);
       } else if (patch.tags) toast('Tags saved to markdown');
       else if (patch.notes !== undefined) toast('Notes saved to markdown');
+      else if (patch.pitfalls !== undefined) toast('Pitfalls saved to markdown');
+      else if (patch.practiceQuestion) toast('Question saved to markdown');
       await refreshCounts();
       if (after) after();
     } catch (err) {
@@ -113,6 +130,7 @@
       const boot = await API.bootstrap();
       state.boot = boot;
       renderTabs();
+      renderPracticeProgress();
       el.queueCount.textContent = boot.queueCount ? `(${boot.queueCount})` : '';
     } catch (err) { /* non-fatal */ }
   }
@@ -136,6 +154,98 @@
     openDrawer('⏰ Memory Queue', `<div class="legend-note">
       As of <b>${asOf}</b>. Ordered by damage, not just lateness: a red topic one day late outranks a green one a month late.
     </div>${rows}`);
+  }
+
+  async function showTags() {
+    const data = await API.tags();
+    const selected = { tag: 'all', text: '', status: 'all' };
+
+    const shell = `<div class="legend-note">
+      Tagged topics across every tab. Search by title, tag, source, status, or picture text; click any row to open it on the map.
+    </div>
+    <div class="tag-browser">
+      <input id="tagSearch" class="search tag-search" type="search" placeholder="Search tagged items...">
+      <select id="tagStatusFilter" class="select tag-status" aria-label="Filter tagged items by status">
+        <option value="all">All marks</option>
+        <option value="red">Blank</option>
+        <option value="orange">Shaky</option>
+        <option value="yellow">Warm</option>
+        <option value="green">Cold-teachable</option>
+        <option value="unset">Untouched</option>
+      </select>
+      <div class="tag-palette" id="tagPalette"></div>
+      <div class="tag-results" id="tagResults"></div>
+    </div>`;
+
+    openDrawer('Tagged Items', shell);
+
+    const palette = $('tagPalette');
+    const results = $('tagResults');
+    const search = $('tagSearch');
+    const statusFilter = $('tagStatusFilter');
+
+    function renderTagPalette() {
+      const allCount = data.items.length;
+      const chips = [{ tag: 'all', count: allCount }]
+        .concat(data.tags)
+        .map((t) => `<button class="tagchip ${selected.tag === t.tag ? 'on' : ''}" data-drawer-tag="${MD.esc(t.tag)}" type="button">
+          ${MD.esc(t.tag)} <span>${t.count}</span>
+        </button>`).join('');
+      palette.innerHTML = chips || '<div class="legend-note">No tagged items yet.</div>';
+    }
+
+    function itemMatches(item) {
+      if (selected.tag !== 'all' && !item.tags.includes(selected.tag)) return false;
+      if (selected.status !== 'all' && (item.status || 'unset') !== selected.status) return false;
+      if (!selected.text) return true;
+      const tab = state.tabs.find((t) => t.id === item.tab);
+      const hay = [
+        item.id, item.label, item.picture, item.source, item.difficulty, item.status,
+        tab ? tab.label : item.tab, item.tags.join(' ')
+      ].join(' ').toLowerCase();
+      return hay.includes(selected.text);
+    }
+
+    function renderResults() {
+      const filtered = data.items.filter(itemMatches);
+      if (!filtered.length) {
+        results.innerHTML = '<div class="legend-note">No tagged items match this filter.</div>';
+        return;
+      }
+      results.innerHTML = filtered.map((item) => {
+        const tab = state.tabs.find((t) => t.id === item.tab);
+        const tags = item.tags.map((tag) => `<span class="pill tag-pill">${MD.esc(tag)}</span>`).join('');
+        const due = item.due ? `<span class="pill due">${item.overdue_days > 0 ? `${item.overdue_days}d overdue` : 'due'}</span>` : '';
+        return `<div class="qrow tag-result" data-goto="${MD.esc(item.id)}" data-tab="${MD.esc(item.tab)}">
+          <span class="dot ${MD.esc(item.status || 'unset')}"></span>
+          <span class="qmain">
+            <strong>${item.glyph ? MD.esc(item.glyph) + ' ' : ''}${MD.esc(item.label)}</strong>
+            <small>${tab ? tab.glyph + ' ' + MD.esc(tab.label) : MD.esc(item.tab)} · ${MD.esc(item.status || 'unset')}${item.next_review ? ` · next ${MD.esc(item.next_review)}` : ''}</small>
+            <span class="tag-result-tags">${tags}</span>
+          </span>
+          ${due}
+        </div>`;
+      }).join('');
+    }
+
+    palette.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-drawer-tag]');
+      if (!chip) return;
+      selected.tag = chip.getAttribute('data-drawer-tag');
+      renderTagPalette();
+      renderResults();
+    });
+    search.addEventListener('input', (e) => {
+      selected.text = e.target.value.trim().toLowerCase();
+      renderResults();
+    });
+    statusFilter.addEventListener('change', (e) => {
+      selected.status = e.target.value;
+      renderResults();
+    });
+
+    renderTagPalette();
+    renderResults();
   }
 
   async function showDrill() {
@@ -209,7 +319,14 @@
       el.expandBtn.textContent = collapsing ? 'Expand all' : 'Collapse all';
       MindMap.fit();
     });
+    el.roomChildrenBtn.addEventListener('click', () => {
+      const collapsing = el.roomChildrenBtn.textContent.startsWith('Collapse');
+      MindMap.collapseRoomChildren(collapsing);
+      el.roomChildrenBtn.textContent = collapsing ? 'Expand room children' : 'Collapse room children';
+      MindMap.fit();
+    });
     el.queueBtn.addEventListener('click', showQueue);
+    el.tagsBtn.addEventListener('click', showTags);
     el.drillBtn.addEventListener('click', showDrill);
     el.techBtn.addEventListener('click', showTechniques);
     el.drawerClose.addEventListener('click', closeDrawer);

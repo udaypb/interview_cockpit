@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Normalise for write integrity, denormalise for read speed.** Denormalisation is a cache with no invalidation logic — you own the consistency problem you just created.
+- **Normalise to protect writes; denormalise to speed reads** — one source of truth reduces update bugs, copied data reduces joins.
+- **Denormalised data is a cache with ownership problems** — once you duplicate a field, you own invalidation, backfills, and disagreement between copies.
 
 ## Core Idea
 

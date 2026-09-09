@@ -17,12 +17,18 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-07
 ---
 ## Memory Hooks
 
 - **Sorting is a preprocessing step, not an answer** — it costs O(n log n) and buys you order. Always ask what the order buys before paying for it.
 - **Stability matters** — when you sort by a second key, stability is what preserves the first. Know whether your language default is stable (Python/Java objects yes, C++ `sort` no).
+
+## Complexity & Derivation
+
+- **Typical time:** O(n log n) for comparison sort; O(n + k) for counting/radix when key range is bounded.
+- **Typical space:** O(1) to O(n), depending on sort stability and language implementation.
+- **Quick derivation:** Comparison sorting needs enough comparisons to distinguish n! orders, giving the n log n lower bound.
 
 ## Core Idea
 
@@ -47,3 +53,15 @@ Comparison sorts bottom out at O(n log n); counting/radix sorts beat that by exp
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [ ] [Sort Colors](https://leetcode.com/problems/sort-colors/)
+- [ ] [Merge Intervals](https://leetcode.com/problems/merge-intervals/)
+- [ ] [Largest Number](https://leetcode.com/problems/largest-number/)
+
+### Stretch
+
+- [ ] [Queue Reconstruction by Height](https://leetcode.com/problems/queue-reconstruction-by-height/)

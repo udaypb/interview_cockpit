@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Gateway = north-south (client to system); mesh = east-west (service to service).** Auth, rate limiting and routing sit at the gateway so services do not each reimplement them.
+- **Gateway is north-south; mesh is east-west** — clients hit the gateway, services talk through the mesh. Direction tells you where auth, routing, retries, and telemetry belong.
+- **Do not make every service rebuild the front door** — rate limits, auth, request shaping, and edge routing belong once at the gateway unless a service truly owns the rule.
 
 ## Core Idea
 

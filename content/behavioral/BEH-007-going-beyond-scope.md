@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Unassigned + shipped + measured.** All three or it is not an ownership story: nobody asked, you delivered it, and you know the number.
+- **Unassigned, shipped, measured** — all three are required. Nobody asked, you delivered, and you know the impact number.
+- **Ownership is noticing the gap before it becomes assigned work** — frame the story around the moment you saw the missing piece and chose to close it.
 
 ## Core Idea
 

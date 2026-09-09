@@ -17,16 +17,29 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
+collapsed: false
 ---
 ## Memory Hooks
 
 - **Pre / In / Post = when you touch the parent** — before children, between them, after them. Post-order is the one that lets a child report upward, which is why every "compute something from below" problem is post-order.
 - **Return-value recursion** — decide what one node returns to its parent and the code is four lines. Most tree problems are "what does a subtree need to report?"
 
+## Complexity & Derivation
+
+- **Typical time:** O(n) for DFS/BFS over all nodes.
+- **Typical space:** O(h) for recursive DFS stack, O(w) for BFS queue, O(n) worst case.
+- **Quick derivation:** Each node contributes constant work once; the auxiliary bound is the largest active frontier or call stack.
+
 ## Core Idea
 
 Trees are recursion made visible: each node poses the same problem on a strictly smaller input. DFS explores depth (call stack), BFS explores breadth (queue) and gives you levels.
+
+## Strategy Cheatcode
+
+- Ask what one node must return to its parent: height, sum, path, validity, or a tuple.
+- Pick traversal by when the parent can be solved: pre-order for carrying state downward, post-order for combining children upward, BFS for levels.
+- For root-finding from unordered nodes, mark every child; the node never marked as a child is the root.
 
 ## Recognition Signals
 
@@ -45,7 +58,22 @@ Trees are recursion made visible: each node poses the same problem on a strictly
 - Binary Tree Level Order Traversal
 - Lowest Common Ancestor
 - Serialize and Deserialize Binary Tree
+- Find Root of N-Ary Tree
 
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Warm-up
+
+- [ ] [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/)
+
+### Core
+
+- [ ] [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+- [ ] [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
+- [ ] [Same Tree](https://leetcode.com/problems/same-tree/)
+- [ ] [Subtree of Another Tree](https://leetcode.com/problems/subtree-of-another-tree/)
+- [ ] [Find Root of N-Ary Tree](https://leetcode.com/problems/find-root-of-n-ary-tree/)

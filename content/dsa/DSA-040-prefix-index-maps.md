@@ -14,14 +14,25 @@ source: algomonster
 trap: false
 links: []
 order: 20
-status: unset
-review_count: 0
+status: orange
+review_count: 1
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
+last_reviewed: 2026-09-09
+next_review: 2026-09-12
+review_streak: 0
+interval_days: 3
 ---
 ## Memory Hooks
 
-- **Store the index, not just the presence.** The moment a problem wants a distance, span, or "the other half of the pair", you need where, not whether.
+- **Store where, not just whether** — if the question asks for a span, distance, or earliest match, presence is not enough. The index is the missing half of the answer.
+- **First index is usually the valuable one** — for longest subarray/span problems, keep the earliest time a prefix appeared; replacing it throws away length.
+
+## Complexity & Derivation
+
+- **Typical time:** O(n) to build; O(1) per range query or range update marker.
+- **Typical space:** O(n) for the prefix or difference array; O(n) more if a prefix-count map is needed.
+- **Quick derivation:** Pay once to store cumulative state, then any range becomes subtraction of two stored boundaries.
 
 ## Core Idea
 
@@ -45,3 +56,22 @@ Keeping value → index while scanning lets you answer "has the complement appea
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Practice Questions
+
+### Core
+
+- [x] [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
+- [ ] [Contiguous Array](https://leetcode.com/problems/contiguous-array/)
+- [ ] [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/)
+- [ ] [Binary Subarrays With Sum](https://leetcode.com/problems/binary-subarrays-with-sum/)
+
+### Stretch
+
+- [ ] [Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/)
+
+## Review Log
+
+| Date | Marked | Interval | Note |
+|------|--------|----------|------|
+| 2026-09-09 | orange | 3d |  |

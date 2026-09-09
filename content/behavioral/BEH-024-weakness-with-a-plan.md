@@ -21,7 +21,8 @@ last_updated: 2026-09-06
 ---
 ## Memory Hooks
 
-- **Real, relevant-but-not-disqualifying, and actively being worked on.** All three conditions. A fake weakness is worse than a real one.
+- **Real, relevant, not disqualifying** — the weakness must be honest enough to believe and bounded enough not to scare them.
+- **A weakness answer needs an operating system** — trigger, mitigation, habit, and evidence of improvement. Without a plan, it is just a confession.
 
 ## Core Idea
 
