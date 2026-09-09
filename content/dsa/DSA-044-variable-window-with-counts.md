@@ -17,7 +17,7 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -50,10 +50,6 @@ The window carries a running count of its contents plus a "how many constraints 
 - Longest Repeating Character Replacement
 - Longest Substring with At Most K Distinct
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -66,3 +62,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

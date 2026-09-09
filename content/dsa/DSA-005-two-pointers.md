@@ -17,7 +17,7 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -54,10 +54,6 @@ When the input has order, moving one pointer strictly increases the candidate an
 - Container With Most Water
 - Trapping Rain Water
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Warm-up
@@ -74,3 +70,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 
 - [ ] [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
 - [ ] [4Sum](https://leetcode.com/problems/4sum/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

@@ -16,7 +16,7 @@ walk_order: 4
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -34,15 +34,6 @@ last_updated: 2026-09-07
 
 This room groups 6 topics. Chunking works because working memory holds only a handful of slots — one room is one slot.
 
-## Contents
-
-- Graph Representation & Traversal
-- BFS & Shortest Path (Unweighted)
-- Topological Sort
-- Union-Find (DSU)
-- Dijkstra & Weighted Paths
-- Minimum Spanning Tree
-
 ## Practice Questions
 
 ### Core
@@ -58,6 +49,15 @@ This room groups 6 topics. Chunking works because working memory holds only a ha
 ### Hard
 
 - [ ] [Word Ladder](https://leetcode.com/problems/word-ladder/)
+
+## Contents
+
+- Graph Representation & Traversal
+- BFS & Shortest Path (Unweighted)
+- Topological Sort
+- Union-Find (DSU)
+- Dijkstra & Weighted Paths
+- Minimum Spanning Tree
 
 ## My Notes
 

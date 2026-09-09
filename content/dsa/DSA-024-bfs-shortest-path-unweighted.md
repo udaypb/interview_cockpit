@@ -17,7 +17,7 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -55,11 +55,6 @@ BFS explores in order of distance, so it answers "fewest steps" on unweighted gr
 - Rotting Oranges
 - Word Ladder
 - 01 Matrix
-- Minimum Knight Moves
-
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
 
 ## Practice Questions
 
@@ -73,3 +68,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 
 - [ ] [Shortest Path in Binary Matrix](https://leetcode.com/problems/shortest-path-in-binary-matrix/)
 - [ ] [Minimum Knight Moves](https://leetcode.com/problems/minimum-knight-moves/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

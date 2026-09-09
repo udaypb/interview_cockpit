@@ -1,7 +1,7 @@
 ---
 id: DSA-061
 tab: dsa
-parent: DSA-008
+parent: DSA-081
 kind: topic
 label: Segment Tree
 subtitle: ""
@@ -17,7 +17,7 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 

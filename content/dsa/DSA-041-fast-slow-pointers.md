@@ -17,7 +17,7 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -50,10 +50,6 @@ Two pointers at different speeds turn "I need to know something about position r
 - Middle of the Linked List
 - Find the Duplicate Number
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -66,3 +62,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

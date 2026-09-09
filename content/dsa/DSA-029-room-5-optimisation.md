@@ -16,7 +16,7 @@ walk_order: 5
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -34,11 +34,6 @@ last_updated: 2026-09-07
 
 This room groups 2 topics. Chunking works because working memory holds only a handful of slots — one room is one slot.
 
-## Contents
-
-- DP Foundations: State & Transition
-- Greedy
-
 ## Practice Questions
 
 ### Core
@@ -54,6 +49,11 @@ This room groups 2 topics. Chunking works because working memory holds only a ha
 ### Hard
 
 - [ ] [Edit Distance](https://leetcode.com/problems/edit-distance/)
+
+## Contents
+
+- DP Foundations: State & Transition
+- Greedy
 
 ## My Notes
 

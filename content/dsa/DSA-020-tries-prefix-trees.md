@@ -17,7 +17,7 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -53,13 +53,6 @@ A trie shares storage for common prefixes, turning prefix queries into a walk do
 - Implement Trie
 - Design Add and Search Words
 - Word Search II
-- Design Search Autocomplete System
-- Implement HTTP Route Matching for a Web Framework
-- Multi-Pattern String Replacement
-
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
 
 ## Practice Questions
 
@@ -75,3 +68,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 - [ ] [Design Search Autocomplete System](https://leetcode.com/problems/design-search-autocomplete-system/)
 - [ ] Implement HTTP Route Matching for a Web Framework
 - [ ] Multi-Pattern String Replacement
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

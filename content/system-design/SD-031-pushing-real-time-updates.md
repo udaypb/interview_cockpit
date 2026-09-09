@@ -17,12 +17,11 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **The hard part is finding the socket** — protocol choice is secondary; you need to know which server holds each user's connection.
-- **Registry plus pub/sub is the shape** — registry maps user to connection host; pub/sub carries events to the right host for fan-out.
+- **Connection state is the hard part, not the protocol.** You need a registry of which server holds which user's connection, and a pub/sub bus so any server can reach any user.
 
 ## Core Idea
 

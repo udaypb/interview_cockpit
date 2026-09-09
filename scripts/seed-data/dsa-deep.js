@@ -25,6 +25,34 @@ module.exports = {
         signals: ['"return the indices"', '"longest subarray with property X"'],
         pitfalls: ['Overwriting an earlier index when the problem wants the *first* occurrence.'],
         practice: ['Two Sum', 'Longest Consecutive Sequence', 'Contiguous Array']
+      },
+{
+        label: 'Cyclic Sort & Index-as-Hash', glyph: '♻️', difficulty: 'medium', source: 'algomonster',
+complexity: { time: 'O(n).', space: 'O(1) beyond the input.',
+  derivation: 'Every swap places at least one value at its final index, so at most n swaps occur across the whole pass.' },
+        tags: ['pattern', 'underrated', 'must-know'],
+        picture: 'Numbered seats: send every ticket-holder to their own seat and see which seat stays empty.',
+        hooks: ['**When values are in the range 1..n, the array IS the hash table.** Place value v at index v−1 and the misplacement tells you the answer — O(n) time, O(1) extra space.',
+                '**The tell is "without extra space" plus a bounded value range.** That combination rules out a hash set and points straight here.'],
+        core: 'A bounded value range means each value has a home index, so a single pass of swaps sorts by construction. Whatever is left out of place identifies the missing, duplicated or extra element.',
+        signals: ['"find the missing number"', '"first missing positive"', '"find all duplicates"', '"without extra space" + values 1..n'],
+        pitfalls: ['Using a `for` loop with a single increment while swapping — you must re-check the current index after a swap, so use `while`.',
+                   'Off-by-one between value v and index v−1.'],
+        practice: ['Missing Number (LC 268)', 'First Missing Positive (LC 41)', 'Find All Duplicates in an Array (LC 442)', 'Set Mismatch (LC 645)']
+      },
+      {
+        label: 'String Building & Parsing', glyph: '🧶', difficulty: 'easy', source: 'foundations',
+complexity: { time: 'O(n) with a builder; O(n^2) if you concatenate in a loop.', space: 'O(n) for the output buffer.',
+  derivation: 'Immutable strings copy the whole buffer per concatenation, giving 1+2+...+n work; a builder appends in amortised O(1).' },
+        tags: ['fundamental', 'trap'],
+        trap: true,
+        picture: 'Knitting one long scarf instead of re-knitting the whole thing after every stitch.',
+        hooks: ['**Concatenating in a loop is O(n²).** Strings are immutable in Java/Python/C#, so `s += c` copies everything each time. Use a builder or a list and join once.',
+                '**Parsing is a state machine — say the states out loud.** In a number? In a sign? Just saw a dot? That framing turns the messy string problems into mechanical ones.'],
+        core: 'String immutability makes naive building quadratic, and most "hard" string problems are really small state machines over characters plus careful boundary handling.',
+        signals: ['building output character by character', '"valid number"/"atoi"/"basic calculator"', '"reverse words"'],
+        pitfalls: ['Quadratic concatenation in a hot loop.', 'Unicode: length in code units is not length in characters.'],
+        practice: ['String to Integer (atoi) (LC 8)', 'Reverse Words in a String (LC 151)', 'Basic Calculator (LC 224)', 'Valid Number (LC 65)']
       }
     ],
     'Two Pointers': [
@@ -145,6 +173,20 @@ module.exports = {
         signals: ['"level order"', '"right side view"', '"minimum depth"', '"zigzag"'],
         pitfalls: ['Reading `queue.length` inside the loop after you have already pushed children.'],
         practice: ['Binary Tree Level Order Traversal', 'Binary Tree Right Side View', 'Minimum Depth of Binary Tree']
+      },
+{
+        label: 'Serialize & Reconstruct', glyph: '📦', difficulty: 'hard', source: 'neetcode',
+complexity: { time: 'O(n) to serialise and O(n) to rebuild.', space: 'O(n) for the output plus O(h) recursion.',
+  derivation: 'Each node is emitted once and consumed once; a hash map of value to index keeps the two-traversal rebuild linear.' },
+        tags: ['pattern', 'must-know'],
+        picture: 'Flat-packing a tree with null markers so it can be rebuilt with no ambiguity.',
+        hooks: ['**Nulls are the shape.** A pre-order walk that emits a sentinel for every empty child is uniquely rebuildable; one that skips nulls is not.',
+                '**Two traversals pin a tree without sentinels** — pre-order gives you the root, in-order tells you where it splits. Either sentinels or two orders; never neither.'],
+        core: 'Serialisation must preserve structure, not just values. Pre-order with null markers encodes shape inline; the pre-order + in-order pair encodes it by intersection, which is why that pair is the classic reconstruct problem.',
+        signals: ['"serialize and deserialize"', '"construct tree from preorder and inorder"', '"encode a tree as a string"'],
+        pitfalls: ['Assuming values are unique when reconstructing from two traversals — the index lookup breaks if they are not.',
+                   'Using in-order alone, which is ambiguous.'],
+        practice: ['Serialize and Deserialize Binary Tree (LC 297)', 'Construct Binary Tree from Preorder and Inorder (LC 105)', 'Serialize and Deserialize BST (LC 449)']
       }
     ],
     'Binary Search Trees': [
@@ -234,10 +276,282 @@ module.exports = {
         pitfalls: ['Assuming greedy works because the sample passes — coin change with arbitrary denominations is the classic counterexample.'],
         practice: ['Non-overlapping Intervals', 'Minimum Number of Arrows', 'Task Scheduler']
       }
+    ],
+    'Data Structure Design': [
+      {
+        label: 'Hash Map + Doubly Linked List', glyph: '🔗', difficulty: 'hard', source: 'neetcode',
+complexity: { time: 'O(1) for get, put and evict.', space: 'O(capacity) for the map plus one node per entry.',
+  derivation: 'Map lookup is O(1); splicing a node with known neighbours is O(1); eviction reads the tail pointer directly.' },
+        tags: ['design', 'must-know', 'high-frequency'],
+        picture: 'A cloakroom where every ticket knows its exact peg, and the pegs are on a rail you can reorder instantly.',
+        hooks: ['**Bolt #1 — O(1) lookup + O(1) reorder.** The map finds the node; the linked list moves it. Neither can do both alone, which is the whole reason they are paired.',
+                '**The list is ordered by recency, head to tail.** Touch a key, splice its node to the head. Evict from the tail. No scanning, ever.'],
+        core: 'A hash map gives O(1) address-of; a doubly linked list gives O(1) unlink-and-relink because each node carries both neighbours. Together they hit O(1) for get, put and evict — the exact signature LRU demands.',
+        signals: ['"LRU cache"', '"LFU cache"', '"O(1) get and put"', 'any cache with eviction'],
+        pitfalls: ['Using a singly linked list — you cannot unlink in O(1) without the previous pointer.',
+                   'Forgetting to update the map when you evict the tail, leaving a dangling key.'],
+        practice: ['LRU Cache (LC 146)', 'LFU Cache (LC 460)', 'Design Browser History (LC 1472)']
+      },
+      {
+        label: 'Array + Index Map', glyph: '🎰', difficulty: 'medium', source: 'algomonster',
+complexity: { time: 'O(1) insert, delete and getRandom.', space: 'O(n) for the array plus the index map.',
+  derivation: 'Deletion swaps the hole with the last element, so no shifting occurs; random picks one uniform index.' },
+        tags: ['design', 'must-know'],
+        picture: 'A row of numbered lockers plus a directory; to remove one you swap in the last locker and shorten the row.',
+        hooks: ['**Bolt #2 — O(1) random pick + O(1) delete.** An array gives uniform random indexing; a map gives value→index. The trick is deleting by *swapping with the last element* and popping.',
+                '**Random access is why you cannot use a set.** Sets have no index, so you cannot pick uniformly at random in O(1).'],
+        core: 'Order does not matter, so deletion is free: overwrite the hole with the final element, fix that element index in the map, and shrink. This is the only structure that gives insert, delete and getRandom all in O(1).',
+        signals: ['"insert, delete and getRandom in O(1)"', '"randomized set"', 'uniform random sampling with removal'],
+        pitfalls: ['Deleting the last element and then trying to fix its index — handle the self-swap case.'],
+        practice: ['Insert Delete GetRandom O(1) (LC 380)', 'Insert Delete GetRandom O(1) Duplicates Allowed (LC 381)']
+      },
+      {
+        label: 'Augmented Stack', glyph: '🥞', difficulty: 'easy', source: 'neetcode',
+complexity: { time: 'O(1) push, pop and the aggregate query.', space: 'O(n) — one cached aggregate per frame.',
+  derivation: 'Each frame stores the aggregate for the prefix beneath it, so a pop restores the previous answer with no recomputation.' },
+        tags: ['design'],
+        picture: 'Every plate carries a sticky note saying the smallest plate below it.',
+        hooks: ['**Bolt #3 — carry the answer up with each frame.** Store (value, min-so-far) per entry instead of recomputing. Push and pop both stay O(1).',
+                '**When a query is "the best among everything currently in here", augment rather than scan.**'],
+        core: 'A stack already gives O(1) push/pop; the extra invariant is that each frame caches the aggregate for the prefix beneath it, so popping automatically restores the previous answer with no bookkeeping.',
+        signals: ['"min stack"/"max stack"', '"O(1) retrieve minimum"', 'stack with a range or increment operation'],
+        pitfalls: ['Storing one global min — it is wrong after a pop. The min must be per-frame.'],
+        practice: ['Min Stack (LC 155)', 'Design a Stack With Increment Operation (LC 1381)', 'Maximum Frequency Stack (LC 895)']
+      },
+      {
+        label: 'Versioned Entries + Binary Search', glyph: '🕰️', difficulty: 'medium', source: 'algomonster',
+complexity: { time: 'O(1) set, O(log n) get for n versions of that key.', space: 'O(total writes) — history is never discarded.',
+  derivation: 'Appends arrive in time order so the per-key list is already sorted; a get is a predecessor search over it.' },
+        tags: ['design', 'underrated'],
+        picture: 'Each key keeps a dated logbook, and you binary search the dates for the last entry at or before your timestamp.',
+        hooks: ['**Bolt #4 — point-in-time reads.** Append (timestamp, value) per key, never overwrite. Reads binary search for the newest entry ≤ the requested time.',
+                '**Appends keep the list sorted for free**, which is what makes the binary search legal without any sorting step.'],
+        core: 'Immutable append-only history per key turns "what was the value at time T" into a predecessor search — O(1) writes, O(log n) reads, and the full history retained.',
+        signals: ['"time based key-value store"', '"snapshot"/"version"', '"value at time T"'],
+        pitfalls: ['Binary searching for an exact match instead of the floor — the exact timestamp usually is not present.'],
+        practice: ['Time Based Key-Value Store (LC 981)', 'Snapshot Array (LC 1146)', 'Online Election (LC 911)']
+      },
+      {
+        label: 'Time-Window Deque', glyph: '🎟️', difficulty: 'medium', source: 'algomonster',
+complexity: { time: 'Amortised O(1) per event.', space: 'O(events in the window), or O(buckets) if bucketed.',
+  derivation: 'Each event is pushed once and popped once when it expires, so total work is linear in events.' },
+        tags: ['design'],
+        picture: 'A ticket queue where anything stamped more than five minutes ago is torn off the front.',
+        hooks: ['**Bolt #5 — bounded recent history.** Push timestamps on the back; pop from the front while the front is older than the window. Amortised O(1).',
+                '**This is a sliding window over time rather than over indices** — same grow-right/shrink-left loop, different axis.'],
+        core: 'Because timestamps arrive in non-decreasing order, expiry is always from the front, so a deque keeps exactly the live events with no scanning. Fixed-capacity variants use a circular buffer instead.',
+        signals: ['"hit counter"', '"rate limiter"', '"moving average from a data stream"', '"last N seconds"'],
+        pitfalls: ['Storing every event when only a per-second count is needed — bucket by second to bound memory.'],
+        practice: ['Design Hit Counter (LC 362)', 'Logger Rate Limiter (LC 359)', 'Moving Average from Data Stream (LC 346)']
+      },
+      {
+        label: 'Lazy Iterator & Flattening', glyph: '🪆', difficulty: 'medium', source: 'neetcode',
+complexity: { time: 'O(1) amortised per next(); O(total) across a full traversal.', space: 'O(nesting depth), not O(elements).',
+  derivation: 'Each container is opened once; the stack only ever holds the current path down the nesting.' },
+        tags: ['design'],
+        picture: 'Russian dolls opened only when someone actually asks for the next one.',
+        hooks: ['**Bolt #6 — produce on demand, never materialise.** Keep a stack of un-opened containers; `next()` unwraps just enough to yield one element.',
+                '**`hasNext()` does the real work.** It advances past exhausted layers so `next()` can be trivial — putting that logic in `next()` is what makes these problems messy.'],
+        core: 'Flattening eagerly costs O(total) memory and breaks on infinite sources. A stack of iterators defers the work, so memory is proportional to nesting depth rather than element count.',
+        signals: ['"design an iterator"', '"flatten nested list"', '"peeking iterator"', '"zigzag iterator"'],
+        pitfalls: ['Calling `next()` inside `hasNext()` and consuming an element you have not returned.'],
+        practice: ['Flatten Nested List Iterator (LC 341)', 'Peeking Iterator (LC 284)', 'RLE Iterator (LC 900)', 'Binary Search Tree Iterator (LC 173)']
+      },
+      {
+        label: 'Heap + Lazy Deletion', glyph: '🗑️', difficulty: 'hard', source: 'algomonster',
+complexity: { time: 'O(log n) amortised per operation.', space: 'O(operations) worst case, since stale entries linger.',
+  derivation: 'A stale entry is popped at most once and never re-pushed, so its cost amortises across the operations.' },
+        tags: ['design', 'underrated'],
+        picture: 'A leaderboard where outdated scores are not erased, just ignored when they surface at the top.',
+        hooks: ['**Bolt #7 — running best when entries can change or be removed.** Heaps cannot delete from the middle, so you do not: push the new value and discard stale tops on read.',
+                '**Validate at the top, not at the source.** Keep the authoritative value in a map; when you peek, pop anything whose heap value disagrees with the map.'],
+        core: 'Lazy deletion trades memory for time: the heap may hold obsolete entries, but each is popped at most once, so amortised cost stays O(log n) and you avoid a bespoke indexed heap.',
+        signals: ['"stock price fluctuation"', '"design Twitter feed"', 'running max/min where values update', 'task scheduler with cancellation'],
+        pitfalls: ['Forgetting the map check and returning a stale maximum.',
+                   'Unbounded growth if stale entries are never popped — trigger cleanup on read.'],
+        practice: ['Stock Price Fluctuation (LC 2034)', 'Design Twitter (LC 355)', 'Single-Threaded CPU (LC 1834)']
+      }
     ]
   },
 
+  /* Topics appended to existing rooms. */
+  branchTopics: {
+    'Room 5 · Optimisation': [
+      {
+        label: 'Bit Manipulation', glyph: '🔟', difficulty: 'medium', source: 'neetcode',
+complexity: { time: 'O(1) per bit operation; O(number of bits) to scan a word.', space: 'O(1).',
+  derivation: 'A machine word is fixed width, so masking and shifting are single instructions regardless of value.' },
+        tags: ['pattern', 'must-know'],
+        picture: 'A row of light switches you flip, mask off, and read as one number.',
+        hooks: ['**The four moves:** `x & 1` reads the last bit, `x >> 1` drops it, `x & (x-1)` clears the lowest set bit, `x ^ x = 0` cancels pairs. Almost every bit problem is those four.',
+                '**XOR is the pair-canceller.** If everything appears twice except one thing, XOR the whole array and the survivor is your answer — O(n) time, O(1) space.'],
+        core: 'Integers are fixed-width bit vectors, so set membership over a small universe becomes a single machine word: union is OR, intersection is AND, toggle is XOR, and "is member" is a shift plus AND. That is why bitmasks make exponential subset enumeration cheap.',
+        signals: ['"single number"', '"count set bits"', '"without using + or -"', '"subsets of at most ~20 items"', 'powers of two'],
+        pitfalls: ['Right-shifting a negative number — arithmetic shift keeps the sign bit and loops forever in a naive counter; use unsigned shift or mask.',
+                   'Assuming 32 bits in Python, where ints are arbitrary precision.'],
+        practice: ['Single Number (LC 136)', 'Number of 1 Bits (LC 191)', 'Counting Bits (LC 338)', 'Sum of Two Integers (LC 371)', 'Reverse Bits (LC 190)'],
+        children: [
+          {
+            label: 'XOR Tricks & Single Number', glyph: '⊕', difficulty: 'medium', source: 'neetcode', tags: ['pattern'],
+complexity: { time: 'O(n).', space: 'O(1).',
+  derivation: 'XOR is associative and self-inverse, so one linear pass cancels every pair regardless of order.' },
+            picture: 'Everyone pairs off and vanishes; whoever is left standing is the answer.',
+            hooks: ['**a ^ a = 0 and a ^ 0 = a.** Those two identities solve the whole family: duplicates annihilate, the unique value survives.',
+                    '**Two unique values? Split by a differing bit.** XOR everything to get `a^b`, take its lowest set bit, and partition the array on that bit — now each half has one unique.'],
+            core: 'XOR is addition without carry, making it associative, commutative and self-inverse. That makes it the natural tool for cancelling duplicates and for finding a missing element against a known range.',
+            signals: ['"appears once, others twice"', '"missing number"', '"two numbers appear once"'],
+            pitfalls: ['Reaching for XOR when duplicates appear three times — that needs bit-counting mod 3, not XOR.'],
+            practice: ['Single Number (LC 136)', 'Single Number II (LC 137)', 'Single Number III (LC 260)', 'Missing Number (LC 268)']
+          },
+          {
+            label: 'Bitmask Enumeration', glyph: '🎚️', difficulty: 'hard', source: 'algomonster', tags: ['pattern', 'rare'],
+complexity: { time: 'O(2^n) subsets, or O(2^n * n) if each is scanned; O(3^n) over all submask pairs.', space: 'O(2^n) for a DP table over masks.',
+  derivation: 'There are 2^n subsets of n items, and the odometer visits each mask exactly once.' },
+            picture: 'A binary odometer from 0 to 2^n − 1, each reading naming one subset.',
+            hooks: ['**Loop `mask` from 0 to (1<<n)−1 and every subset appears exactly once.** Bit i set means item i is chosen.',
+                    '**n ≤ ~20 in the constraints is the signal.** 2^20 is a million — fine. 2^30 is not.'],
+            core: 'Encoding a subset as an integer makes the set the DP state, which is what enables bitmask DP over permutations and assignments (travelling salesman, task assignment).',
+            signals: ['"n ≤ 20"', '"assign n tasks to n people"', '"visit every city once"', 'subset-sum over small n'],
+            pitfalls: ['Iterating submasks incorrectly — the idiom is `for (s = mask; s; s = (s-1) & mask)`.'],
+            practice: ['Subsets (LC 78)', 'Partition to K Equal Sum Subsets (LC 698)', 'Shortest Path Visiting All Nodes (LC 847)']
+          }
+        ]
+      },
+      {
+        label: 'Math & Number Theory', glyph: '🔢', difficulty: 'medium', source: 'neetcode',
+complexity: { time: 'Usually O(log n) or O(sqrt n) rather than O(n).', space: 'O(1), or O(n) for a sieve table.',
+  derivation: 'Divisors pair around the square root, and halving the exponent or the operand gives the logarithmic cases.' },
+        tags: ['pattern'],
+        picture: 'A small toolbox of number facts that turn brute-force loops into one-liners.',
+        hooks: ['**Overflow and precision are the real interview traps**, not the maths. Use long, compare with division instead of multiplication, and never test floats with `==`.',
+                '**Know the four:** GCD by Euclid, primes by sieve, exponentiation by squaring, and modular arithmetic for "answer mod 1e9+7".'],
+        core: 'Number-theory problems reward recognising a closed form or a bounded search space instead of iterating. The recurring insight is that divisors pair up around the square root, which is why so many loops stop at √n.',
+        signals: ['"answer modulo 1e9+7"', '"is it a prime"', '"gcd/lcm"', '"x to the power n"', '"happy number"/digit manipulation'],
+        pitfalls: ['Integer overflow in the intermediate product before the modulo.',
+                   'Checking divisors up to n instead of √n.'],
+        practice: ['Pow(x, n) (LC 50)', 'Count Primes (LC 204)', 'Happy Number (LC 202)', 'Excel Sheet Column Number (LC 171)'],
+        children: [
+          {
+            label: 'GCD, LCM & Modular Arithmetic', glyph: '➗', difficulty: 'medium', source: 'foundations', tags: ['fundamental'],
+complexity: { time: 'O(log min(a, b)) for gcd.', space: 'O(1) iteratively.',
+  derivation: 'Each Euclid step replaces the pair with (b, a mod b), which shrinks at least as fast as Fibonacci, giving log steps.' },
+            picture: 'Euclid swapping a rectangle for its remainder until nothing is left over.',
+            hooks: ['**gcd(a,b) = gcd(b, a mod b)** — three lines, O(log min(a,b)). And **lcm(a,b) = a / gcd(a,b) * b** — divide *first* or you overflow.',
+                    '**Take the modulo at every step, not at the end.** `(a*b) % m` needs `((a%m) * (b%m)) % m` to stay in range.'],
+            core: 'Euclid works because any common divisor of a and b also divides their remainder, so the pair shrinks fast without factorising. Modular arithmetic distributes over addition and multiplication, which is what makes step-wise reduction valid.',
+            signals: ['"reduce the fraction"', '"answer mod 1e9+7"', '"cycle length"/"repeating pattern"'],
+            pitfalls: ['`a * b / gcd` overflowing before the division.',
+                       'Negative results from `%` in C++/Java — normalise with `((x % m) + m) % m`.'],
+            practice: ['Greatest Common Divisor of Strings (LC 1071)', 'Fraction to Recurring Decimal (LC 166)', 'Water and Jug Problem (LC 365)']
+          },
+          {
+            label: 'Primes & the Sieve', glyph: '🕸️', difficulty: 'medium', source: 'foundations', tags: ['fundamental'],
+complexity: { time: 'O(n log log n) for all primes to n; O(sqrt n) for one primality test.', space: 'O(n) bits for the sieve.',
+  derivation: 'Each composite is crossed off once per distinct prime factor, and that sum converges to n log log n.' },
+            picture: 'Crossing out every second number, then every third, until only primes remain uncrossed.',
+            hooks: ['**One prime: trial divide to √n. All primes up to n: sieve.** Choosing trial division inside a loop over n is the classic complexity mistake.',
+                    '**Start the inner loop at i*i** — smaller multiples were already crossed off by smaller primes.'],
+            core: 'The Sieve of Eratosthenes is O(n log log n) because each composite is crossed off once per distinct prime factor. Trial division is O(√n) per number, which is better only for a single query.',
+            signals: ['"count the primes below n"', '"prime factorisation"', '"smallest prime factor"'],
+            pitfalls: ['Sieving with a list of booleans sized n when only √n is needed for a single primality test.'],
+            practice: ['Count Primes (LC 204)', 'Ugly Number II (LC 264)', 'Perfect Squares (LC 279)']
+          },
+          {
+            label: 'Fast Power & Overflow', glyph: '⚡', difficulty: 'medium', source: 'foundations', tags: ['fundamental', 'trap'],
+complexity: { time: 'O(log n).', space: 'O(1) iteratively, O(log n) recursively.',
+  derivation: 'Squaring removes one bit of the exponent per step, so the loop runs once per bit of n.' },
+            trap: true,
+            picture: 'Squaring your way up instead of multiplying one step at a time.',
+            hooks: ['**Exponentiation by squaring: halve the exponent, square the base.** O(log n) instead of O(n) — and it is the same trick behind matrix-power Fibonacci.',
+                    '**The overflow traps:** `(l+r)/2` on large ints, `a*b` before the modulo, and `Math.abs(Integer.MIN_VALUE)` returning itself.'],
+            core: 'x^n = (x^(n/2))^2 for even n, and x·x^(n−1) for odd, so the exponent loses a bit each step. Recognising the same halving structure over matrices generalises it to linear recurrences.',
+            signals: ['"x to the power n"', '"n-th Fibonacci for huge n"', '"modular exponentiation"'],
+            pitfalls: ['Negative exponents — invert the base and negate n, watching for MIN_VALUE.',
+                       'Recursing instead of iterating and blowing the stack for huge n.'],
+            practice: ['Pow(x, n) (LC 50)', 'Super Pow (LC 372)', 'Divide Two Integers (LC 29)']
+          }
+        ]
+      }
+    ],
+    'Room 6 · Execution': [
+      {
+        label: 'The Signal Table', glyph: '🗺️', difficulty: 'medium', source: 'algomonster',
+complexity: { time: 'Not applicable — this is a lookup card, not an algorithm.', space: 'One index card.',
+  derivation: 'The value is retrieval latency: the target is naming the pattern in under two seconds.' },
+        tags: ['meta', 'must-know', 'high-frequency'],
+        technique: 'dual-coding',
+        picture: 'One laminated card: left column what they say, right column what you reach for.',
+        hooks: ['**This is the inverted index of the whole tab.** Every other box asks "what are this pattern\'s signals?"; this one asks the interview question — "I heard X, what do I reach for?"',
+                '**Drill it in the direction you will be asked.** Cover the right column, read a phrase, name the pattern in under two seconds. That is the only retrieval direction that matters in the room.'],
+        core: '| If the question says… | Reach for | Because |\n|---|---|---|\n| "sorted" / "rotated" / "in O(log n)" | Binary Search | order lets you discard half |\n| "top K" / "K closest" / "K most frequent" | Heap (size K) | only the K-boundary matters |\n| "substring" / "subarray" (contiguous) | Sliding Window | window summary updates in O(1) |\n| "subsequence" (skipping allowed) | DP | pick-or-skip with overlap |\n| "how many ways" / "count paths" | DP | overlapping subproblems |\n| "minimum steps" / equal edge cost | BFS | ring order = shortest first |\n| "cheapest" / weighted edges | Dijkstra | heap-ordered frontier |\n| "prerequisite" / "build order" | Topological Sort | DAG ordering, cycle = impossible |\n| "connected" / "same group" as edges arrive | Union-Find | online connectivity |\n| "next greater" / "next warmer" | Monotonic Stack | answer pops out amortised O(1) |\n| "parentheses" / "undo" / "nesting" | Stack | LIFO by definition |\n| "prefix" / "autocomplete" / "dictionary" | Trie | cost is word length, not corpus size |\n| "all combinations / permutations / subsets" | Backtracking | choose · explore · un-choose |\n| "sum of range" / many range queries | Prefix Sums | range = difference of two prefixes |\n| "range query WITH updates" | Segment Tree / BIT | log n per query and per update |\n| "two sum" / "seen before" / "frequency" | Hash Map | memory of the past in O(1) |\n| "values are 1..n" + "no extra space" | Cyclic Sort | the array IS the hash table |\n| "median of a stream" | Two Heaps | split at the median |\n| "merge K sorted…" | K-Way Merge heap | one candidate per list |\n| "design a class with these methods" | Data Structure Design | bolt primitives to hit each method\'s target |\n| "intervals" / "meetings" / "rooms" | Sort by start, then sweep | one pass after sorting |\n| "maximum subarray" | Kadane (greedy) | extend or restart at each index |\n| "palindrome" | Two Pointers / DP | verify from ends, or count cuts |\n| "single number" / "appears once" | XOR | pairs cancel |\n| "at most / exactly K distinct" | Variable window + counts | validity check in O(1) |',
+        signals: ['The first ninety seconds of any coding interview', 'When you have read the problem twice and still have no pattern'],
+        pitfalls: ['Memorising the table without having solved problems behind each row — the phrase triggers the name but not the implementation.',
+                   'Forcing a match. If nothing fits, say so and reason from the input shape instead of guessing a pattern.'],
+        practice: ['Cover the right column and drill all 25 rows in under a minute.',
+                   'For each row you cannot immediately implement, open that pattern box and mark it honestly.']
+      }
+    ]
+  },
+
+  /* A whole new room. */
+  branches: [
+    {
+      id: 'design',
+      label: 'Room 7 · Design & Composition',
+      glyph: '🧰',
+      picture: 'A workshop bench: no new tools, just clamps for bolting two existing tools together.',
+      acronym: 'Read the method signatures first',
+      story: 'You read the required methods, name the complexity target for each, then bolt the primitives together until every target is met.',
+      technique: 'chunking',
+      topics: [
+        {
+          label: 'Range Query Structures', glyph: '📊', difficulty: 'hard', source: 'algomonster',
+complexity: { time: 'O(1) query and O(n) update for prefix sums; O(log n) for both with a tree.', space: 'O(n), or O(4n) for a segment tree array.',
+  derivation: 'A range decomposes into O(log n) precomputed nested intervals, so neither query nor update touches more than a path.' },
+          tags: ['design', 'structure'],
+          picture: 'A pyramid of pre-computed totals: each level answers a wider range in one look.',
+          hooks: ['**Static data ⇒ prefix sums. Data that changes ⇒ segment tree or BIT.** That single fork is the whole decision, and prefix sums are the answer far more often than people expect.',
+                  '**Both give O(log n) query AND O(log n) update** — that is the trade you are buying with the extra complexity.'],
+          core: 'Prefix sums answer ranges in O(1) but cost O(n) per update. Tree-shaped structures store partial aggregates over nested intervals so a range decomposes into O(log n) precomputed pieces, keeping updates cheap too.',
+          signals: ['"range sum/min/max with updates"', '"count smaller elements to the right"', '"k-th order statistic online"'],
+          pitfalls: ['Building a segment tree when the array never changes — prefix sums are simpler and faster.',
+                     'Off-by-one between 1-indexed BIT internals and 0-indexed input.'],
+          practice: ['Range Sum Query - Mutable (LC 307)', 'Count of Smaller Numbers After Self (LC 315)', 'My Calendar III (LC 732)'],
+          children: [
+            {
+              label: 'Fenwick Tree (BIT)', glyph: '🌴', difficulty: 'hard', source: 'algomonster', tags: ['structure', 'rare'],
+complexity: { time: 'O(log n) per prefix query and per point update.', space: 'O(n).',
+  derivation: 'Each index covers a block the size of its lowest set bit, so clearing or adding that bit walks at most log n blocks.' },
+              picture: 'A ladder where each rung covers a power-of-two block, so you climb by clearing one bit at a time.',
+              hooks: ['**Twenty lines, and the whole thing is `i += i & -i` going up and `i -= i & -i` coming down.** That idiom is the entire data structure.',
+                      '**Prefer it over a segment tree for plain prefix sums** — far less code, same O(log n), and much harder to get wrong under time pressure.'],
+              core: 'Each index stores the aggregate of a block whose length is its lowest set bit, so any prefix decomposes into O(log n) disjoint blocks. It handles prefix-style aggregates (sums, counts) but not arbitrary ones like range-min.',
+              signals: ['"prefix sum with point updates"', '"count inversions"', '"count smaller to the right"'],
+              pitfalls: ['Using it for range minimum — BIT cannot do non-invertible aggregates; that needs a segment tree.'],
+              practice: ['Range Sum Query - Mutable (LC 307)', 'Count of Smaller Numbers After Self (LC 315)', 'Reverse Pairs (LC 493)']
+            }
+          ]
+        }
+      ]
+    }
+  ],
+
   links: {
+    'Data Structure Design': ['Heaps & Top-K', 'Linked Lists', 'Tries (Prefix Trees)', 'Range Query Structures'],
+    'Hash Map + Doubly Linked List': ['Linked Lists', 'Arrays & Hashing', 'Dummy-Head Rewiring'],
+    'Array + Index Map': ['Arrays & Hashing', 'Prefix-Index Maps'],
+    'Augmented Stack': ['Stacks & Monotonic Stack'],
+    'Versioned Entries + Binary Search': ['Binary Search', 'Rotated & Boundary Variants'],
+    'Time-Window Deque': ['Sliding Window', 'Fixed-Size Window'],
+    'Lazy Iterator & Flattening': ['Stacks & Monotonic Stack', 'Trees & Traversal'],
+    'Heap + Lazy Deletion': ['Heaps & Top-K', 'Two Heaps (Running Median)'],
+    'Cyclic Sort & Index-as-Hash': ['Arrays & Hashing', 'Two Pointers'],
+    'String Building & Parsing': ['Arrays & Hashing', 'Common Traps'],
+    'Serialize & Reconstruct': ['Trees & Traversal', 'Level-Order & BFS on Trees'],
+    'Bit Manipulation': ['DP Foundations: State & Transition', 'Math & Number Theory'],
+    'Math & Number Theory': ['Big-O & Amortised Cost', 'Binary Search'],
+    'Range Query Structures': ['Prefix Sums & Difference Arrays', 'Intervals'],
+    'The Signal Table': ['Common Traps', 'The First Five Minutes', 'Complexity Narration & Trade-offs'],
     'Sliding Window': ['Two Pointers', 'Prefix Sums & Difference Arrays', 'Stacks & Monotonic Stack'],
     'Two Pointers': ['Sorting & Custom Comparators', 'Linked Lists'],
     'Prefix Sums & Difference Arrays': ['Arrays & Hashing', 'Line Sweep'],

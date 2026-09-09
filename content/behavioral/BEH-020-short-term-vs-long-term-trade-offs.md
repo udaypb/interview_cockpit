@@ -17,12 +17,11 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Deliberate debt has a payback plan** — if you chose the shortcut, name the deadline, owner, guardrail, and cleanup path.
-- **Trade-off stories need the clock** — short-term only makes sense against urgency: customer deadline, outage risk, migration window, or blocked team.
+- **Deliberate debt with a written payback plan is engineering. Undocumented shortcuts are just debt.** Say which one yours was.
 
 ## Core Idea
 

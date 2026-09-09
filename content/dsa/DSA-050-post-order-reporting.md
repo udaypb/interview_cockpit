@@ -17,7 +17,7 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -51,10 +51,6 @@ Post-order visits both children before the parent, so a node can combine finishe
 - Balanced Binary Tree
 - Binary Tree Maximum Path Sum
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -66,3 +62,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

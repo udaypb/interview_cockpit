@@ -15,9 +15,9 @@ order: 10
 walk_order: 1
 status: unset
 review_count: 0
-created: 2026-09-06
-last_updated: 2026-09-07
 collapsed: false
+created: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -35,15 +35,6 @@ collapsed: false
 
 This room groups 6 topics. Chunking works because working memory holds only a handful of slots — one room is one slot.
 
-## Contents
-
-- Big-O & Amortised Cost
-- Arrays & Hashing
-- Two Pointers
-- Sliding Window
-- Prefix Sums & Difference Arrays
-- Intervals
-
 ## Practice Questions
 
 ### Core
@@ -60,6 +51,15 @@ This room groups 6 topics. Chunking works because working memory holds only a ha
 ### Hard
 
 - [ ] [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
+
+## Contents
+
+- Big-O & Amortised Cost
+- Arrays & Hashing
+- Two Pointers
+- Sliding Window
+- Prefix Sums & Difference Arrays
+- Intervals
 
 ## My Notes
 

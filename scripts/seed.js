@@ -41,8 +41,10 @@ const DATASETS = [
 
 /**
  * Optional per-tab expansion modules. Each may export:
- *   children: { '<parent topic label>': [ topicSpec, ... ] }
- *   links:    { '<topic label>': ['<other topic label>', ...] }
+ *   children:     { '<parent topic label>': [ topicSpec, ... ] }
+ *   branchTopics: { '<branch label>': [ topicSpec, ... ] }   append topics to a room
+ *   branches:     [ branchSpec, ... ]                        add a whole new room
+ *   links:        { '<topic label>': ['<other topic label>', ...] }
  * Keeping these separate from the trunk data keeps diffs readable when the map
  * is deepened, and lets links be declared by label instead of by volatile id.
  */
@@ -59,6 +61,14 @@ const bullets = (list) => (list || []).map((x) => `- ${x}`).join('\n');
 function buildBody(topic) {
   const parts = [];
   if (topic.hooks && topic.hooks.length) parts.push('## Memory Hooks', '', bullets(topic.hooks), '');
+  if (topic.complexity) {
+    const c = topic.complexity;
+    const rows = [];
+    if (c.time) rows.push(`**Typical time:** ${c.time}`);
+    if (c.space) rows.push(`**Typical space:** ${c.space}`);
+    if (c.derivation) rows.push(`**Quick derivation:** ${c.derivation}`);
+    parts.push('## Complexity & Derivation', '', bullets(rows), '');
+  }
   if (topic.core) parts.push('## Core Idea', '', topic.core, '');
   if (topic.signals && topic.signals.length) parts.push('## Recognition Signals', '', bullets(topic.signals), '');
   if (topic.pitfalls && topic.pitfalls.length) parts.push('## Pitfalls', '', bullets(topic.pitfalls), '');
@@ -81,41 +91,96 @@ function buildBranchBody(branch) {
 
 const NOTES_PLACEHOLDER = '_(empty — write your own explanation here; the generation effect is real)_';
 
-/** Splice regenerated sections into an existing body, preserving user sections. */
-function mergeBody(existingBody, freshBody) {
-  const keepNotes = store.upsertSection ? null : null;
-  const notes = sectionOf(existingBody, 'My Notes');
-  const log = sectionOf(existingBody, 'Review Log');
-  const extras = extraSections(existingBody);
+/**
+ * Canonical section order for a node body.
+ *
+ * The panel is read top to bottom, so order is content design, not cosmetics:
+ * hooks first (the retrieval cue), then the cost of the technique, then the
+ * mechanism, then how to spot it, then what goes wrong, then problems to drill.
+ * Sections not listed here keep their relative order and sit just before
+ * My Notes, so an agent can add its own without them being shuffled on reseed.
+ */
+const SECTION_ORDER = [
+  'Memory Hooks',
+  'Complexity & Derivation',
+  'Core Idea',
+  'Strategy Cheatcode',
+  'Recognition Signals',
+  'Pitfalls',
+  'Practice',
+  'Practice Questions',
+  'Contents'
+];
+const TAIL_SECTIONS = ['My Notes', 'Review Log'];
 
-  let out = freshBody.trimEnd();
-  for (const [heading, content] of extras) out += `\n\n## ${heading}\n\n${content}`;
-  out += `\n\n## My Notes\n\n${notes || NOTES_PLACEHOLDER}`;
-  if (log) out += `\n\n## Review Log\n\n${log}`;
-  return out + '\n';
-}
+/** Sections the seeder owns and regenerates from seed data. */
+const SEED_OWNED = ['Memory Hooks', 'Complexity & Derivation', 'Core Idea',
+  'Recognition Signals', 'Pitfalls', 'Practice', 'Contents'];
 
-const CANONICAL = ['Memory Hooks', 'Core Idea', 'Recognition Signals', 'Pitfalls',
-  'Practice', 'Contents', 'My Notes', 'Review Log'];
-
-function sectionOf(body, heading) {
-  const re = new RegExp(`(?:^|\\n)##\\s+${heading}\\s*\\n([\\s\\S]*?)(?=\\n##\\s|$)`, 'i');
-  const m = String(body || '').match(re);
-  const val = m ? m[1].trim() : '';
-  return val === NOTES_PLACEHOLDER || /^_\(empty[^)]*\)_$/i.test(val) ? '' : val;
-}
-
-/** Sections a human or agent added that the seeder does not own - keep them. */
-function extraSections(body) {
+/** Parse a markdown body into an ordered [heading, content] list. */
+function parseSections(body) {
   const out = [];
   const re = /(?:^|\n)##\s+([^\n]+)\n([\s\S]*?)(?=\n##\s|$)/g;
   let m;
-  while ((m = re.exec(String(body || '')))) {
-    const heading = m[1].trim();
-    if (CANONICAL.some((c) => c.toLowerCase() === heading.toLowerCase())) continue;
-    out.push([heading, m[2].trim()]);
-  }
+  while ((m = re.exec(String(body || '')))) out.push([m[1].trim(), m[2].trim()]);
   return out;
+}
+
+function isPlaceholder(text) {
+  return !text || /^_\(empty[^)]*\)_$/i.test(text.trim());
+}
+
+/**
+ * Merge freshly generated sections over an existing file.
+ * Seed-owned sections are replaced; everything else is carried through, and the
+ * result is emitted in SECTION_ORDER so a reseed never shuffles the layout.
+ */
+function mergeBody(existingBody, freshBody) {
+  const fresh = new Map(parseSections(freshBody));
+  const existing = parseSections(existingBody);
+  const merged = new Map();
+  const extraOrder = [];
+
+  for (const [heading, content] of existing) {
+    const canonical = SEED_OWNED.find((s) => s.toLowerCase() === heading.toLowerCase());
+    const freshHas = [...fresh.keys()].some((k) => k.toLowerCase() === heading.toLowerCase());
+    // A seed-owned section is only replaced when the seed data actually supplies
+    // one. If seed data is silent, whatever is on disk is kept - otherwise
+    // reseeding would delete hand-written sections the trunk data knows nothing
+    // about (this is how Complexity & Derivation got dropped once).
+    if (canonical && freshHas) continue;           // regenerated below
+    if (TAIL_SECTIONS.some((s) => s.toLowerCase() === heading.toLowerCase())) {
+      merged.set(heading, content);
+      continue;
+    }
+    merged.set(heading, content);
+    if (!SECTION_ORDER.some((s) => s.toLowerCase() === heading.toLowerCase())) {
+      extraOrder.push(heading);
+    }
+  }
+  for (const [heading, content] of fresh) merged.set(heading, content);
+
+  const emitted = new Set();
+  const parts = [];
+  const push = (heading) => {
+    const key = [...merged.keys()].find((k) => k.toLowerCase() === heading.toLowerCase());
+    if (!key || emitted.has(key)) return;
+    emitted.add(key);
+    parts.push(`## ${key}\n\n${merged.get(key)}`);
+  };
+
+  SECTION_ORDER.forEach(push);
+  extraOrder.forEach(push);
+  for (const key of merged.keys()) if (!emitted.has(key) && !TAIL_SECTIONS.includes(key)) push(key);
+
+  const notesKey = [...merged.keys()].find((k) => k.toLowerCase() === 'my notes');
+  const notes = notesKey ? merged.get(notesKey) : '';
+  parts.push(`## My Notes\n\n${isPlaceholder(notes) ? NOTES_PLACEHOLDER : notes}`);
+
+  const logKey = [...merged.keys()].find((k) => k.toLowerCase() === 'review log');
+  if (logKey && merged.get(logKey)) parts.push(`## Review Log\n\n${merged.get(logKey)}`);
+
+  return parts.join('\n\n') + '\n';
 }
 
 /* ------------------------------------------------------------- id registry */
@@ -132,7 +197,7 @@ function buildRegistry(tabId) {
   return { byLabel, next: max + 1 };
 }
 
-const stats = { created: 0, merged: 0, unchanged: 0, rewritten: 0, newIds: [], linked: 0 };
+const stats = { created: 0, merged: 0, unchanged: 0, rewritten: 0, newIds: [], linked: 0, attached: 0 };
 const registries = new Map();
 const deepByTab = new Map();
 
@@ -195,6 +260,34 @@ for (const set of DATASETS) {
     source: 'seed', order: 0
   }, set.root.body || '');
 
+  const consumed = new Set();
+
+  /** Write one topic (and its children, recursively) under a given parent id. */
+  const writeTopic = (topic, parentId, order) => {
+    const extra = deep.children[topic.label] || [];
+    if (extra.length) consumed.add(topic.label);
+
+    const id = emit(tab, prefix, reg, {
+      tab, parent: parentId, kind: 'topic',
+      label: topic.label, subtitle: topic.subtitle || '',
+      glyph: topic.glyph || '•', picture: topic.picture || '',
+      tags: topic.tags || [],
+      memory_technique: topic.technique || 'dual-coding',
+      difficulty: topic.difficulty || '',
+      source: topic.source || 'seed',
+      trap: topic.trap === true,
+      links: topic.links || [],
+      order
+    }, buildBody(topic));
+
+    let childOrder = 0;
+    for (const child of [...(topic.children || []), ...extra]) {
+      childOrder += 10;
+      writeTopic(child, id, childOrder);
+    }
+    return id;
+  };
+
   let branchOrder = 0;
   for (const branch of set.branches) {
     branchOrder += 10;
@@ -204,30 +297,52 @@ for (const set of DATASETS) {
       glyph: branch.glyph || '🌿', picture: branch.picture || '',
       acronym: branch.acronym || '',
       tags: ['room'], memory_technique: branch.technique || 'chunking',
-      source: 'seed', order: branchOrder, walk_order: branchOrder / 10
+      source: 'seed', order: branch.order || branchOrder,
+      walk_order: branch.walk_order || branchOrder / 10
     }, buildBranchBody(branch));
-
-    const writeTopic = (topic, parentId, order) => {
-      const extra = deep.children[topic.label] || [];
-      const id = emit(tab, prefix, reg, {
-        tab, parent: parentId, kind: 'topic',
-        label: topic.label, subtitle: topic.subtitle || '',
-        glyph: topic.glyph || '•', picture: topic.picture || '',
-        tags: topic.tags || [],
-        memory_technique: topic.technique || 'dual-coding',
-        difficulty: topic.difficulty || '',
-        source: topic.source || 'seed',
-        trap: topic.trap === true,
-        links: topic.links || [],
-        order
-      }, buildBody(topic));
-
-      let childOrder = 0;
-      for (const child of [...(topic.children || []), ...extra]) { childOrder += 10; writeTopic(child, id, childOrder); }
-    };
 
     let topicOrder = 0;
     for (const topic of branch.topics || []) { topicOrder += 10; writeTopic(topic, branchId, topicOrder); }
+  }
+
+  /* Append extra topics to an existing room, continuing that room's order. */
+  for (const [branchLabel, topics] of Object.entries(deep.branchTopics || {})) {
+    const hit = reg.byLabel.get(branchLabel.trim().toLowerCase());
+    if (!hit) { console.warn(`  ! branch not found: ${tab} / ${branchLabel}`); continue; }
+    const siblings = store.readTab(tab).filter((n) => String(n.data.parent) === String(hit.id));
+    let o = siblings.reduce((acc, n) => Math.max(acc, Number(n.data.order) || 0), 0);
+    for (const topic of topics) { o += 10; writeTopic(topic, hit.id, o); }
+  }
+
+  /* Add whole new rooms declared in the expansion module. */
+  for (const branch of deep.branches || []) {
+    branchOrder += 10;
+    const branchId = emit(tab, prefix, reg, {
+      tab, parent: rootId, kind: 'branch',
+      label: branch.label, subtitle: branch.acronym || '',
+      glyph: branch.glyph || '🌿', picture: branch.picture || '',
+      acronym: branch.acronym || '',
+      tags: ['room'], memory_technique: branch.technique || 'chunking',
+      source: 'seed', order: branch.order || branchOrder,
+      walk_order: branch.walk_order || branchOrder / 10
+    }, buildBranchBody(branch));
+    let topicOrder = 0;
+    for (const topic of branch.topics || []) { topicOrder += 10; writeTopic(topic, branchId, topicOrder); }
+  }
+
+  /**
+   * Attach-to-existing pass. A `children` key whose parent is NOT in the trunk
+   * seed data is matched against nodes already on disk by label - which is how
+   * sub-topics get added under a box that was created by hand or by another
+   * agent, without that box having to be moved into seed data first.
+   */
+  for (const [parentLabel, kids] of Object.entries(deep.children || {})) {
+    if (consumed.has(parentLabel)) continue;
+    const hit = reg.byLabel.get(parentLabel.trim().toLowerCase());
+    if (!hit) { console.warn(`  ! children parent not found: ${tab} / ${parentLabel}`); continue; }
+    let o = 0;
+    for (const kid of kids) { o += 10; writeTopic(kid, hit.id, o); }
+    stats.attached += kids.length;
   }
 }
 
@@ -271,7 +386,7 @@ for (const set of DATASETS) {
 }
 
 console.log('');
-console.log(`  seed  →  created ${stats.created}   merged ${stats.merged}   unchanged ${stats.unchanged}   linked ${stats.linked}${FORCE ? `   rewritten ${stats.rewritten}` : ''}`);
+console.log(`  seed  →  created ${stats.created}   merged ${stats.merged}   unchanged ${stats.unchanged}   linked ${stats.linked}   attached ${stats.attached}${FORCE ? `   rewritten ${stats.rewritten}` : ''}`);
 if (stats.newIds.length && stats.newIds.length <= 40) stats.newIds.forEach((x) => console.log(`           + ${x}`));
 else if (stats.newIds.length) console.log(`           (${stats.newIds.length} new nodes)`);
 if (!FORCE) console.log('  your marks, tags and notes were preserved.');

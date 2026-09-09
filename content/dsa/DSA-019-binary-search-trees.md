@@ -15,14 +15,14 @@ trap: false
 links: []
 order: 30
 status: red
-review_count: 1
-created: 2026-09-06
-last_updated: 2026-09-09
 last_reviewed: 2026-09-06
 next_review: 2026-09-07
+review_count: 1
 review_streak: 0
 interval_days: 1
 collapsed: false
+created: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 

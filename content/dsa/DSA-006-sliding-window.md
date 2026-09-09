@@ -18,7 +18,7 @@ status: unset
 review_count: 0
 collapsed: false
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -53,10 +53,6 @@ A window keeps a running summary of a contiguous range so extending or contracti
 - Longest Repeating Character Replacement
 - Sliding Window Maximum
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Warm-up
@@ -73,3 +69,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 
 - [ ] [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
 - [ ] [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

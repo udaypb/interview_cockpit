@@ -17,7 +17,7 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -50,10 +50,6 @@ Rotation preserves local monotonicity: comparing mid against the endpoints revea
 - Find Minimum in Rotated Sorted Array
 - Find First and Last Position
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -65,3 +61,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Find Peak Element](https://leetcode.com/problems/find-peak-element/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

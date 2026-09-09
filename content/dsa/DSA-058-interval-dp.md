@@ -17,12 +17,11 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Solve by length, not by start** — fill small intervals first so larger intervals can reuse their inside pieces. The table grows outward.
-- **Pick the last action** — bursting the last balloon or choosing the final cut makes the left and right sides independent. Picking first keeps them tangled.
+- **Iterate by interval length, and pick the element handled LAST, not first.** Thinking last is what makes the two sides independent.
 
 ## Complexity & Derivation
 
@@ -50,10 +49,6 @@ State is (i, j) over a range, and the transition splits on a partition point ins
 - Minimum Cost to Cut a Stick
 - Longest Palindromic Subsequence
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -65,3 +60,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Minimum Cost to Cut a Stick](https://leetcode.com/problems/minimum-cost-to-cut-a-stick/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

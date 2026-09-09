@@ -15,18 +15,17 @@ trap: false
 links: []
 order: 20
 status: yellow
-review_count: 2
-created: 2026-09-06
-last_updated: 2026-09-09
 last_reviewed: 2026-09-09
 next_review: 2026-09-16
+review_count: 2
 review_streak: 1
 interval_days: 7
+created: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **One candidate per list** — the heap holds only the current head from each stream, never the whole data. That is why the space is k, not N.
-- **Pop one, push its successor** — every output advances exactly one list. The heap is the tournament table for the next smallest item.
+- **Heap holds one candidate per list — never the whole data.** Size k, not n. That is the memory pitch and the reason this scales to streams.
 
 ## Complexity & Derivation
 
@@ -54,10 +53,6 @@ Pushing only the current head of each list keeps the heap at size k, giving O(N 
 - Kth Smallest Element in a Sorted Matrix
 - Smallest Range Covering Elements from K Lists
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -68,6 +63,10 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Find K Pairs with Smallest Sums](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_
 
 ## Review Log
 

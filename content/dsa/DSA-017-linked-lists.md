@@ -16,9 +16,9 @@ links: []
 order: 10
 status: unset
 review_count: 0
+collapsed: true
 created: 2026-09-06
 last_updated: 2026-09-09
-collapsed: true
 ---
 ## Memory Hooks
 
@@ -54,10 +54,6 @@ Linked lists trade O(1) random access for O(1) splice. Nearly every problem is p
 - Remove Nth Node From End
 - LRU Cache
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Warm-up
@@ -73,3 +69,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

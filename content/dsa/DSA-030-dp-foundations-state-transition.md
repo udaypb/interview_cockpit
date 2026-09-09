@@ -17,7 +17,7 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -53,10 +53,6 @@ DP applies when a problem has optimal substructure (the best answer is built fro
 - Coin Change
 - Longest Increasing Subsequence
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Warm-up
@@ -72,3 +68,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Word Break](https://leetcode.com/problems/word-break/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

@@ -16,9 +16,9 @@ links: [DSA-019, DSA-023]
 order: 20
 status: unset
 review_count: 0
+collapsed: false
 created: 2026-09-06
 last_updated: 2026-09-09
-collapsed: false
 ---
 ## Memory Hooks
 
@@ -58,11 +58,6 @@ Trees are recursion made visible: each node poses the same problem on a strictly
 - Binary Tree Level Order Traversal
 - Lowest Common Ancestor
 - Serialize and Deserialize Binary Tree
-- Find Root of N-Ary Tree
-
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
 
 ## Practice Questions
 
@@ -77,3 +72,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 - [ ] [Same Tree](https://leetcode.com/problems/same-tree/)
 - [ ] [Subtree of Another Tree](https://leetcode.com/problems/subtree-of-another-tree/)
 - [ ] [Find Root of N-Ary Tree](https://leetcode.com/problems/find-root-of-n-ary-tree/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

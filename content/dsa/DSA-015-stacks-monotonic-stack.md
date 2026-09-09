@@ -17,7 +17,7 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -54,10 +54,6 @@ Keeping the stack sorted means each element is pushed once and popped once, so a
 - Largest Rectangle in Histogram
 - Min Stack
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Warm-up
@@ -73,3 +69,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

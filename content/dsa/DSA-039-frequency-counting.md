@@ -17,7 +17,7 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -50,10 +50,6 @@ Building a frequency table is a single O(n) pass that turns "are these the same 
 - Top K Frequent Elements
 - Majority Element
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -66,3 +62,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

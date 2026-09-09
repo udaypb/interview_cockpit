@@ -17,12 +17,11 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Greedy needs a swap proof** — say: "replacing the chosen item with the greedy item never makes the answer worse." If that sentence fails, reach for DP.
-- **The proof is part of the algorithm** — sorting by end time, taking the smaller coin, or choosing the shortest job only counts when you can explain why the local choice survives globally.
+- **Say the proof out loud before you code: "swapping to the greedy choice never makes the answer worse."** If you cannot say it, the problem is DP.
 
 ## Complexity & Derivation
 
@@ -50,10 +49,6 @@ Greedy correctness rests on the exchange argument — any optimal solution can b
 - Minimum Number of Arrows
 - Task Scheduler
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -65,3 +60,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Candy](https://leetcode.com/problems/candy/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

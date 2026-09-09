@@ -17,12 +17,11 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Name the states before the recurrence** — holding, sold, cooling, free. Once the boxes are named, each transition is just an arrow between boxes.
-- **One variable per state, one update per day** — stock DP is not about prices; it is about which state you are allowed to be in after seeing today's price.
+- **Name the states out loud: holding / sold / cooling.** Then write one transition per arrow. Stock problems become mechanical the moment the states are named.
 
 ## Complexity & Derivation
 
@@ -50,10 +49,6 @@ When the constraint is about what you are allowed to do next given what you just
 - Best Time to Buy and Sell Stock IV
 - House Robber II
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -65,3 +60,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Best Time to Buy and Sell Stock IV](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

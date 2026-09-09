@@ -17,7 +17,7 @@ order: 60
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -50,10 +50,6 @@ Sorting imposes the order that makes a single sweep sufficient: once sorted by s
 - Non-overlapping Intervals
 - Meeting Rooms II
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -66,3 +62,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

@@ -17,12 +17,11 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Method beats miracle** — read the code, found the owner, built a toy version, shipped a small slice. Show the learning system, not just the result.
-- **Proof is the first useful output** — the story lands when fast learning turned into a shipped fix, decision, design, or customer outcome.
+- **Method, not just outcome.** How you got productive — read the code, found the owner, shipped something small first — is the transferable signal.
 
 ## Core Idea
 

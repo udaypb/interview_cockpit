@@ -17,12 +17,11 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **O(n^2) DP is "best ending here"** — every index asks which earlier smaller value can stand before me. That is the understandable version.
-- **Patience sorting keeps the smallest tail for each length** — the tail array is not the subsequence; it is a scoreboard of the best possible endings. Binary search updates the scoreboard.
+- **O(n²) DP is "best ending at i"; the O(n log n) trick is patience sorting** — keep the smallest possible tail for each length and binary search it.
 
 ## Complexity & Derivation
 
@@ -50,10 +49,6 @@ Subsequence problems allow skipping, so the state is an index plus what you have
 - Russian Doll Envelopes
 - Longest String Chain
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -65,3 +60,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Number of Longest Increasing Subsequence](https://leetcode.com/problems/number-of-longest-increasing-subsequence/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

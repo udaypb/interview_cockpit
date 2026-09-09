@@ -17,12 +17,11 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Shard, batch, or absorb** — split the keyspace, combine small writes, or put a queue in front of bursts. Most write-scaling answers are one of those three.
-- **Hot keys beat average throughput** — the system fails at the busiest partition, not at the global QPS number. Always ask what key gets hammered.
+- **Shard, batch, or absorb.** Partition the keyspace, batch small writes into bigger ones, or put a queue in front to absorb bursts.
 
 ## Core Idea
 

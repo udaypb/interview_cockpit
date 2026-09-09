@@ -17,12 +17,11 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Tie the engineering number to a human or business number** — latency dropped, users converted, cost fell, incidents shrank. The second number is the impact.
-- **Prioritisation means saying what lost** — a strong story names the option you did not choose and why the chosen work mattered more.
+- **Tie engineering to money or to users.** "Reduced latency 40%" is fine; "reduced latency 40%, which lifted conversion X%" is the senior version.
 
 ## Core Idea
 

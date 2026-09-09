@@ -17,12 +17,11 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **1.1 queues, 2 multiplexes, 3 moves to QUIC** — HTTP/1.1 waits per connection, HTTP/2 shares one TCP connection, HTTP/3 avoids TCP head-of-line blocking with QUIC over UDP.
-- **Head-of-line blocking is the memory hook** — if one packet blocks everything behind it, the protocol is paying an ordering tax.
+- **1.1 = one request at a time per connection; 2 = multiplexed streams on one TCP connection; 3 = the same over QUIC/UDP, removing TCP head-of-line blocking.**
 
 ## Core Idea
 

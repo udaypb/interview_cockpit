@@ -17,12 +17,11 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Sorted order gives permission to discard** — when left + right is too small, only moving left can help; when too large, only moving right can help. Every move must have that proof.
-- **Two ends squeeze the search space, not the array** — you are deleting impossible pairs in bulk. If one pointer move cannot rule out many pairs, this is probably not the pattern.
+- **Each move must provably change the answer in one direction** — that is why sortedness is required, and why you can discard the pair you just left.
 
 ## Complexity & Derivation
 
@@ -50,10 +49,6 @@ On sorted input, moving the left pointer strictly increases the sum and the righ
 - 3Sum
 - Container With Most Water
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -65,3 +60,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

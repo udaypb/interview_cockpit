@@ -1,23 +1,23 @@
 ---
 id: DSA-064
 tab: dsa
-parent: DSA-034
+parent: DSA-080
 kind: topic
 label: Simulation & API Implementation
 subtitle: ""
 glyph: 🧪
-picture: "A tiny test bench where inputs arrive one at a time and every rule is made executable."
+picture: A tiny test bench where inputs arrive one at a time and every rule is made executable.
 tags: [implementation, google]
 memory_technique: dual-coding
 difficulty: medium
 source: google-interview
 trap: false
 links: [DSA-003, DSA-037, DSA-060]
-order: 50
+order: 30
 status: unset
 review_count: 0
 created: 2026-09-08
-last_updated: 2026-09-08
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 

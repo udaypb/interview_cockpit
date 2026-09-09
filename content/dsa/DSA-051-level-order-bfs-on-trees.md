@@ -17,12 +17,11 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Queue length snapshot equals one level** — take `size = queue.length` before the loop, process exactly that many nodes, then the next level is already waiting.
-- **BFS reads the tree by floors** — use it for right side view, averages, zigzag, and anything that says "per level". DFS can do it, but BFS speaks the prompt's language.
+- **Snapshot the queue length at the top of the loop — that is one level.** Every "per level" problem is that one line.
 
 ## Complexity & Derivation
 
@@ -51,10 +50,6 @@ Processing exactly the nodes queued at the start of an iteration isolates a leve
 - Binary Tree Right Side View
 - Minimum Depth of Binary Tree
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -66,3 +61,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Populating Next Right Pointers in Each Node](https://leetcode.com/problems/populating-next-right-pointers-in-each-node/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

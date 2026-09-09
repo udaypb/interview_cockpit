@@ -17,12 +17,11 @@ order: 70
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Turn 2D space into searchable prefixes** — geohash, S2, and quadtrees make nearby coordinates share indexable cells.
-- **Search the cell plus neighbors** — boundaries are the trap: the closest point may live just across the cell edge, so always check adjacent cells.
+- **Geohash / quadtree / S2 turn 2D proximity into a 1D prefix problem** — then it is just a range scan on a normal index.
 
 ## Core Idea
 

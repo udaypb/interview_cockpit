@@ -17,12 +17,11 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Recall@k asks: did we fetch the evidence at all?** Start there, because generation and reranking cannot use a document that never arrived.
-- **MRR and nDCG ask: how high did useful evidence appear?** Rank quality matters when context space is scarce and users/models read the top first.
+- **recall@k: is the answer in the top k at all. MRR/nDCG: how high did it rank.** Recall first — you cannot rerank what was never retrieved.
 
 ## Core Idea
 

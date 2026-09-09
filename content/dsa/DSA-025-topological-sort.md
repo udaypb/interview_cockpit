@@ -17,7 +17,7 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -54,11 +54,6 @@ A topological order exists iff the graph is a DAG. Kahn peels off zero-in-degree
 - Course Schedule
 - Course Schedule II
 - Alien Dictionary
-- String Template Substitution with Nested Variable Replacement and Cycle Detection
-
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
 
 ## Practice Questions
 
@@ -72,3 +67,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 
 - [ ] [Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/)
 - [ ] String Template Substitution with Nested Variable Replacement and Cycle Detection
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

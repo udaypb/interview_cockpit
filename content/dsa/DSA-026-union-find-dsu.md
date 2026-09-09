@@ -17,7 +17,7 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -56,11 +56,6 @@ DSU maintains disjoint sets under merge and membership queries. It shines when c
 - Number of Connected Components
 - Redundant Connection
 - Accounts Merge
-- Smallest String With Swaps
-
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
 
 ## Practice Questions
 
@@ -74,3 +69,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 
 - [ ] [Accounts Merge](https://leetcode.com/problems/accounts-merge/)
 - [ ] [Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

@@ -17,7 +17,7 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -52,10 +52,6 @@ Greedy makes the locally optimal choice and never reconsiders. It is correct onl
 - Gas Station
 - Partition Labels
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -68,3 +64,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Hand of Straights](https://leetcode.com/problems/hand-of-straights/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

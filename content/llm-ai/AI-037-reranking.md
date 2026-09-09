@@ -17,12 +17,11 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Retrieve wide, rerank narrow** — cheap bi-encoder gets top 50; cross-encoder spends attention on the top few and orders them better.
-- **Reranking cannot resurrect missing evidence** — first-stage recall still matters. The reranker only rearranges what retrieval already found.
+- **Retrieve wide (top 50) with a cheap bi-encoder, rerank narrow (top 5) with a cross-encoder.** The cross-encoder reads query and document together, which is why it is both better and too slow to run on everything.
 
 ## Core Idea
 

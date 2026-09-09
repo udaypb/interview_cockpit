@@ -26,7 +26,8 @@ for (const n of all) {
   if (d.kind !== 'branch' && d.kind !== 'root' && !/##\s+Memory Hooks/i.test(n.body)) {
     problems.noHooks.push(`${d.id} ${d.label}`);
   }
-  if (d.tab === 'dsa' && !/##\s+Complexity & Derivation/i.test(n.body)) {
+  if (d.tab === 'dsa' && d.kind !== 'branch' && d.kind !== 'root'
+      && !/##\s+Complexity & Derivation/i.test(n.body)) {
     problems.noComplexity.push(`${d.id} ${d.label}`);
   }
   for (const link of (Array.isArray(d.links) ? d.links : [])) {

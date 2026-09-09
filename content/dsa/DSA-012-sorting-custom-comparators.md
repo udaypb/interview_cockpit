@@ -17,7 +17,7 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -50,10 +50,6 @@ Comparison sorts bottom out at O(n log n); counting/radix sorts beat that by exp
 - Largest Number
 - Custom Sort String
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -65,3 +61,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Queue Reconstruction by Height](https://leetcode.com/problems/queue-reconstruction-by-height/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

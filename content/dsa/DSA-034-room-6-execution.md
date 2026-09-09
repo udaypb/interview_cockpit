@@ -16,7 +16,7 @@ walk_order: 6
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -33,14 +33,6 @@ last_updated: 2026-09-07
 ## Core Idea
 
 This room groups 4 topics. Chunking works because working memory holds only a handful of slots — one room is one slot.
-
-## Contents
-
-- The First Five Minutes
-- Complexity Narration & Trade-offs
-- Testing & Self-Debugging
-- Common Traps
-- Simulation & API Implementation
 
 ## Practice Questions
 
@@ -60,6 +52,13 @@ This room groups 4 topics. Chunking works because working memory holds only a ha
 ### Drill
 
 - [ ] Speak the brute force, optimized trade-off, and three edge tests before coding.
+
+## Contents
+
+- The First Five Minutes
+- Complexity Narration & Trade-offs
+- Testing & Self-Debugging
+- Common Traps
 
 ## My Notes
 

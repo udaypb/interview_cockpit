@@ -17,12 +17,11 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **RAG has two pipelines** — offline ingestion loads, chunks, embeds, and indexes; online serving rewrites, retrieves, reranks, and generates.
-- **Bad retrieval cannot be fixed by eloquent generation** — if the right evidence never enters context, the model is guessing with nicer grammar.
+- **Two pipelines, not one** — an offline ingestion pipeline (load, chunk, embed, index) and an online query pipeline (embed query, retrieve, rerank, generate). Candidates who only describe the online half get marked down.
 
 ## Core Idea
 

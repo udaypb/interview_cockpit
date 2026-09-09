@@ -16,9 +16,9 @@ links: [DSA-030, DSA-018]
 order: 50
 status: unset
 review_count: 0
+collapsed: true
 created: 2026-09-06
 last_updated: 2026-09-09
-collapsed: true
 ---
 ## Memory Hooks
 
@@ -60,10 +60,6 @@ Backtracking is DFS over a decision tree, building a partial candidate and aband
 - Word Search
 - N-Queens
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -76,3 +72,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [N-Queens](https://leetcode.com/problems/n-queens/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

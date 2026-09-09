@@ -17,7 +17,7 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -57,14 +57,6 @@ A binary heap maintains the min (or max) at the root with O(log n) inserts and r
 - K Closest Points to Origin
 - Merge K Sorted Lists
 - Find Median from Data Stream
-- Huffman Coding (build optimal prefix codes)
-- Meeting Rooms III
-- Leetcodify Friends Recommendations
-- Movie Recommendation System
-
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
 
 ## Practice Questions
 
@@ -81,3 +73,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 - [ ] [Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/)
 - [ ] [Leetcodify Friends Recommendations](https://leetcode.com/problems/leetcodify-friends-recommendations/)
 - [ ] Movie Recommendation System
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

@@ -17,12 +17,11 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **TCP buys order by paying with waiting** — retransmission and ordered delivery are great for files, painful for real-time media.
-- **A late frame is worse than a lost frame** — voice, video, games, and QUIC often prefer UDP because freshness beats perfect delivery.
+- **Ordering and retransmission are the cost, not the benefit, for real-time media.** A late video frame is worse than a lost one — which is why voice, gaming and QUIC choose UDP.
 
 ## Core Idea
 

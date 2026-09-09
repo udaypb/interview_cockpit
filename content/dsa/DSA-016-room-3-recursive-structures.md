@@ -15,9 +15,9 @@ order: 30
 walk_order: 3
 status: unset
 review_count: 0
-created: 2026-09-06
-last_updated: 2026-09-07
 collapsed: false
+created: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -35,14 +35,6 @@ collapsed: false
 
 This room groups 5 topics. Chunking works because working memory holds only a handful of slots — one room is one slot.
 
-## Contents
-
-- Linked Lists
-- Trees & Traversal
-- Binary Search Trees
-- Tries (Prefix Trees)
-- Backtracking
-
 ## Practice Questions
 
 ### Core
@@ -58,6 +50,14 @@ This room groups 5 topics. Chunking works because working memory holds only a ha
 ### Hard
 
 - [ ] [N-Queens](https://leetcode.com/problems/n-queens/)
+
+## Contents
+
+- Linked Lists
+- Trees & Traversal
+- Binary Search Trees
+- Tries (Prefix Trees)
+- Backtracking
 
 ## My Notes
 

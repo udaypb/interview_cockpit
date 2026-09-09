@@ -16,7 +16,7 @@ walk_order: 2
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -34,13 +34,6 @@ last_updated: 2026-09-07
 
 This room groups 4 topics. Chunking works because working memory holds only a handful of slots — one room is one slot.
 
-## Contents
-
-- Binary Search
-- Sorting & Custom Comparators
-- Heaps & Top-K
-- Stacks & Monotonic Stack
-
 ## Practice Questions
 
 ### Core
@@ -56,6 +49,13 @@ This room groups 4 topics. Chunking works because working memory holds only a ha
 ### Hard
 
 - [ ] [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/)
+
+## Contents
+
+- Binary Search
+- Sorting & Custom Comparators
+- Heaps & Top-K
+- Stacks & Monotonic Stack
 
 ## My Notes
 

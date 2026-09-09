@@ -15,18 +15,17 @@ trap: false
 links: []
 order: 20
 status: orange
-review_count: 1
-created: 2026-09-06
-last_updated: 2026-09-09
 last_reviewed: 2026-09-09
 next_review: 2026-09-12
+review_count: 1
 review_streak: 0
 interval_days: 3
+created: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Store where, not just whether** — if the question asks for a span, distance, or earliest match, presence is not enough. The index is the missing half of the answer.
-- **First index is usually the valuable one** — for longest subarray/span problems, keep the earliest time a prefix appeared; replacing it throws away length.
+- **Store the index, not just the presence.** The moment a problem wants a distance, span, or "the other half of the pair", you need where, not whether.
 
 ## Complexity & Derivation
 
@@ -53,10 +52,6 @@ Keeping value → index while scanning lets you answer "has the complement appea
 - Longest Consecutive Sequence
 - Contiguous Array
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -69,6 +64,10 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_
 
 ## Review Log
 

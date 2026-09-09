@@ -15,7 +15,7 @@ order: 0
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -26,10 +26,6 @@ last_updated: 2026-09-06
 ## Core Idea
 
 Behavioral rounds are a retrieval test under social pressure. The failure mode is not having no stories — it is having 40 and freezing while you pick. This map exists so retrieval is keyed on the interviewer's question, not on your CV.
-
-## Linked Story Bank
-
-Full STAR write-ups live in the knowledge brain at `udaypb-knowledge-brain/wiki/behavioral-interviews/`. The ids referenced here (BI###, STR###, WEAK###) are those pages.
 
 ## Linked Story Bank
 

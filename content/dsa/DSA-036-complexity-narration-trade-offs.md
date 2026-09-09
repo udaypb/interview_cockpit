@@ -17,12 +17,11 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Price the brute force before selling the upgrade** — "naive is O(n^2); a hash map buys O(n) time for O(n) space" sounds deliberate instead of memorized.
-- **Every optimization is a trade** — faster usually means extra memory, preprocessing, weaker ordering, or more complex code. Name the cost before the interviewer has to ask.
+- **Always offer the brute force first, priced.** "The naive scan is O(n²) time, O(1) space; I can trade O(n) space for O(n) time with a hash map." That single sentence is a hiring signal.
 
 ## Complexity & Derivation
 

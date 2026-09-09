@@ -17,12 +17,11 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Start with every fire lit** — enqueue all sources before the first pop. Then the wavefront expands in lockstep and the first visit is the nearest source.
-- **One BFS replaces many BFS runs** — do not launch a search from each empty cell. Flip the viewpoint: start from all targets and let distance flow outward.
+- **Seed the queue with every source before the first pop.** All sources then expand in lockstep, so the first time a cell is reached it holds the distance to the *nearest* source — one BFS instead of one per source.
 
 ## Complexity & Derivation
 
@@ -55,11 +54,6 @@ Because BFS expands in ring order, starting with many nodes at distance 0 produc
 - Rotting Oranges
 - 01 Matrix
 - Walls and Gates
-- Escape the Spreading Fire
-
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
 
 ## Practice Questions
 
@@ -73,3 +67,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 
 - [ ] [As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/)
 - [ ] [Escape the Spreading Fire](https://leetcode.com/problems/escape-the-spreading-fire/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

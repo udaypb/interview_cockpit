@@ -1,7 +1,7 @@
 ---
 id: DSA-060
 tab: dsa
-parent: DSA-009
+parent: DSA-080
 kind: topic
 label: Data Structure Design
 subtitle: ""
@@ -12,12 +12,12 @@ memory_technique: dual-coding
 difficulty: medium
 source: algomonster
 trap: false
-links: [DSA-013]
-order: 50
+links: [DSA-013, DSA-017, DSA-020, DSA-081]
+order: 5
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 

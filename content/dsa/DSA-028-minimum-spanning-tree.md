@@ -17,12 +17,11 @@ order: 60
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Kruskal sorts edges; Prim grows a frontier** — Kruskal is "take the cheapest safe edge" with union-find, Prim is Dijkstra-shaped expansion from one starting node.
-- **You are connecting every node with no cycles** — the moment an edge would close a loop, it cannot help the minimum tree. Union-find is just the cycle alarm.
+- **Kruskal = sort edges + union-find; Prim = Dijkstra-shaped growth from one node.** Kruskal for sparse edge lists, Prim for dense graphs.
 
 ## Complexity & Derivation
 
@@ -48,10 +47,6 @@ An MST connects all nodes with minimum total edge weight and no cycles. Both cla
 - Min Cost to Connect All Points
 - Connecting Cities With Minimum Cost
 
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
-
 ## Practice Questions
 
 ### Core
@@ -62,3 +57,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 ### Stretch
 
 - [ ] [Optimize Water Distribution in a Village](https://leetcode.com/problems/optimize-water-distribution-in-a-village/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

@@ -17,12 +17,11 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Accept, enqueue, return an id** — a minute-long job should not hold an HTTP request hostage. Give the client a handle and move the work behind a queue.
-- **Progress is a separate product surface** — polling, callbacks, or push updates need their own state model: queued, running, succeeded, failed, expired.
+- **Accept, enqueue, return an id, poll or push the result.** Never hold an HTTP connection open for a minute-long job.
 
 ## Core Idea
 

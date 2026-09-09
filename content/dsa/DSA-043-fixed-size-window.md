@@ -17,12 +17,11 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **One enters, one leaves** — add the new right element, remove the old left element, update the answer. No inner loop means fixed window.
-- **The window size is the invariant** — every line should preserve exactly k items. If the size drifts, the answer you record is from the wrong problem.
+- **Add the entering element, remove the leaving one.** No inner while-loop — that is what makes fixed windows the easy half of the family.
 
 ## Complexity & Derivation
 
@@ -54,11 +53,6 @@ When k is given, the window never changes size, so each step is one addition and
 - Maximum Average Subarray I
 - Sliding Window Maximum
 - Permutation in String
-- Adjacent Increasing Subarrays Detection II
-
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
 
 ## Practice Questions
 
@@ -72,3 +66,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 
 - [ ] [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
 - [ ] [Adjacent Increasing Subarrays Detection II](https://leetcode.com/problems/adjacent-increasing-subarrays-detection-ii/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

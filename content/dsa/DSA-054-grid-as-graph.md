@@ -17,7 +17,7 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
@@ -56,13 +56,6 @@ Treating a grid as an implicit graph means BFS/DFS apply unchanged; you just gen
 - Number of Islands
 - Surrounded Regions
 - Pacific Atlantic Water Flow
-- Count Lakes
-- Count Sub Islands
-- Number of Closed Islands
-
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
 
 ## Practice Questions
 
@@ -78,3 +71,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 - [ ] Count Lakes
 - [ ] [Count Sub Islands](https://leetcode.com/problems/count-sub-islands/)
 - [ ] [Number of Closed Islands](https://leetcode.com/problems/number-of-closed-islands/)
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

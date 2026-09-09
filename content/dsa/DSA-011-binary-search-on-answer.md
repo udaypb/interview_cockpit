@@ -17,12 +17,11 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **The answer space is the array** — do not look for sorted input. Look for a monotonic question like "can we finish within x?" or "is x enough?", then binary search that invisible line.
-- **The check function is the real solution** — once `can(x)` is correct and monotonic, the search template is mechanical. Spend your brain on proving the check, not on pointer gymnastics.
+- **The array is imaginary** — you binary search the *answer range* (1..max) and the check is a simulation. Recognising this converts a lot of "hard" problems into medium ones.
 
 ## Complexity & Derivation
 
@@ -55,11 +54,6 @@ When a problem asks for the minimum/maximum value that satisfies a feasibility c
 - Capacity To Ship Packages Within D Days
 - Split Array Largest Sum
 - Minimize Max Distance to Gas Station
-- Minimum Security Clearance Level for Graph Traversal
-
-## My Notes
-
-_(empty — write your own explanation here; the generation effect is real)_
 
 ## Practice Questions
 
@@ -73,3 +67,7 @@ _(empty — write your own explanation here; the generation effect is real)_
 
 - [ ] [Minimize Max Distance to Gas Station](https://leetcode.com/problems/minimize-max-distance-to-gas-station/)
 - [ ] Minimum Security Clearance Level for Graph Traversal
+
+## My Notes
+
+_(empty — write your own explanation here; the generation effect is real)_

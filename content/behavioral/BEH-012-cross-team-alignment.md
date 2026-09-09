@@ -17,12 +17,11 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Influence without authority is the signal** — the story is about getting people who do not report to you to change direction.
-- **The artifact carries the alignment** — doc, dashboard, prototype, RFC, or migration plan. Make the thing visible so the agreement is not just a meeting memory.
+- **Influence without authority is the senior signal.** How did you get people who do not report to you to change their plan?
 
 ## Core Idea
 

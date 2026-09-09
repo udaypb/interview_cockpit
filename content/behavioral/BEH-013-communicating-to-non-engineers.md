@@ -17,12 +17,11 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-06
+last_updated: 2026-09-09
 ---
 ## Memory Hooks
 
-- **Decision first, mechanism second** — lead with what changed for the audience, keep the technical machinery ready only if they ask.
-- **Translate to risk, cost, time, or user pain** — those are the units non-engineering partners can act on. Jargon is not precision for them.
+- **Lead with the decision and the impact; keep the mechanism in your back pocket.** Technical depth offered unprompted to a non-technical audience reads as poor judgement, not expertise.
 
 ## Core Idea
 
