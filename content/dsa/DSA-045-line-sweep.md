@@ -17,11 +17,13 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Turn each interval into two events: +1 at start, −1 at end. Sort the events, sweep, track the running total.** The peak of that total is your answer.
+- **Intervals become events** — write +1 at a start and -1 at an end, sort the events, then sweep a running count. The peak count is the crowded moment.
+- **Tie order decides correctness** — whether an end at time t happens before a start at time t changes overlap. State the convention before sorting.
 
 ## Complexity & Derivation
 
@@ -54,6 +56,9 @@ Decomposing intervals into boundary events removes the interval structure entire
 - Meeting Rooms II
 - Car Pooling
 - My Calendar II
+- Car Rental Optimization
+- Maximum Population Year
+- Find Maximal Uncovered Ranges
 
 ## Practice Questions
 

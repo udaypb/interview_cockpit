@@ -16,7 +16,8 @@ walk_order: 6
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
@@ -59,6 +60,7 @@ This room groups 4 topics. Chunking works because working memory holds only a ha
 - Complexity Narration & Trade-offs
 - Testing & Self-Debugging
 - Common Traps
+- Simulation & API Implementation
 
 ## My Notes
 

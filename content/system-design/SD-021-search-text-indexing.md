@@ -17,11 +17,13 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Inverted index = term → document list.** That one line explains Elasticsearch, Lucene and every full-text engine.
+- **Inverted index means term to posting list** — the search engine stores where each word appears, then intersects/ranks those lists instead of scanning documents.
+- **Search is retrieval plus ranking** — matching finds candidates; BM25/vector/rerank decides order. Keep those two stages separate in your design answer.
 
 ## Core Idea
 

@@ -17,11 +17,13 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **The recurring six** — integer overflow on mid; off-by-one on inclusive/exclusive bounds; mutating a collection while iterating it; shallow-copying a partial result in backtracking; forgetting the visited set; assuming input is sorted when nobody said so.
+- **The six recurring failures have names** — overflow mid, off-by-one bounds, mutating while iterating, shallow-copying backtracking state, missing visited, assuming sorted input. Say the checklist before submitting.
+- **Most bugs are boundary bugs** — empty, one item, two items, duplicates, negatives, and "already sorted" expose more mistakes than a big happy-path test.
 
 ## Complexity & Derivation
 

@@ -17,7 +17,8 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
@@ -57,6 +58,10 @@ A binary heap maintains the min (or max) at the root with O(log n) inserts and r
 - K Closest Points to Origin
 - Merge K Sorted Lists
 - Find Median from Data Stream
+- Huffman Coding (build optimal prefix codes)
+- Meeting Rooms III
+- Leetcodify Friends Recommendations
+- Movie Recommendation System
 
 ## Practice Questions
 

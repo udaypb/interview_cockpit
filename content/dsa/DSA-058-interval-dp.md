@@ -17,11 +17,13 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Iterate by interval length, and pick the element handled LAST, not first.** Thinking last is what makes the two sides independent.
+- **Solve by length, not by start** — fill small intervals first so larger intervals can reuse their inside pieces. The table grows outward.
+- **Pick the last action** — bursting the last balloon or choosing the final cut makes the left and right sides independent. Picking first keeps them tangled.
 
 ## Complexity & Derivation
 

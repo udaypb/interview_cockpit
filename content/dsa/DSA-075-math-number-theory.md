@@ -13,11 +13,12 @@ difficulty: medium
 source: neetcode
 trap: false
 links: [DSA-003, DSA-010]
-order: 130
+order: 50
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: 222e45ebec3e
 ---
 ## Memory Hooks
 

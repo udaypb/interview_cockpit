@@ -17,7 +17,8 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
@@ -54,6 +55,7 @@ A topological order exists iff the graph is a DAG. Kahn peels off zero-in-degree
 - Course Schedule
 - Course Schedule II
 - Alien Dictionary
+- String Template Substitution with Nested Variable Replacement and Cycle Detection
 
 ## Practice Questions
 

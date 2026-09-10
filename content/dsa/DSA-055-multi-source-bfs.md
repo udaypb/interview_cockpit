@@ -17,11 +17,13 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Seed the queue with every source before the first pop.** All sources then expand in lockstep, so the first time a cell is reached it holds the distance to the *nearest* source — one BFS instead of one per source.
+- **Start with every fire lit** — enqueue all sources before the first pop. Then the wavefront expands in lockstep and the first visit is the nearest source.
+- **One BFS replaces many BFS runs** — do not launch a search from each empty cell. Flip the viewpoint: start from all targets and let distance flow outward.
 
 ## Complexity & Derivation
 
@@ -54,6 +56,7 @@ Because BFS expands in ring order, starting with many nodes at distance 0 produc
 - Rotting Oranges
 - 01 Matrix
 - Walls and Gates
+- Escape the Spreading Fire
 
 ## Practice Questions
 

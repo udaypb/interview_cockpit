@@ -17,11 +17,13 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Snapshot the queue length at the top of the loop — that is one level.** Every "per level" problem is that one line.
+- **Queue length snapshot equals one level** — take `size = queue.length` before the loop, process exactly that many nodes, then the next level is already waiting.
+- **BFS reads the tree by floors** — use it for right side view, averages, zigzag, and anything that says "per level". DFS can do it, but BFS speaks the prompt's language.
 
 ## Complexity & Derivation
 

@@ -17,11 +17,13 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **0/1 vs unbounded = loop direction.** Iterate capacity *descending* for 0/1 (each item once), *ascending* for unbounded (reuse allowed). One line separates them.
+- **0/1 vs unbounded is loop direction** — capacity goes descending when each item can be used once, ascending when reuse is allowed. One direction change flips the whole problem family.
+- **State means "best value with this much capacity"** — every item asks: skip me, or take me and pay my weight. If that sentence is clear, the recurrence follows.
 
 ## Complexity & Derivation
 
@@ -54,6 +56,7 @@ State is (index, remaining capacity); transition is max(skip, take). Subset-sum,
 - Partition Equal Subset Sum
 - Coin Change II
 - Target Sum
+- Knapsack Problem Variations
 
 ## Practice Questions
 

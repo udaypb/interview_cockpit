@@ -25,6 +25,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const fm = require('../server/frontmatter');
 const store = require('../server/store');
 
@@ -135,8 +136,30 @@ function isPlaceholder(text) {
  * Seed-owned sections are replaced; everything else is carried through, and the
  * result is emitted in SECTION_ORDER so a reseed never shuffles the layout.
  */
-function mergeBody(existingBody, freshBody) {
-  const fresh = new Map(parseSections(freshBody));
+/**
+ * Fingerprint of the seed-owned sections of `body`, limited to the sections the
+ * seed data actually supplies. Stored in front matter as `seed_hash` so the next
+ * run can tell "unchanged since I generated it" from "a human edited this".
+ */
+function seedOwnedDigest(body, freshBody) {
+  const freshKeys = [...new Map(parseSections(freshBody)).keys()]
+    .filter((k) => SEED_OWNED.some((x) => x.toLowerCase() === k.toLowerCase()));
+  const src = new Map(parseSections(body));
+  const blob = freshKeys.map((k) => {
+    const hit = [...src.keys()].find((x) => x.toLowerCase() === k.toLowerCase());
+    return `${k}\n${(hit ? src.get(hit) : '').replace(/\s+/g, ' ').trim()}`;
+  }).join('\n--\n');
+  return crypto.createHash('sha1').update(blob).digest('hex').slice(0, 12);
+}
+
+function mergeBody(existingBody, freshBody, regenerateSeedOwned = true) {
+  let fresh = new Map(parseSections(freshBody));
+  if (!regenerateSeedOwned) {
+    // The file was edited by hand since the seeder last wrote it. Keep every
+    // section that already exists; only genuinely NEW sections are allowed in.
+    const onDisk = new Set(parseSections(existingBody).map(([h]) => h.toLowerCase()));
+    fresh = new Map([...fresh].filter(([h]) => !onDisk.has(h.toLowerCase())));
+  }
   const existing = parseSections(existingBody);
   const merged = new Map();
   const extraOrder = [];
@@ -197,7 +220,7 @@ function buildRegistry(tabId) {
   return { byLabel, next: max + 1 };
 }
 
-const stats = { created: 0, merged: 0, unchanged: 0, rewritten: 0, newIds: [], linked: 0, attached: 0 };
+const stats = { created: 0, merged: 0, unchanged: 0, rewritten: 0, newIds: [], linked: 0, attached: 0, protected: 0 };
 const registries = new Map();
 const deepByTab = new Map();
 
@@ -208,6 +231,7 @@ function emit(tabId, prefix, reg, spec, body) {
   if (!hit) {
     const id = `${prefix}-${String(reg.next++).padStart(3, '0')}`;
     const data = { id, ...spec, status: 'unset', review_count: 0, created: TODAY, last_updated: TODAY };
+    data.seed_hash = seedOwnedDigest(body, body);
     const file = store.fileFor(tabId, id, spec.label);
     fs.writeFileSync(file, fm.stringify(data, `${body.trimEnd()}\n\n## My Notes\n\n${NOTES_PLACEHOLDER}\n`), 'utf8');
     reg.byLabel.set(key, { id, file, data, body });
@@ -231,7 +255,24 @@ function emit(tabId, prefix, reg, spec, body) {
   data.created = hit.data.created || TODAY;
   data.last_updated = TODAY;
 
-  const nextBody = mergeBody(hit.body, body);
+  // Generated-with-local-modifications protocol: regenerate only when the file
+  // still matches what the seeder last wrote. No stored hash means this file
+  // predates the protocol, so adopt whatever is on disk as the baseline.
+  const freshDigest = seedOwnedDigest(body, body);
+  const diskDigest = seedOwnedDigest(hit.body, body);
+  const storedHash = hit.data.seed_hash;
+
+  // Regenerate only when the file still matches what the seeder last wrote.
+  // A file with no stored hash is only adopted as "clean" if it already equals
+  // the seed output; otherwise it is treated as hand-written and marked custom,
+  // which protects it from every future run (use --force to override).
+  const regenerate = storedHash
+    ? storedHash === diskDigest
+    : diskDigest === freshDigest;
+  if (!regenerate) stats.protected++;
+
+  const nextBody = mergeBody(hit.body, body, regenerate);
+  data.seed_hash = regenerate ? freshDigest : 'custom';
   const before = fm.stringify(hit.data, hit.body);
   const after = fm.stringify(data, nextBody);
   if (before === after) { stats.unchanged++; return hit.id; }
@@ -309,7 +350,11 @@ for (const set of DATASETS) {
   for (const [branchLabel, topics] of Object.entries(deep.branchTopics || {})) {
     const hit = reg.byLabel.get(branchLabel.trim().toLowerCase());
     if (!hit) { console.warn(`  ! branch not found: ${tab} / ${branchLabel}`); continue; }
-    const siblings = store.readTab(tab).filter((n) => String(n.data.parent) === String(hit.id));
+    // Exclude the topics we are about to (re)write, or their own order from a
+    // previous run gets counted and the sort order inflates on every seed.
+    const adding = new Set(topics.map((t) => String(t.label).toLowerCase()));
+    const siblings = store.readTab(tab).filter((n) => String(n.data.parent) === String(hit.id)
+      && !adding.has(String(n.data.label).toLowerCase()));
     let o = siblings.reduce((acc, n) => Math.max(acc, Number(n.data.order) || 0), 0);
     for (const topic of topics) { o += 10; writeTopic(topic, hit.id, o); }
   }
@@ -386,7 +431,7 @@ for (const set of DATASETS) {
 }
 
 console.log('');
-console.log(`  seed  →  created ${stats.created}   merged ${stats.merged}   unchanged ${stats.unchanged}   linked ${stats.linked}   attached ${stats.attached}${FORCE ? `   rewritten ${stats.rewritten}` : ''}`);
+console.log(`  seed  →  created ${stats.created}   merged ${stats.merged}   unchanged ${stats.unchanged}   linked ${stats.linked}   attached ${stats.attached}   protected ${stats.protected}${FORCE ? `   rewritten ${stats.rewritten}` : ''}`);
 if (stats.newIds.length && stats.newIds.length <= 40) stats.newIds.forEach((x) => console.log(`           + ${x}`));
 else if (stats.newIds.length) console.log(`           (${stats.newIds.length} new nodes)`);
 if (!FORCE) console.log('  your marks, tags and notes were preserved.');

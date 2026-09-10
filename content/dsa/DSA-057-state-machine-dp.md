@@ -17,11 +17,13 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Name the states out loud: holding / sold / cooling.** Then write one transition per arrow. Stock problems become mechanical the moment the states are named.
+- **Name the states before the recurrence** — holding, sold, cooling, free. Once the boxes are named, each transition is just an arrow between boxes.
+- **One variable per state, one update per day** — stock DP is not about prices; it is about which state you are allowed to be in after seeing today's price.
 
 ## Complexity & Derivation
 

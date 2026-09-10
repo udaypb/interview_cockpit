@@ -16,9 +16,10 @@ links: [DSA-030, DSA-018]
 order: 50
 status: unset
 review_count: 0
-collapsed: true
+collapsed: false
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: f9568d91ee93
 ---
 ## Memory Hooks
 

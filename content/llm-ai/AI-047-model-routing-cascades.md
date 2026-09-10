@@ -17,11 +17,13 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Small model first, escalate on low confidence or explicit difficulty signals.** Most traffic is easy; paying frontier prices for it is a choice.
+- **Small model first, escalate on uncertainty** — easy traffic should not pay frontier prices. Route up only when confidence, risk, or task type demands it.
+- **Routing needs a judge signal** — classifier, heuristic, eval score, or self-check decides escalation. Without a signal, a cascade is just random cost shifting.
 
 ## Core Idea
 

@@ -17,11 +17,13 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **If you can draw the flowchart, build the flowchart.** Deterministic workflows are cheaper, faster, testable and debuggable. Reach for agentic autonomy only when the path genuinely cannot be known in advance.
+- **If you can draw the flowchart, build the workflow** — deterministic paths are cheaper, faster, testable, and easier to debug.
+- **Use agents when the path is discovered at runtime** — autonomy is for unknown tool choices, branching research, and changing state, not for dressing up a known sequence.
 
 ## Core Idea
 

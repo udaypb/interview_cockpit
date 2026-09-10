@@ -13,11 +13,12 @@ difficulty: medium
 source: algomonster
 trap: false
 links: [DSA-038, DSA-035, DSA-036]
-order: 100
+order: 50
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: cc571c6b1eda
 ---
 ## Memory Hooks
 

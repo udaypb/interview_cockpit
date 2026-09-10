@@ -17,11 +17,13 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Three implementations: pin the session to the primary for N seconds, route by a write timestamp, or read from the cache you just wrote.** Naming a concrete mechanism is the senior answer.
+- **After a write, route the user to truth** — pin them to primary, route using a write timestamp, or read from the cache/session that just accepted the write.
+- **The bug feels personal to the user** — they saved a change and cannot see it. Read-your-writes is consistency translated into trust.
 
 ## Core Idea
 

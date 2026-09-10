@@ -17,11 +17,13 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Two strings ⇒ 2D table indexed by both lengths.** Edit distance, LCS and regex matching are the same skeleton with different transitions.
+- **Two strings means a 2D table of prefixes** — cell `dp[i][j]` answers "what can I do with the first i chars and first j chars?" Edit distance, LCS, and regex matching all wear this skeleton.
+- **Match moves diagonal; skip moves sideways or down** — diagonal consumes both inputs, horizontal/vertical consumes one. Draw the arrows before writing the recurrence.
 
 ## Complexity & Derivation
 

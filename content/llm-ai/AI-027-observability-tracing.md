@@ -17,11 +17,13 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Trace the whole span tree: prompt, retrieved chunks, tool calls, tokens, cost, latency, outcome.** Without the exact context, an AI bug is not reproducible and therefore not fixable.
+- **Record the whole span tree** — prompt, retrieved chunks, tool calls, tokens, cost, latency, model version, and outcome. Without that context, the bug cannot be replayed.
+- **AI debugging is evidence reconstruction** — traces let you answer whether failure came from retrieval, prompt, tool output, model behavior, or product code.
 
 ## Core Idea
 

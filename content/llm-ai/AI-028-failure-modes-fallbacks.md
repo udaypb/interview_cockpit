@@ -17,11 +17,13 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **The AI-specific failure list** — prompt injection through retrieved or tool content; silent quality regression on a provider model update; context overflow truncating the instructions; infinite tool loops; cascading cost blowups; PII leaking into logs or into the model.
+- **Name the AI failure list** — injection, context overflow, silent model drift, tool loops, cost blowups, PII leaks, and confident wrong answers.
+- **Fallbacks should degrade the task, not hide the failure** — ask for clarification, abstain, route to a cheaper model, use cached evidence, or hand off to a human with context.
 
 ## Core Idea
 

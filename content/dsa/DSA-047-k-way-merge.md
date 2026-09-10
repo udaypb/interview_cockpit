@@ -21,11 +21,13 @@ review_count: 2
 review_streak: 1
 interval_days: 7
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Heap holds one candidate per list — never the whole data.** Size k, not n. That is the memory pitch and the reason this scales to streams.
+- **One candidate per list** — the heap holds only the current head from each stream, never the whole data. That is why the space is k, not N.
+- **Pop one, push its successor** — every output advances exactly one list. The heap is the tournament table for the next smallest item.
 
 ## Complexity & Derivation
 

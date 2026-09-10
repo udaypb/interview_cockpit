@@ -21,11 +21,13 @@ review_count: 1
 review_streak: 0
 interval_days: 3
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Store the index, not just the presence.** The moment a problem wants a distance, span, or "the other half of the pair", you need where, not whether.
+- **Store where, not just whether** — if the question asks for a span, distance, or earliest match, presence is not enough. The index is the missing half of the answer.
+- **First index is usually the valuable one** — for longest subarray/span problems, keep the earliest time a prefix appeared; replacing it throws away length.
 
 ## Complexity & Derivation
 

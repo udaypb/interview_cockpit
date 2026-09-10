@@ -17,11 +17,13 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Curate from real failures, not imagination.** Every production incident becomes a permanent test case. That is how the suite gets sharp over time.
+- **Your best eval cases come from real failures** — every incident, bad answer, or support escalation should become a permanent regression test.
+- **Golden sets need ownership** — examples rot when product behavior changes. Someone must curate labels, edge cases, and acceptance criteria over time.
 
 ## Core Idea
 

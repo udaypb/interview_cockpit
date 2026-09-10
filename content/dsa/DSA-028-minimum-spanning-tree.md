@@ -17,11 +17,13 @@ order: 60
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Kruskal = sort edges + union-find; Prim = Dijkstra-shaped growth from one node.** Kruskal for sparse edge lists, Prim for dense graphs.
+- **Kruskal sorts edges; Prim grows a frontier** — Kruskal is "take the cheapest safe edge" with union-find, Prim is Dijkstra-shaped expansion from one starting node.
+- **You are connecting every node with no cycles** — the moment an edge would close a loop, it cannot help the minimum tree. Union-find is just the cycle alarm.
 
 ## Complexity & Derivation
 

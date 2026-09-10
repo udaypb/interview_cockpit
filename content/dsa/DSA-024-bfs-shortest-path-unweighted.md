@@ -17,7 +17,8 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
@@ -55,6 +56,7 @@ BFS explores in order of distance, so it answers "fewest steps" on unweighted gr
 - Rotting Oranges
 - Word Ladder
 - 01 Matrix
+- Minimum Knight Moves
 
 ## Practice Questions
 

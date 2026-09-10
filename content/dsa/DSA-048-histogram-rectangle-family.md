@@ -17,11 +17,13 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Each bar is limited by the first shorter bar on each side** — which is exactly two monotonic-stack queries. Popping gives you both boundaries at once.
+- **A bar can only stretch until a shorter bar stops it** — find the first shorter bar on the left and right; that width times height is the rectangle.
+- **Popping is the moment of certainty** — when a shorter bar arrives, the popped bar finally knows its right boundary. The stack already remembers its left boundary.
 
 ## Complexity & Derivation
 

@@ -18,7 +18,8 @@ status: unset
 review_count: 0
 collapsed: false
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
@@ -58,6 +59,7 @@ Trees are recursion made visible: each node poses the same problem on a strictly
 - Binary Tree Level Order Traversal
 - Lowest Common Ancestor
 - Serialize and Deserialize Binary Tree
+- Find Root of N-Ary Tree
 
 ## Practice Questions
 

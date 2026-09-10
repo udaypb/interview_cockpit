@@ -17,11 +17,13 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Pass (min, max) down; do not compare only with the immediate children.** The local check passes on trees that are not BSTs — this is the single most common wrong answer in the whole tree family.
+- **Every node carries a legal range** — pass min and max down from ancestors, not just from the parent. A local child check misses deep violations.
+- **The ancestor is the trap** — a right-left grandchild can be less than the root and still pass local checks. Bounds remember the ancestors you cannot see.
 
 ## Complexity & Derivation
 

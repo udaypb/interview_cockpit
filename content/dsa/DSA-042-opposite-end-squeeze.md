@@ -17,11 +17,13 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Each move must provably change the answer in one direction** — that is why sortedness is required, and why you can discard the pair you just left.
+- **Sorted order gives permission to discard** — when left + right is too small, only moving left can help; when too large, only moving right can help. Every move must have that proof.
+- **Two ends squeeze the search space, not the array** — you are deleting impossible pairs in bulk. If one pointer move cannot rule out many pairs, this is probably not the pattern.
 
 ## Complexity & Derivation
 

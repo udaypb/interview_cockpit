@@ -17,7 +17,8 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
@@ -56,6 +57,7 @@ DSU maintains disjoint sets under merge and membership queries. It shines when c
 - Number of Connected Components
 - Redundant Connection
 - Accounts Merge
+- Smallest String With Swaps
 
 ## Practice Questions
 

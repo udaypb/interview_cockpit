@@ -17,11 +17,13 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Name the constraint you were fighting.** Throughput? Latency? Cost? Correctness? A scale story with no named constraint reads as vague.
+- **Name the constraint you were fighting** — throughput, latency, cost, correctness, reliability, or migration risk. Scale without a constraint sounds vague.
+- **Depth is the mechanism plus the trade-off** — explain why the chosen design worked and what it made worse. That is where senior signal lives.
 
 ## Core Idea
 

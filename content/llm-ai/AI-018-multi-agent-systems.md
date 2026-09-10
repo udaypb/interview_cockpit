@@ -17,11 +17,13 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Split agents for context isolation and parallelism, not for role-play.** "Researcher, writer, critic" personas rarely beat one well-prompted model; separate context windows and parallel search genuinely do.
+- **Split for context and parallelism, not theater** — separate agents help when they hold different evidence or run independent work, not when they are just personas.
+- **Coordination is the tax** — every handoff risks lost context, duplicate work, and inconsistent conclusions. Use multi-agent only when the parallel gain beats that tax.
 
 ## Core Idea
 

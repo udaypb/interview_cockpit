@@ -17,11 +17,13 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-10
+seed_hash: custom
 ---
 ## Memory Hooks
 
-- **Allocate a dummy node before the head and return `dummy.next`.** Head insertion and head deletion stop being edge cases — free correctness for one line.
+- **Put a fake node before the head** — return `dummy.next` and head deletion stops being special. One extra node buys simpler code.
+- **Rewire with a previous pointer, not hope** — keep the node before the edit site. Linked-list bugs happen when you lose the handle that reconnects the chain.
 
 ## Complexity & Derivation
 
