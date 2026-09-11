@@ -18,8 +18,9 @@ status: unset
 review_count: 0
 collapsed: false
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: f9568d91ee93
+link_reasons: [Same decision tree; DP applies when those branches overlap and can be memoised., Backtracking is DFS over an implicit tree you generate rather than one handed to you.]
 ---
 ## Memory Hooks
 

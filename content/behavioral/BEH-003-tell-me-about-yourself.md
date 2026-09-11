@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: medium
 source: BI002
 trap: false
-links: [BEH-004, BEH-023]
+links: [BEH-004, BEH-023, BEH-026]
 order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 5e7b92a9786a
+link_reasons: [The closing hook should name a story you have actually prepared., The pitch is a strengths claim; it needs the same evidence behind it., The exact three-beat structure and time budget for this answer.]
 ---
 ## Memory Hooks
 

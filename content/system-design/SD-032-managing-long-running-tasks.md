@@ -17,8 +17,9 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: ["One of the two common queue substrates, chosen when replay matters.", "The operational detail: retries, visibility timeouts and poison messages."]
 ---
 ## Memory Hooks
 

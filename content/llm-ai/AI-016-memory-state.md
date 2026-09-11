@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: hard
 source: ai-engineering
 trap: false
-links: [AI-032, AI-009]
+links: [AI-032, AI-009, AI-041]
 order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: ["Short-term memory is context, and compaction is how it survives length.", Long-term memory is retrieval with a write policy bolted on., The write policy matters more than the read path — noise poisons recall.]
 ---
 ## Memory Hooks
 

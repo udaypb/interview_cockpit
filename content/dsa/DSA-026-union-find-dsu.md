@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: [Kruskal is just sorted edges plus this structure to reject cycles., DSU answers connectivity as edges arrive; DFS answers it for a graph you already hold.]
 ---
 ## Memory Hooks
 

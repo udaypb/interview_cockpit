@@ -17,8 +17,9 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: cfb241aa2d95
+link_reasons: [The scope you agreed is what makes a design decision defensible., Depth without numbers is opinion; the maths is what justifies the choice.]
 ---
 ## Memory Hooks
 

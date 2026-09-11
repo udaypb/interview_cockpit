@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: hard
 source: distributed-systems
 trap: false
-links: [SD-007, SD-054]
+links: [SD-007, SD-054, SD-053]
 order: 60
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 934f3ee18048
+link_reasons: [Retries are only safe because the endpoint is idempotent., What you reach for once retries alone start amplifying the outage., The specific failure mode retries create if you do not decorrelate them.]
 ---
 ## Memory Hooks
 

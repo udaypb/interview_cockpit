@@ -17,7 +17,7 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 0fe89fd747b1
 ---
 ## Memory Hooks
@@ -57,19 +57,45 @@ Keeping the stack sorted means each element is pushed once and popped once, so a
 
 ## Practice Questions
 
-### Warm-up
+### Warm-up — plain stack mechanics
 
 - [ ] [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/)
-
-### Core
-
 - [ ] [Min Stack](https://leetcode.com/problems/min-stack/)
-- [ ] [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/)
-- [ ] [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/)
+- [ ] [Baseball Game](https://leetcode.com/problems/baseball-game/)
+- [ ] [Remove All Adjacent Duplicates In String](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/)
+- [ ] [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/)
 
-### Stretch
+### Core — next greater / next smaller
+
+- [ ] [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/)
+- [ ] [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/)
+- [ ] [Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/)
+- [ ] [Online Stock Span](https://leetcode.com/problems/online-stock-span/)
+- [ ] [Remove K Digits](https://leetcode.com/problems/remove-k-digits/)
+- [ ] [Remove Duplicate Letters](https://leetcode.com/problems/remove-duplicate-letters/)
+- [ ] [Car Fleet](https://leetcode.com/problems/car-fleet/)
+- [ ] [Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/)
+
+### Core — stack as parser or simulator
+
+- [ ] [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/)
+- [ ] [Decode String](https://leetcode.com/problems/decode-string/)
+- [ ] [Simplify Path](https://leetcode.com/problems/simplify-path/)
+- [ ] [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/)
+- [ ] [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/)
+
+### Stretch — histogram family and hard variants
 
 - [ ] [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/)
+- [ ] [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/)
+- [ ] [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
+- [ ] [Longest Valid Parentheses](https://leetcode.com/problems/longest-valid-parentheses/)
+- [ ] [Basic Calculator](https://leetcode.com/problems/basic-calculator/)
+- [ ] [Maximum Frequency Stack](https://leetcode.com/problems/maximum-frequency-stack/)
+
+### Stretch — the monotonic deque cousin
+
+- [ ] [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
 
 ## My Notes
 

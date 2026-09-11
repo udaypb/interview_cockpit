@@ -343,7 +343,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeDrawer();
-      if (e.target.matches('input,textarea')) return;
+      if (e.target && e.target.matches && e.target.matches('input,textarea')) return;
       if (e.key === '/') { e.preventDefault(); el.search.focus(); }
       const map = { 1: 'red', 2: 'orange', 3: 'yellow', 4: 'green' };
       if (map[e.key] && state.node && state.node.data.kind === 'topic') applyChange({ status: map[e.key] });
@@ -358,4 +358,17 @@
     document.getElementById('sideBody').innerHTML =
       `<div class="legend-note">Failed to start: ${MD.esc(err.message)}</div>`;
   });
+}());
+
+(function () {
+  const btn = document.getElementById('viewsBtn');
+  const pop = document.getElementById('viewsPop');
+  if (!btn || !pop) return;
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    pop.hidden = !pop.hidden;
+  });
+  pop.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('click', () => { pop.hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pop.hidden = true; });
 }());

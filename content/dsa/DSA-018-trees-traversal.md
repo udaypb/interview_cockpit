@@ -12,14 +12,15 @@ memory_technique: dual-coding
 difficulty: medium
 source: neetcode
 trap: false
-links: [DSA-019, DSA-023]
+links: [DSA-019, DSA-023, DSA-071]
 order: 20
 status: unset
 review_count: 0
 collapsed: false
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: ["A BST is this structure plus an ordering invariant, which is what makes in-order sorted.", "Trees are the acyclic special case, which is why no visited set is needed.", Traversal order is exactly what encodes and rebuilds the shape.]
 ---
 ## Memory Hooks
 

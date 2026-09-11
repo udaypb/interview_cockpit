@@ -17,8 +17,9 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: c7a3d3204e78
+link_reasons: [First decide whether you need a loop at all — a chain is cheaper and testable., Tool descriptions are prompts; ambiguity here causes most wrong tool choices., "The loop needs bounds, or it burns budget and never stops.", "How tools are exposed to the loop in a standard, composable way."]
 ---
 ## Memory Hooks
 

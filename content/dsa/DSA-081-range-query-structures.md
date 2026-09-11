@@ -17,8 +17,9 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 1b9858654be4
+link_reasons: [The simpler answer whenever the underlying data never changes., Overlap counting and calendar booking are range queries with updates.]
 ---
 ## Memory Hooks
 

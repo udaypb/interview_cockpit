@@ -236,21 +236,82 @@ module.exports = {
   },
 
   links: {
-    'Context Window & Context Engineering': ['Chunking Strategy', 'Prompt Caching & Prefix Stability', 'Memory & State'],
-    'RAG Architecture End-to-End': ['Chunking Strategy', 'Vector Search & Hybrid Retrieval', 'Grounding, Citations & Hallucination', 'Retrieval Metrics'],
-    'Chunking Strategy': ['Tokenisation & Embeddings', 'Small-to-Big Retrieval'],
-    'Vector Search & Hybrid Retrieval': ['Tokenisation & Embeddings', 'Reranking', 'Search & Text Indexing'],
-    'Grounding, Citations & Hallucination': ['Why Evals Are The Whole Game', 'Abstention & Confidence'],
-    'The Agent Loop & Tool Calling': ['Workflows vs Agents', 'Tool Schema Design', 'Error Recovery & Termination', 'MCP & Tool Interoperability'],
-    'Workflows vs Agents': ['Managing Long-Running Tasks', 'Multi-Step Processes & Sagas'],
-    'Memory & State': ['Context Compaction', 'RAG Architecture End-to-End'],
-    'Multi-Agent Systems': ['Workflows vs Agents', 'Context Compaction'],
-    'Why Evals Are The Whole Game': ['Offline Evals & Golden Sets', 'LLM-as-Judge', 'Online Evaluation & Guardrails'],
-    'Offline Evals & Golden Sets': ['Retrieval Metrics', 'Observability & Tracing'],
-    'Online Evaluation & Guardrails': ['Prompt Injection via Tool Output', 'Failure Modes & Fallbacks'],
-    'Latency, Streaming & TTFT': ['KV Cache & Memory Budget', 'Cost Control & Caching'],
-    'Cost Control & Caching': ['Caching Strategies', 'Context Window & Context Engineering'],
-    'Observability & Tracing': ['Bottlenecks, Failure & Operations', 'Offline Evals & Golden Sets'],
-    'Failure Modes & Fallbacks': ['Failure, Retries & Backpressure', 'Prompt Injection via Tool Output', 'Error Recovery & Termination']
+    'Context Window & Context Engineering': [
+      { to: 'Chunking Strategy', why: 'Chunk size decides how much of the window each retrieved piece consumes.' },
+      { to: 'Prompt Caching & Prefix Stability', why: 'What you put first, and whether it stays byte-identical, decides the cost.' },
+      { to: 'Memory & State', why: 'Memory is the answer once the conversation outgrows the window.' },
+      { to: 'Lost in the Middle', why: 'Position inside the window changes accuracy, so ordering is a design decision.' }
+    ],
+    'RAG Architecture End-to-End': [
+      { to: 'Chunking Strategy', why: 'The offline half — bad chunks cap the quality of everything downstream.' },
+      { to: 'Vector Search & Hybrid Retrieval', why: 'The online half that decides which chunks the model ever sees.' },
+      { to: 'Grounding, Citations & Hallucination', why: 'Retrieval is only useful if the answer is actually tied to what was retrieved.' },
+      { to: 'Retrieval Metrics', why: 'Retrieval recall bounds the whole pipeline, so measure it separately.' }
+    ],
+    'Chunking Strategy': [
+      { to: 'Tokenisation & Embeddings', why: 'Chunks are measured in tokens and matched as embeddings, not as characters.' },
+      { to: 'Small-to-Big Retrieval', why: 'The technique that removes the precision-versus-context compromise.' }
+    ],
+    'Vector Search & Hybrid Retrieval': [
+      { to: 'Tokenisation & Embeddings', why: 'Similarity is geometry over the embeddings produced there.' },
+      { to: 'Reranking', why: 'The second stage that converts good recall into good precision.' },
+      { to: 'Search & Text Indexing', why: 'The keyword half of hybrid search is a classic inverted index.' }
+    ],
+    'Grounding, Citations & Hallucination': [
+      { to: 'Why Evals Are The Whole Game', why: 'Hallucination is a measurement problem before it is a prompting problem.' },
+      { to: 'Abstention & Confidence', why: 'Without a rewarded way to say "I do not know", the model will invent.' }
+    ],
+    'The Agent Loop & Tool Calling': [
+      { to: 'Workflows vs Agents', why: 'First decide whether you need a loop at all — a chain is cheaper and testable.' },
+      { to: 'Tool Schema Design', why: 'Tool descriptions are prompts; ambiguity here causes most wrong tool choices.' },
+      { to: 'Error Recovery & Termination', why: 'The loop needs bounds, or it burns budget and never stops.' },
+      { to: 'MCP & Tool Interoperability', why: 'How tools are exposed to the loop in a standard, composable way.' }
+    ],
+    'Workflows vs Agents': [
+      { to: 'Managing Long-Running Tasks', why: 'The same orchestration problem backend systems already solved with queues.' },
+      { to: 'Multi-Step Processes & Sagas', why: 'Multi-step agent work needs compensations exactly like a distributed transaction.' }
+    ],
+    'Memory & State': [
+      { to: 'Context Compaction', why: 'Short-term memory is context, and compaction is how it survives length.' },
+      { to: 'RAG Architecture End-to-End', why: 'Long-term memory is retrieval with a write policy bolted on.' },
+      { to: 'What Is Worth Remembering', why: 'The write policy matters more than the read path — noise poisons recall.' }
+    ],
+    'Multi-Agent Systems': [
+      { to: 'Workflows vs Agents', why: 'Justify the extra agents on parallelism and context isolation, not personas.' },
+      { to: 'Context Compaction', why: 'Subagents exist largely to keep each context window small and focused.' }
+    ],
+    'Why Evals Are The Whole Game': [
+      { to: 'Offline Evals & Golden Sets', why: 'The regression gate you run on every change.' },
+      { to: 'LLM-as-Judge', why: 'How you score the subjective cases no programmatic metric covers.' },
+      { to: 'Online Evaluation & Guardrails', why: 'Offline suites cannot catch what only real traffic reveals.' },
+      { to: 'Component vs End-to-End Metrics', why: 'End-to-end tells you it broke; component metrics tell you where.' }
+    ],
+    'Offline Evals & Golden Sets': [
+      { to: 'Retrieval Metrics', why: 'The component metric to build first, because retrieval caps everything.' },
+      { to: 'Observability & Tracing', why: 'Production traces are where new golden cases come from.' }
+    ],
+    'Online Evaluation & Guardrails': [
+      { to: 'Prompt Injection via Tool Output', why: 'The main adversarial input guardrails exist to catch.' },
+      { to: 'Failure Modes & Fallbacks', why: 'Guardrails are only half the answer; you still need a path when they fire.' }
+    ],
+    'Latency, Streaming & TTFT': [
+      { to: 'KV Cache & Memory Budget', why: 'Prefill and decode costs are explained by what the cache holds.' },
+      { to: 'Cost Control & Caching', why: 'The same prefix caching that cuts cost also cuts time-to-first-token.' }
+    ],
+    'Cost Control & Caching': [
+      { to: 'Caching Strategies', why: 'Same instinct as backend caching, applied to tokens instead of rows.' },
+      { to: 'Context Window & Context Engineering', why: 'Cost is dominated by what you chose to put in the context.' },
+      { to: 'Model Routing & Cascades', why: 'Most traffic is easy; routing is how you stop paying frontier prices for it.' }
+    ],
+    'Observability & Tracing': [
+      { to: 'Bottlenecks, Failure & Operations', why: 'Same discipline as distributed tracing, extended with prompts and tokens.' },
+      { to: 'Offline Evals & Golden Sets', why: 'A trace you can replay is a test case you can keep.' },
+      { to: 'Span Tree Design', why: 'The concrete span and attribute layout for one agent turn.' }
+    ],
+    'Failure Modes & Fallbacks': [
+      { to: 'Failure, Retries & Backpressure', why: 'Model providers fail like any dependency and need the same resilience kit.' },
+      { to: 'Prompt Injection via Tool Output', why: 'The AI-specific failure with no equivalent in ordinary services.' },
+      { to: 'Error Recovery & Termination', why: 'Runaway loops are the failure mode most likely to reach your bill.' }
+    ]
   }
 };

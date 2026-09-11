@@ -6,7 +6,7 @@ kind: topic
 label: Sorting Problem Buckets
 subtitle: ""
 glyph: 🗂️
-picture: Interview problems filed into trays: easy order, medium greedy, hard comparator traps.
+picture: "Interview problems filed into trays: easy order, medium greedy, hard comparator traps."
 tags: [sorting, practice, high-frequency]
 memory_technique: chunking
 difficulty: hard
@@ -18,7 +18,8 @@ order: 40
 collapsed: false
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-09
+last_updated: 2026-09-11
+link_reasons: [Sorting by start is the single most common reason to sort at all., Sorting is usually what makes the greedy choice visible and provable.]
 ---
 ## Memory Hooks
 

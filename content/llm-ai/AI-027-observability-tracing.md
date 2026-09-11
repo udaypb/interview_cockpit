@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: hard
 source: ai-engineering
 trap: false
-links: [SD-042, AI-021]
+links: [SD-042, AI-021, AI-048]
 order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: ["Same discipline as distributed tracing, extended with prompts and tokens.", A trace you can replay is a test case you can keep., The concrete span and attribute layout for one agent turn.]
 ---
 ## Memory Hooks
 

@@ -17,8 +17,9 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: [Dijkstra is this algorithm with the queue swapped for a min-heap once edges have weight., BFS needs the adjacency structure and visited set defined there., "A tree is a graph with no cycles, so level-order is BFS without the visited set."]
 ---
 ## Memory Hooks
 

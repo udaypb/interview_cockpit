@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complexity Sheet · DSA</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+<link rel="stylesheet" href="/css/study.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/" title="Back to the mind map">← Map</a>
+  <div>
+    <h1>📋 Complexity Sheet</h1>
+    <p class="sub">Every pattern, its time and space, and its lead hook — one scannable table</p>
+  </div>
+  <div class="spacer"></div>
+  <a class="back" href="/galaxy.html" title="The same map in 3D">🌌 3D</a>
+  <a class="back" href="/metro.html" title="The rooms as subway lines">🚇 Metro</a>
+</header>
+
+<div class="deckbar">
+  <div class="chips" id="roomChips"></div>
+  <div class="score" id="stats"></div>
+</div>
+
+<main class="stage">
+  <div class="wrap">
+    <div class="sheet-tools">
+      <input class="search" id="search" type="search" placeholder="Search patterns, hooks…" style="max-width:340px">
+      <div class="sortchips" id="sorts">
+        <button class="chip on" data-sort="room" type="button">By room</button>
+        <button class="chip" data-sort="difficulty" type="button">By difficulty</button>
+        <button class="chip" data-sort="alpha" type="button">A–Z</button>
+      </div>
+    </div>
+    <div id="tableWrap"><div class="qcard">Reading the markdown…</div></div>
+    <div class="sheet-stats" id="footStats"></div>
+  </div>
+  <p class="footnote">Read-only view — nothing here touches your marks or your review schedule. Click a row to fly to it in the 3D constellation.</p>
+</main>
+
+<noscript><div class="noscript">The sheet needs JavaScript. The data lives in the markdown files.</div></noscript>
+
+<script src="/js/md.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/sheet.js"></script>
+</body>
+</html>

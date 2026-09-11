@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: [Word Search II prunes the DFS using the trie — the pairing that makes it tractable., A trie is a tree whose edges are characters rather than child pointers.]
 ---
 ## Memory Hooks
 

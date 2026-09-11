@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 19e3db4d86fa
+link_reasons: [Hallucination is a measurement problem before it is a prompting problem., "Without a rewarded way to say \"I do not know\", the model will invent."]
 ---
 ## Memory Hooks
 

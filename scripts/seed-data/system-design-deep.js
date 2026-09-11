@@ -306,25 +306,99 @@ module.exports = {
   },
 
   links: {
-    'CAP & PACELC': ['Consistency Models', 'Replication & Partitioning'],
-    'Consistency Models': ['Replication & Partitioning', 'Caching Strategies', 'Read-Your-Writes in Practice'],
-    'Replication & Partitioning': ['Consistent Hashing', 'Shard Key Selection & Hot Partitions', 'Scaling Writes'],
-    'Consistent Hashing': ['Cassandra & DynamoDB', 'Caching Strategies'],
-    'Consensus & Coordination': ['Dealing With Contention', 'ZooKeeper / etcd'],
-    'Failure, Retries & Backpressure': ['API Design, Idempotency & Rate Limiting', 'Circuit Breakers & Load Shedding'],
-    'Caching Strategies': ['Scaling Reads', 'Redis', 'Consistency Models'],
-    'Indexing & Query Performance': ['Scaling Reads', 'PostgreSQL', 'SQL vs NoSQL & Data Modelling'],
-    'Kafka & Event Streaming': ['Managing Long-Running Tasks', 'Stream Processing (Flink) & CDC', 'Scaling Writes'],
-    'Scaling Reads': ['Caching Strategies', 'Replication & Partitioning'],
-    'Scaling Writes': ['Replication & Partitioning', 'Kafka & Event Streaming'],
-    'Dealing With Contention': ['PostgreSQL', 'Distributed Locks & Fencing'],
-    'Pushing Real-Time Updates': ['HTTP, WebSockets, SSE & gRPC', 'Redis'],
-    'Managing Long-Running Tasks': ['Kafka & Event Streaming', 'Queues, Workers & Dead Letters'],
-    'Multi-Step Processes & Sagas': ['Dealing With Contention', 'Idempotency Keys'],
-    'Proximity & Geospatial': ['Indexing & Query Performance', 'Redis'],
-    'Blob & Object Storage': ['Scaling Reads', 'API Design, Idempotency & Rate Limiting'],
-    'Stream Processing (Flink) & CDC': ['Kafka & Event Streaming', 'Search & Text Indexing', 'Caching Strategies'],
-    'High-Level Design & Deep Dives': ['Requirements & Scoping', 'Numbers To Know & Capacity Maths'],
-    'Bottlenecks, Failure & Operations': ['Failure, Retries & Backpressure', 'Load Balancing']
+    'CAP & PACELC': [
+      { to: 'Consistency Models', why: 'CAP names the trade; consistency models are the vocabulary for what you actually chose.' },
+      { to: 'Replication & Partitioning', why: 'Partitions are a fact of replicated systems — that is what makes the P non-optional.' }
+    ],
+    'Consistency Models': [
+      { to: 'Replication & Partitioning', why: 'Replication lag is the physical cause of every weak consistency model.' },
+      { to: 'Caching Strategies', why: 'A cache is a replica with no protocol, so it inherits the same staleness questions.' },
+      { to: 'Read-Your-Writes in Practice', why: 'The weakest model users actually notice when it is missing.' }
+    ],
+    'Replication & Partitioning': [
+      { to: 'Consistent Hashing', why: 'How partitions are assigned so adding a node moves only 1/N of the keys.' },
+      { to: 'Shard Key Selection & Hot Partitions', why: 'Partitioning only works if the key spreads load — this is where it fails.' },
+      { to: 'Scaling Writes', why: 'Partitioning is the primary lever for write throughput.' }
+    ],
+    'Consistent Hashing': [
+      { to: 'Cassandra & DynamoDB', why: 'Both are built directly on the ring, so their behaviour follows from it.' },
+      { to: 'Caching Strategies', why: 'Cache clusters use the ring so a node loss does not invalidate everything.' }
+    ],
+    'Consensus & Coordination': [
+      { to: 'Dealing With Contention', why: 'Consensus is the heavyweight answer when a cheap conditional write will not do.' },
+      { to: 'ZooKeeper / etcd', why: 'The systems you actually use rather than implement.' },
+      { to: 'Distributed Locks & Fencing', why: 'The most common practical use, and the one with the subtle expiry bug.' }
+    ],
+    'Failure, Retries & Backpressure': [
+      { to: 'API Design, Idempotency & Rate Limiting', why: 'Retries are only safe because the endpoint is idempotent.' },
+      { to: 'Circuit Breakers & Load Shedding', why: 'What you reach for once retries alone start amplifying the outage.' },
+      { to: 'Backoff, Jitter & Retry Storms', why: 'The specific failure mode retries create if you do not decorrelate them.' }
+    ],
+    'Caching Strategies': [
+      { to: 'Scaling Reads', why: 'Caching is the highest-leverage read-scaling layer after indexing.' },
+      { to: 'Redis', why: 'The default implementation, and its data structures shape what you can cache.' },
+      { to: 'Consistency Models', why: 'Every cache decision is a staleness decision.' },
+      { to: 'Cache Stampede & Hot Keys', why: 'How caching fails precisely when load is highest.' }
+    ],
+    'Indexing & Query Performance': [
+      { to: 'Scaling Reads', why: 'Always ask whether the query is indexed before adding replicas or caches.' },
+      { to: 'PostgreSQL', why: 'Where the index types and query planner behaviour are concrete.' },
+      { to: 'SQL vs NoSQL & Data Modelling', why: 'Access patterns decide the index, and the index decides the model.' },
+      { to: 'B-Tree vs LSM Tree', why: 'The storage engine underneath determines read versus write cost.' }
+    ],
+    'Kafka & Event Streaming': [
+      { to: 'Managing Long-Running Tasks', why: 'The durable buffer between accepting work and doing it.' },
+      { to: 'Stream Processing (Flink) & CDC', why: 'The consumers that turn the log into derived state.' },
+      { to: 'Scaling Writes', why: 'A log absorbs write bursts the database cannot take directly.' },
+      { to: 'Partitions, Keys & Ordering', why: 'The partition key is Kafka\'s shard key, with the same skew risk.' }
+    ],
+    'Scaling Reads': [
+      { to: 'Caching Strategies', why: 'The cheapest layer to add, and the first one to reach for.' },
+      { to: 'Replication & Partitioning', why: 'Read replicas are the next lever once caching is exhausted.' }
+    ],
+    'Scaling Writes': [
+      { to: 'Replication & Partitioning', why: 'Writes cannot be cached away, so sharding is the main lever.' },
+      { to: 'Kafka & Event Streaming', why: 'Buffering and batching smooths bursts the store cannot absorb live.' }
+    ],
+    'Dealing With Contention': [
+      { to: 'PostgreSQL', why: 'Isolation levels decide which anomalies survive your transaction.' },
+      { to: 'Distributed Locks & Fencing', why: 'The distributed answer, with the lease-expiry caveat.' },
+      { to: 'Optimistic vs Pessimistic Control', why: 'The choice itself, decided by how often conflicts actually occur.' }
+    ],
+    'Pushing Real-Time Updates': [
+      { to: 'HTTP, WebSockets, SSE & gRPC', why: 'Protocol choice is the first decision, driven by direction and duration.' },
+      { to: 'Redis', why: 'Pub/sub plus the connection registry that lets any server reach any user.' },
+      { to: 'Connection Registry & Fan-out', why: 'The genuinely hard part: knowing which server holds each socket.' }
+    ],
+    'Managing Long-Running Tasks': [
+      { to: 'Kafka & Event Streaming', why: 'One of the two common queue substrates, chosen when replay matters.' },
+      { to: 'Queues, Workers & Dead Letters', why: 'The operational detail: retries, visibility timeouts and poison messages.' }
+    ],
+    'Multi-Step Processes & Sagas': [
+      { to: 'Dealing With Contention', why: 'Each step still needs its own concurrency control locally.' },
+      { to: 'Idempotency Keys', why: 'Saga steps are retried, so every step must be safe to repeat.' },
+      { to: 'Compensating Actions', why: 'The undo half — you cannot roll back another service\'s database.' }
+    ],
+    'Proximity & Geospatial': [
+      { to: 'Indexing & Query Performance', why: 'A geospatial index is just an index with a space-filling key.' },
+      { to: 'Redis', why: 'Its geo commands are the quickest production answer for radius search.' }
+    ],
+    'Blob & Object Storage': [
+      { to: 'Scaling Reads', why: 'CDN delivery of blobs is read scaling by another name.' },
+      { to: 'API Design, Idempotency & Rate Limiting', why: 'Presigned URLs are an API design decision about who touches the bytes.' }
+    ],
+    'Stream Processing (Flink) & CDC': [
+      { to: 'Kafka & Event Streaming', why: 'The log is the input; the processor is what consumes it.' },
+      { to: 'Search & Text Indexing', why: 'CDC is how the search index stays in sync without dual writes.' },
+      { to: 'Caching Strategies', why: 'The same mechanism gives you event-driven cache invalidation.' }
+    ],
+    'High-Level Design & Deep Dives': [
+      { to: 'Requirements & Scoping', why: 'The scope you agreed is what makes a design decision defensible.' },
+      { to: 'Numbers To Know & Capacity Maths', why: 'Depth without numbers is opinion; the maths is what justifies the choice.' }
+    ],
+    'Bottlenecks, Failure & Operations': [
+      { to: 'Failure, Retries & Backpressure', why: 'The failure modes you are being asked to anticipate.' },
+      { to: 'Load Balancing', why: 'Health checks and draining are where availability is won or lost.' }
+    ]
   }
 };

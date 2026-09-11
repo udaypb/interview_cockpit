@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal Trainer · DSA</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+<link rel="stylesheet" href="/css/study.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/" title="Back to the mind map">← Map</a>
+  <div>
+    <h1>📡 Signal Trainer</h1>
+    <p class="sub">The inverted index — interviewer words → pattern, trained the way an interview tests it</p>
+  </div>
+  <div class="spacer"></div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-mode="mc" type="button">⚡ Choice</button>
+    <button class="tab" data-mode="flip" type="button">🃏 Recall</button>
+    <button class="tab" data-mode="index" type="button">📇 Index</button>
+  </div>
+</header>
+
+<div class="deckbar">
+  <div class="chips" id="roomChips"></div>
+  <div class="score" id="score"></div>
+</div>
+
+<main class="stage">
+  <div class="wrap" id="stage"><div class="qcard">Reading the markdown…</div></div>
+  <p class="footnote">Read-only view — nothing here touches your marks or your review schedule.</p>
+</main>
+
+<noscript><div class="noscript">The trainer needs JavaScript. The data lives in the markdown files.</div></noscript>
+
+<script src="/js/md.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/signals.js"></script>
+</body>
+</html>

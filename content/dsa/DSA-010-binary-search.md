@@ -17,8 +17,9 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: d33f6e5c56b0
+link_reasons: [Sorting is what manufactures the monotonic order binary search needs., "Both exploit order, but a heap only promises the extreme while search needs the whole ordering."]
 ---
 ## Memory Hooks
 

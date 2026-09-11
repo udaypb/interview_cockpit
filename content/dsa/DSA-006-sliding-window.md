@@ -12,14 +12,15 @@ memory_technique: dual-coding
 difficulty: medium
 source: neetcode
 trap: false
-links: [DSA-005, DSA-007, DSA-015]
+links: [DSA-005, DSA-007, DSA-015, DSA-044]
 order: 40
 status: unset
 review_count: 0
 collapsed: false
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 5c18aec35c72
+link_reasons: [A window IS two pointers with a rule about what must hold between them., "Both answer range questions; windows when the range moves, prefixes when it is arbitrary.", Sliding window maximum needs a monotonic deque — the window alone cannot track the max., "The general form: this is the grow-right/shrink-left loop with a validity counter."]
 ---
 ## Memory Hooks
 

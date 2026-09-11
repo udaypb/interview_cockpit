@@ -17,8 +17,9 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 09386105cdbd
+link_reasons: [How partitions are assigned so adding a node moves only 1/N of the keys., Partitioning only works if the key spreads load — this is where it fails., Partitioning is the primary lever for write throughput.]
 ---
 ## Memory Hooks
 

@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
-links: [SD-033, SD-047]
+links: [SD-033, SD-047, SD-067]
 order: 60
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: [Each step still needs its own concurrency control locally., "Saga steps are retried, so every step must be safe to repeat.", The undo half — you cannot roll back another service's database.]
 ---
 ## Memory Hooks
 

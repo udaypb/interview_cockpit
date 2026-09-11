@@ -17,8 +17,9 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: d92bf08c43ab
+link_reasons: [Similarity is geometry over the embeddings produced there., The second stage that converts good recall into good precision., The keyword half of hybrid search is a classic inverted index.]
 ---
 ## Memory Hooks
 

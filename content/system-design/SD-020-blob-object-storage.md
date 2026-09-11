@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 2cd44d7f1325
+link_reasons: [CDN delivery of blobs is read scaling by another name., Presigned URLs are an API design decision about who touches the bytes.]
 ---
 ## Memory Hooks
 

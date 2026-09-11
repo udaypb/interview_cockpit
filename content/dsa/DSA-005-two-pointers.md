@@ -17,8 +17,9 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: dc56ec44bdd0
+link_reasons: ["Opposite-direction pointers are only valid on sorted input, so sorting is the usual precondition.", Fast and slow pointers are the same idea applied to a structure with no indices.]
 ---
 ## Memory Hooks
 

@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 78f94f533bb4
+link_reasons: ["Both are built directly on the ring, so their behaviour follows from it.", Cache clusters use the ring so a node loss does not invalidate everything.]
 ---
 ## Memory Hooks
 

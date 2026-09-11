@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: hard
 source: BI023 / BI015 / BI040
 trap: false
-links: [BEH-017, BEH-034, BEH-024]
+links: [BEH-017, BEH-034, BEH-024, BEH-035]
 order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 568a8d4ff591
+link_reasons: ["Both test coachability; the failure is the setup, the growth is the payoff.", What separates engineering from an apology., "Interviewers often chain these two, so keep them consistent.", Naming a colleague as the cause sinks an otherwise strong story.]
 ---
 ## Memory Hooks
 

@@ -3,10 +3,10 @@ id: DSA-067
 tab: dsa
 parent: DSA-012
 kind: topic
-label: Counting, Bucket & Radix Sort
+label: "Counting, Bucket & Radix Sort"
 subtitle: ""
 glyph: 🪣
-picture: Colored marbles dropping into numbered buckets, then pouring back out in order.
+picture: "Colored marbles dropping into numbered buckets, then pouring back out in order."
 tags: [sorting, linear-time, bounded-key]
 memory_technique: dual-coding
 difficulty: medium
@@ -18,7 +18,8 @@ order: 30
 collapsed: false
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-09
+last_updated: 2026-09-11
+link_reasons: [Both replace comparisons with an index into a bounded key range.]
 ---
 ## Memory Hooks
 

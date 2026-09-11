@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pattern Constellation · DSA</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌌</text></svg>">
+<link rel="stylesheet" href="/css/galaxy.css">
+</head>
+<body>
+<canvas id="sky" role="img" aria-label="3D constellation of DSA patterns and the connections between them"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="hud-left">
+    <a class="back" href="/" title="Back to the mind map">← Map</a>
+    <div class="hud-title">
+      <h1>🧩 Pattern Constellation</h1>
+      <p id="hint">scroll to walk the rooms · drag to look · click a pattern</p>
+    </div>
+  </div>
+  <div class="hud-right">
+    <label class="explode" title="Pull the rooms apart, or pack the whole map into one tight ball">
+      <span>Explode</span>
+      <input id="explode" type="range" min="0" max="100" value="0" aria-label="Explode amount">
+    </label>
+    <button id="helpBtn" class="hbtn" type="button" title="How this view works">?</button>
+  </div>
+</header>
+
+<div class="caption" id="caption" aria-live="polite"></div>
+
+<div class="chips-bar">
+  <button class="walkbtn" id="prevRoom" type="button" title="Previous room">‹</button>
+  <div class="chips" id="chips"></div>
+  <button class="walkbtn" id="nextRoom" type="button" title="Next room">›</button>
+</div>
+
+<nav class="rail" id="rail" aria-label="Walk progress"></nav>
+
+<div class="legend" aria-hidden="true">
+  <span><i class="sw gold"></i>pattern connection</span>
+  <span><i class="sw spoke"></i>room structure</span>
+  <span><i class="sw mark"></i>your mark</span>
+</div>
+
+<aside class="panel" id="panel" aria-hidden="true">
+  <button class="panel-close" id="panelClose" type="button" aria-label="Close panel">✕</button>
+  <div class="panel-body" id="panelBody"></div>
+</aside>
+
+<div class="intro" id="intro">
+  <div class="intro-card">
+    <h2>🌌 The Pattern Constellation</h2>
+    <p class="lead">Your DSA map, exploded into a 3-D constellation. The seven rooms hang in space along the memory-palace walk — and the <b>gold threads</b> are the connections between patterns, across rooms.</p>
+    <ul>
+      <li><b>Scroll</b> — walk the rooms, in palace order</li>
+      <li><b>Drag</b> — look around · <b>click a pattern</b> — fly to it and open its memory hooks</li>
+      <li><b>Gold thread</b> — a cross-room connection · <b>coloured spoke</b> — room structure</li>
+      <li><b>Explode</b> — the slider packs the map tight or pulls it apart</li>
+    </ul>
+    <button id="beginBtn" class="begin" type="button">Begin the walk</button>
+  </div>
+</div>
+
+<noscript><div class="noscript">The constellation needs JavaScript. The data lives in the markdown files.</div></noscript>
+
+<script src="/js/md.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/galaxy.js"></script>
+</body>
+</html>

@@ -17,8 +17,9 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: dba063a56399
+link_reasons: [The priority queue that orders the frontier by cost is exactly this heap.]
 ---
 ## Memory Hooks
 

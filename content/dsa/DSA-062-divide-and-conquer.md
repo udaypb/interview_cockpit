@@ -17,7 +17,8 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-07
+last_updated: 2026-09-11
+link_reasons: [Both split into subproblems; DP is the case where the splits repeat and can be cached.]
 ---
 ## Memory Hooks
 

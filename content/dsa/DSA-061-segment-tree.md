@@ -17,7 +17,8 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-11
+link_reasons: [Prefix sums are the static version; a segment tree is the upgrade once values change., Both turn a range problem into nested intervals or events instead of a scan.]
 ---
 ## Memory Hooks
 

@@ -1,0 +1,82 @@
+/* Metro Palace — the rooms as subway lines. Dark companion to the constellation. */
+:root{
+  --ink:#eef0f6; --muted:#9aa0ae; --faint:#6b7180;
+  --gold:#ffd479; --glass:rgba(14,17,26,.72); --hair:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:#05070d;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  overflow:hidden;display:flex;flex-direction:column;
+}
+button{font:inherit}
+.noscript{padding:40px;color:var(--muted)}
+
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 18px 10px;z-index:5}
+.hud-left,.hud-right{display:flex;align-items:center;gap:10px}
+.hud-title h1{margin:0;font-size:15px;font-weight:760;letter-spacing:.2px}
+.hud-title p{margin:3px 0 0;font-size:11.5px;color:var(--muted)}
+.back{color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:640;padding:7px 11px;
+  border:1px solid var(--hair);border-radius:9px;background:var(--glass);white-space:nowrap;transition:.15s}
+.back:hover{color:var(--ink);border-color:rgba(255,255,255,.28)}
+.zbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--hair);background:var(--glass);
+  color:var(--muted);cursor:pointer;font-weight:700;font-size:15px;line-height:1;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(16px)}
+.zbtn.wide{width:auto;padding:0 13px;font-size:12px}
+.zbtn:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+
+.chips-bar{padding:0 18px 10px;z-index:5}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--hair);border-radius:999px;background:var(--glass);color:var(--muted);
+  padding:5px 11px;font-size:11.5px;font-weight:640;cursor:pointer;white-space:nowrap;transition:.14s;
+  display:inline-flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+
+.board{flex:1;overflow:auto;position:relative;padding:0 0 20px 18px;scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.18) transparent}
+.board::-webkit-scrollbar{width:9px;height:9px}
+.board::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:8px}
+.board-inner{transform-origin:0 0}
+.board svg{display:block}
+
+.tip{position:fixed;z-index:20;max-width:300px;background:rgba(13,16,25,.95);border:1px solid var(--hair);
+  border-radius:12px;padding:11px 13px;pointer-events:none;opacity:0;transition:opacity .12s;
+  box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.tip.show{opacity:1}
+.tip .t-head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:760}
+.tip .t-room{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:6px 0 4px}
+.tip .t-pic{font-size:11.5px;font-style:italic;color:var(--muted);line-height:1.45;margin:0}
+.tip .t-status{font-size:10px;color:var(--faint);margin-top:6px}
+.tip .t-kids{margin-top:8px;border-top:1px solid var(--hair);padding-top:8px;display:flex;
+  flex-direction:column;gap:4px;font-size:11px;color:#c6cad6}
+.tip .t-kids i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:7px}
+.loading{color:var(--muted);font-size:12.5px;padding:30px}
+
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 18px 14px;
+  font-size:10.5px;color:var(--faint);z-index:5}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .sw{display:inline-block}
+.legend .sw.line{width:18px;height:5px;border-radius:3px;background:#a98bff}
+.legend .sw.gold{width:18px;height:0;border-top:2px dashed var(--gold)}
+.legend .sw.st{width:9px;height:9px;border-radius:50%;background:#32d74b;border:2px solid #a98bff}
+.legend .note{margin-left:auto;font-style:italic}
+
+svg .roomline{opacity:.9}
+svg .link{stroke:rgba(255,212,121,.16);stroke-width:1.2;fill:none;stroke-dasharray:5 7;
+  transition:opacity .15s,stroke-width .15s}
+svg.dimming .link{opacity:.22}
+svg .link.hot{stroke:var(--gold);opacity:1;stroke-width:2.4;stroke-dasharray:7 8}
+svg .stn{cursor:pointer}
+svg .stn circle.body{transition:transform .12s;transform-box:fill-box;transform-origin:center}
+svg .stn:hover circle.body,svg .stn.hot circle.body{transform:scale(1.45)}
+svg .stn text{fill:#dfe3ee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+svg .stn text.glyph{font-size:13px}
+svg .stn text.lab{font-size:11.5px;font-weight:600}
+svg .stn text.minors{font-size:9.5px;fill:#8b91a0}
+svg .stn text.minors tspan{cursor:pointer}
+svg .stn text.minors tspan:hover{fill:var(--gold)}
+svg .roomlab{fill:#dfe3ee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+svg .badge text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}

@@ -17,8 +17,9 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: [The offline half — bad chunks cap the quality of everything downstream., The online half that decides which chunks the model ever sees., Retrieval is only useful if the answer is actually tied to what was retrieved., "Retrieval recall bounds the whole pipeline, so measure it separately."]
 ---
 ## Memory Hooks
 

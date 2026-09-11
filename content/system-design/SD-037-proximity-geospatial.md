@@ -17,8 +17,9 @@ order: 70
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: [A geospatial index is just an index with a space-filling key., Its geo commands are the quickest production answer for radius search.]
 ---
 ## Memory Hooks
 

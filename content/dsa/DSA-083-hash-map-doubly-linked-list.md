@@ -17,8 +17,9 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 3ce5a38837eb
+link_reasons: [The O(1) splice depends on the previous pointer this topic explains., The map half supplies the O(1) address-of that makes the splice reachable., Sentinel head and tail nodes remove the edge cases when evicting or promoting.]
 ---
 ## Memory Hooks
 

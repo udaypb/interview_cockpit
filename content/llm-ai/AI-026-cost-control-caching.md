@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: medium
 source: ai-engineering
 trap: false
-links: [SD-019, AI-006]
+links: [SD-019, AI-006, AI-047]
 order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 7415cc443377
+link_reasons: ["Same instinct as backend caching, applied to tokens instead of rows.", Cost is dominated by what you chose to put in the context., Most traffic is easy; routing is how you stop paying frontier prices for it.]
 ---
 ## Memory Hooks
 

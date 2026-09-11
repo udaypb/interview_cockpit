@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: [The main adversarial input guardrails exist to catch., Guardrails are only half the answer; you still need a path when they fire.]
 ---
 ## Memory Hooks
 

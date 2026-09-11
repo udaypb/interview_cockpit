@@ -537,36 +537,166 @@ complexity: { time: 'O(log n) per prefix query and per point update.', space: 'O
   ],
 
   links: {
-    'Data Structure Design': ['Heaps & Top-K', 'Linked Lists', 'Tries (Prefix Trees)', 'Range Query Structures'],
-    'Hash Map + Doubly Linked List': ['Linked Lists', 'Arrays & Hashing', 'Dummy-Head Rewiring'],
-    'Array + Index Map': ['Arrays & Hashing', 'Prefix-Index Maps'],
-    'Augmented Stack': ['Stacks & Monotonic Stack'],
-    'Versioned Entries + Binary Search': ['Binary Search', 'Rotated & Boundary Variants'],
-    'Time-Window Deque': ['Sliding Window', 'Fixed-Size Window'],
-    'Lazy Iterator & Flattening': ['Stacks & Monotonic Stack', 'Trees & Traversal'],
-    'Heap + Lazy Deletion': ['Heaps & Top-K', 'Two Heaps (Running Median)'],
-    'Cyclic Sort & Index-as-Hash': ['Arrays & Hashing', 'Two Pointers'],
-    'String Building & Parsing': ['Arrays & Hashing', 'Common Traps'],
-    'Serialize & Reconstruct': ['Trees & Traversal', 'Level-Order & BFS on Trees'],
-    'Bit Manipulation': ['DP Foundations: State & Transition', 'Math & Number Theory'],
-    'Math & Number Theory': ['Big-O & Amortised Cost', 'Binary Search'],
-    'Range Query Structures': ['Prefix Sums & Difference Arrays', 'Intervals'],
-    'The Signal Table': ['Common Traps', 'The First Five Minutes', 'Complexity Narration & Trade-offs'],
-    'Sliding Window': ['Two Pointers', 'Prefix Sums & Difference Arrays', 'Stacks & Monotonic Stack'],
-    'Two Pointers': ['Sorting & Custom Comparators', 'Linked Lists'],
-    'Prefix Sums & Difference Arrays': ['Arrays & Hashing', 'Line Sweep'],
-    'Intervals': ['Sorting & Custom Comparators', 'Greedy'],
-    'Binary Search': ['Sorting & Custom Comparators', 'Heaps & Top-K'],
-    'Heaps & Top-K': ['Sorting & Custom Comparators'],
-    'Backtracking': ['DP Foundations: State & Transition', 'Trees & Traversal'],
-    'BFS & Shortest Path (Unweighted)': ['Dijkstra & Weighted Paths', 'Graph Representation & Traversal', 'Level-Order & BFS on Trees'],
-    'Dijkstra & Weighted Paths': ['Heaps & Top-K'],
-    'Topological Sort': ['Graph Representation & Traversal', 'DP Foundations: State & Transition'],
-    'Union-Find (DSU)': ['Minimum Spanning Tree', 'Graph Representation & Traversal'],
-    'Greedy': ['DP Foundations: State & Transition', 'Intervals'],
-    'DP Foundations: State & Transition': ['Backtracking', 'Big-O & Amortised Cost'],
-    'Tries (Prefix Trees)': ['Backtracking', 'Trees & Traversal'],
-    'Trees & Traversal': ['Binary Search Trees', 'Graph Representation & Traversal'],
-    'Common Traps': ['Big-O & Amortised Cost', 'Validation With Bounds', 'Pruning & Duplicate Handling']
+    'Segment Tree': [
+      { to: 'Prefix Sums & Difference Arrays', why: 'Prefix sums are the static version; a segment tree is the upgrade once values change.' },
+      { to: 'Line Sweep', why: 'Both turn a range problem into nested intervals or events instead of a scan.' }
+    ],
+    'Divide and Conquer': [
+      { to: 'DP Foundations: State & Transition', why: 'Both split into subproblems; DP is the case where the splits repeat and can be cached.' }
+    ],
+    'Huffman Coding & Decoding': [
+      { to: 'Heaps & Top-K', why: 'The build loop is repeatedly popping the two smallest nodes from a min-heap.' },
+      { to: 'Tries (Prefix Trees)', why: 'The resulting code table is a binary trie read root-to-leaf.' },
+      { to: 'The Exchange Argument', why: 'The greedy merge is only correct because of that exchange proof.' }
+    ],
+    'Simulation & API Implementation': [
+      { to: 'Big-O & Amortised Cost', why: 'These are graded on bookkeeping, so state the cost of each operation explicitly.' },
+      { to: 'Testing & Self-Debugging', why: 'Simulation bugs are off-by-one and ordering bugs, which only dry-running catches.' },
+      { to: 'Data Structure Design', why: 'Both start by reading the required methods and their complexity targets.' }
+    ],
+    'Merge Sort: Divide and Merge': [
+      { to: 'Divide and Conquer', why: 'The canonical instance of split, solve, combine.' },
+      { to: 'K-Way Merge', why: 'The merge step generalises from two sorted runs to k using a heap.' }
+    ],
+    'Counting, Bucket & Radix Sort': [
+      { to: 'Frequency & Counting', why: 'Both replace comparisons with an index into a bounded key range.' }
+    ],
+    'Sorting Problem Buckets': [
+      { to: 'Intervals', why: 'Sorting by start is the single most common reason to sort at all.' },
+      { to: 'Greedy', why: 'Sorting is usually what makes the greedy choice visible and provable.' }
+    ],
+    'Sliding Window': [
+      { to: 'Two Pointers', why: 'A window IS two pointers with a rule about what must hold between them.' },
+      { to: 'Prefix Sums & Difference Arrays', why: 'Both answer range questions; windows when the range moves, prefixes when it is arbitrary.' },
+      { to: 'Stacks & Monotonic Stack', why: 'Sliding window maximum needs a monotonic deque — the window alone cannot track the max.' },
+      { to: 'Variable Window with Counts', why: 'The general form: this is the grow-right/shrink-left loop with a validity counter.' }
+    ],
+    'Two Pointers': [
+      { to: 'Sorting & Custom Comparators', why: 'Opposite-direction pointers are only valid on sorted input, so sorting is the usual precondition.' },
+      { to: 'Linked Lists', why: 'Fast and slow pointers are the same idea applied to a structure with no indices.' }
+    ],
+    'Prefix Sums & Difference Arrays': [
+      { to: 'Arrays & Hashing', why: 'Counting subarrays needs a hash map of previously seen prefix values.' },
+      { to: 'Line Sweep', why: 'A difference array is a sweep in disguise: +1 at start, -1 at end, then accumulate.' },
+      { to: 'Range Query Structures', why: 'Prefix sums are the static case; when the data changes you graduate to a tree.' }
+    ],
+    'Intervals': [
+      { to: 'Sorting & Custom Comparators', why: 'Almost every interval solution opens by sorting on start or end.' },
+      { to: 'Greedy', why: 'Non-overlapping selection is the classic exchange argument — take the earliest finisher.' }
+    ],
+    'Binary Search': [
+      { to: 'Sorting & Custom Comparators', why: 'Sorting is what manufactures the monotonic order binary search needs.' },
+      { to: 'Heaps & Top-K', why: 'Both exploit order, but a heap only promises the extreme while search needs the whole ordering.' }
+    ],
+    'Heaps & Top-K': [
+      { to: 'Sorting & Custom Comparators', why: 'A heap is the cheaper answer when you need the best K rather than all n in order.' }
+    ],
+    'Backtracking': [
+      { to: 'DP Foundations: State & Transition', why: 'Same decision tree; DP applies when those branches overlap and can be memoised.' },
+      { to: 'Trees & Traversal', why: 'Backtracking is DFS over an implicit tree you generate rather than one handed to you.' }
+    ],
+    'BFS & Shortest Path (Unweighted)': [
+      { to: 'Dijkstra & Weighted Paths', why: 'Dijkstra is this algorithm with the queue swapped for a min-heap once edges have weight.' },
+      { to: 'Graph Representation & Traversal', why: 'BFS needs the adjacency structure and visited set defined there.' },
+      { to: 'Level-Order & BFS on Trees', why: 'A tree is a graph with no cycles, so level-order is BFS without the visited set.' }
+    ],
+    'Dijkstra & Weighted Paths': [
+      { to: 'Heaps & Top-K', why: 'The priority queue that orders the frontier by cost is exactly this heap.' }
+    ],
+    'Topological Sort': [
+      { to: 'Graph Representation & Traversal', why: 'It is a traversal with in-degree bookkeeping layered on top.' },
+      { to: 'DP Foundations: State & Transition', why: 'DP on a DAG needs a topological order so subproblems are solved before their dependents.' }
+    ],
+    'Union-Find (DSU)': [
+      { to: 'Minimum Spanning Tree', why: 'Kruskal is just sorted edges plus this structure to reject cycles.' },
+      { to: 'Graph Representation & Traversal', why: 'DSU answers connectivity as edges arrive; DFS answers it for a graph you already hold.' }
+    ],
+    'Greedy': [
+      { to: 'DP Foundations: State & Transition', why: 'The fallback when no exchange argument holds — greedy without a proof is a guess.' },
+      { to: 'Intervals', why: 'Interval scheduling is where the greedy choice is provably safe.' },
+      { to: 'The Exchange Argument', why: 'The proof obligation that decides whether greedy is legal here at all.' }
+    ],
+    'DP Foundations: State & Transition': [
+      { to: 'Backtracking', why: 'Write the brute-force recursion first; DP is that recursion plus a memo.' },
+      { to: 'Big-O & Amortised Cost', why: 'DP complexity is states times transition cost, so you must be able to count states.' }
+    ],
+    'Tries (Prefix Trees)': [
+      { to: 'Backtracking', why: 'Word Search II prunes the DFS using the trie — the pairing that makes it tractable.' },
+      { to: 'Trees & Traversal', why: 'A trie is a tree whose edges are characters rather than child pointers.' }
+    ],
+    'Trees & Traversal': [
+      { to: 'Binary Search Trees', why: 'A BST is this structure plus an ordering invariant, which is what makes in-order sorted.' },
+      { to: 'Graph Representation & Traversal', why: 'Trees are the acyclic special case, which is why no visited set is needed.' },
+      { to: 'Serialize & Reconstruct', why: 'Traversal order is exactly what encodes and rebuilds the shape.' }
+    ],
+    'Common Traps': [
+      { to: 'Big-O & Amortised Cost', why: 'Most traps here are complexity mistakes rather than logic mistakes.' },
+      { to: 'Validation With Bounds', why: 'The local-check BST bug is the single most common wrong answer in the tree family.' },
+      { to: 'Pruning & Duplicate Handling', why: 'Forgetting to un-choose, or to skip equal siblings, is the classic backtracking trap.' }
+    ],
+    'Data Structure Design': [
+      { to: 'Heaps & Top-K', why: 'The heap is the running-best bolt you reach for when a method must return the extreme.' },
+      { to: 'Linked Lists', why: 'O(1) reordering needs a doubly linked list; no other primitive offers it.' },
+      { to: 'Tries (Prefix Trees)', why: 'Autocomplete and word-dictionary designs are trie problems wearing a class interface.' },
+      { to: 'Range Query Structures', why: 'When a required method is a range aggregate, the bolt is a tree rather than a map.' }
+    ],
+    'Hash Map + Doubly Linked List': [
+      { to: 'Linked Lists', why: 'The O(1) splice depends on the previous pointer this topic explains.' },
+      { to: 'Arrays & Hashing', why: 'The map half supplies the O(1) address-of that makes the splice reachable.' },
+      { to: 'Dummy-Head Rewiring', why: 'Sentinel head and tail nodes remove the edge cases when evicting or promoting.' }
+    ],
+    'Array + Index Map': [
+      { to: 'Arrays & Hashing', why: 'The value-to-index map is what turns deletion into an O(1) swap.' },
+      { to: 'Prefix-Index Maps', why: 'Same instinct: store where you saw it, not merely that you saw it.' }
+    ],
+    'Augmented Stack': [
+      { to: 'Stacks & Monotonic Stack', why: 'Both cache an answer alongside the frame instead of rescanning the stack.' }
+    ],
+    'Versioned Entries + Binary Search': [
+      { to: 'Binary Search', why: 'The read is a predecessor search over the per-key history.' },
+      { to: 'Rotated & Boundary Variants', why: 'You need the floor-boundary template, not the exact-match one.' }
+    ],
+    'Time-Window Deque': [
+      { to: 'Sliding Window', why: 'Identical loop, with time on the axis instead of array index.' },
+      { to: 'Fixed-Size Window', why: 'Bucketing by second turns the unbounded stream into a fixed-width window.' }
+    ],
+    'Lazy Iterator & Flattening': [
+      { to: 'Stacks & Monotonic Stack', why: 'The stack of un-opened containers is what defers the work.' },
+      { to: 'Trees & Traversal', why: 'A BST iterator is an in-order traversal paused between steps.' }
+    ],
+    'Heap + Lazy Deletion': [
+      { to: 'Heaps & Top-K', why: 'Same heap; the addition is tolerating stale entries because heaps cannot delete from the middle.' },
+      { to: 'Two Heaps (Running Median)', why: 'The other way to keep a running statistic when entries change.' }
+    ],
+    'Cyclic Sort & Index-as-Hash': [
+      { to: 'Arrays & Hashing', why: 'The same lookup, except the array index replaces the hash map and costs no space.' },
+      { to: 'Two Pointers', why: 'Both achieve O(1) space by rearranging the input in place.' }
+    ],
+    'String Building & Parsing': [
+      { to: 'Arrays & Hashing', why: 'Character counting for anagrams and windows starts here.' },
+      { to: 'Common Traps', why: 'Quadratic concatenation is one of the recurring complexity traps.' },
+      { to: 'Stacks & Monotonic Stack', why: 'Nested parsing — brackets, decode string, calculators — is stack work.' }
+    ],
+    'Serialize & Reconstruct': [
+      { to: 'Trees & Traversal', why: 'Pre-order plus null markers is the traversal that preserves shape.' },
+      { to: 'Level-Order & BFS on Trees', why: 'The BFS encoding is the common alternative to the pre-order one.' }
+    ],
+    'Bit Manipulation': [
+      { to: 'DP Foundations: State & Transition', why: 'A bitmask is how a set becomes a DP state you can index.' },
+      { to: 'Math & Number Theory', why: 'Both are arithmetic tricks that replace loops with closed forms.' }
+    ],
+    'Math & Number Theory': [
+      { to: 'Big-O & Amortised Cost', why: 'The whole point is recognising the sqrt-n or log-n bound instead of looping to n.' },
+      { to: 'Binary Search', why: 'Exponentiation by squaring halves the exponent the same way search halves the range.' }
+    ],
+    'Range Query Structures': [
+      { to: 'Prefix Sums & Difference Arrays', why: 'The simpler answer whenever the underlying data never changes.' },
+      { to: 'Intervals', why: 'Overlap counting and calendar booking are range queries with updates.' }
+    ],
+    'The Signal Table': [
+      { to: 'Common Traps', why: 'Recognising the pattern is worthless if you then hit a known trap implementing it.' },
+      { to: 'The First Five Minutes', why: 'This is the lookup you run during the opening, right after restating the problem.' },
+      { to: 'Complexity Narration & Trade-offs', why: 'Naming the pattern gives you its complexity to state out loud immediately.' }
+    ]
   }
 };

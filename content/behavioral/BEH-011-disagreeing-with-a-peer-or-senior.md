@@ -17,8 +17,9 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 9360becf36c2
+link_reasons: ["Same skill at larger scope: persuasion without authority.", "The ending interviewers are listening for, including when you lost.", The stronger variant — updating on evidence beats being persuasive.]
 ---
 ## Memory Hooks
 

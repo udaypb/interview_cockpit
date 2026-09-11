@@ -17,8 +17,9 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 4298a5544d17
+link_reasons: [Replication lag is the physical cause of every weak consistency model., "A cache is a replica with no protocol, so it inherits the same staleness questions.", The weakest model users actually notice when it is missing.]
 ---
 ## Memory Hooks
 

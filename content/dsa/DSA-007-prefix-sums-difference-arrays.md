@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: medium
 source: algomonster
 trap: false
-links: [DSA-004, DSA-045]
+links: [DSA-004, DSA-045, DSA-081]
 order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: fc6db9a6c2fa
+link_reasons: [Counting subarrays needs a hash map of previously seen prefix values., "A difference array is a sweep in disguise: +1 at start, -1 at end, then accumulate.", Prefix sums are the static case; when the data changes you graduate to a tree.]
 ---
 ## Memory Hooks
 

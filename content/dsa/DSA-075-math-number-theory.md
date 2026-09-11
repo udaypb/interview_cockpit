@@ -17,8 +17,9 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 222e45ebec3e
+link_reasons: [The whole point is recognising the sqrt-n or log-n bound instead of looping to n., Exponentiation by squaring halves the exponent the same way search halves the range.]
 ---
 ## Memory Hooks
 

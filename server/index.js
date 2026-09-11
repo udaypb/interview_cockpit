@@ -119,15 +119,32 @@ function handleApi(req, res, url) {
     const byId = new Map(all.map((n) => [String(n.data.id), n.data]));
     const brief = (d) => ({
       id: d.id, tab: d.tab, label: d.label, glyph: d.glyph || '',
-      status: d.status || 'unset', kind: d.kind || 'topic'
+      status: d.status || 'unset', kind: d.kind || 'topic',
+      reason: reasonFor.get(String(d.id)) || ''
     });
+    // Outgoing links carry this node's own reason for the connection; incoming
+    // links borrow the reason the other node recorded, so a link declared on one
+    // side still explains itself from both.
+    const ownReasons = Array.isArray(node.data.link_reasons) ? node.data.link_reasons : [];
+    const reasonFor = new Map();
+    (Array.isArray(node.data.links) ? node.data.links : []).forEach((id, i) => {
+      if (ownReasons[i]) reasonFor.set(String(id), String(ownReasons[i]));
+    });
+
     const outgoing = (Array.isArray(node.data.links) ? node.data.links : [])
       .map((id) => byId.get(String(id))).filter(Boolean);
     const incoming = all
       .filter((n) => Array.isArray(n.data.links)
         && n.data.links.map(String).includes(String(node.data.id))
         && String(n.data.id) !== String(node.data.id))
-      .map((n) => n.data);
+      .map((n) => {
+        const idx = n.data.links.map(String).indexOf(String(node.data.id));
+        const rs = Array.isArray(n.data.link_reasons) ? n.data.link_reasons : [];
+        if (!reasonFor.has(String(n.data.id)) && rs[idx]) {
+          reasonFor.set(String(n.data.id), String(rs[idx]));
+        }
+        return n.data;
+      });
     const seen = new Set();
     const related = [...outgoing, ...incoming].filter((d) => {
       const k = String(d.id);

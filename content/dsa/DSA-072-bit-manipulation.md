@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: b58054453161
+link_reasons: [A bitmask is how a set becomes a DP state you can index., Both are arithmetic tricks that replace loops with closed forms.]
 ---
 ## Memory Hooks
 

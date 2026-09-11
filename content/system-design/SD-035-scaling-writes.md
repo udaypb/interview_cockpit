@@ -17,8 +17,9 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: ["Writes cannot be cached away, so sharding is the main lever.", Buffering and batching smooths bursts the store cannot absorb live.]
 ---
 ## Memory Hooks
 

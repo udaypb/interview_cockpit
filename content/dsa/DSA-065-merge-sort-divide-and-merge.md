@@ -3,7 +3,7 @@ id: DSA-065
 tab: dsa
 parent: DSA-012
 kind: topic
-label: Merge Sort: Divide and Merge
+label: "Merge Sort: Divide and Merge"
 subtitle: ""
 glyph: 🧬
 picture: Two sorted zipper tracks merging tooth by tooth into one clean chain.
@@ -18,7 +18,8 @@ order: 10
 collapsed: false
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-09
+last_updated: 2026-09-11
+link_reasons: ["The canonical instance of split, solve, combine.", The merge step generalises from two sorted runs to k using a heap.]
 ---
 ## Memory Hooks
 

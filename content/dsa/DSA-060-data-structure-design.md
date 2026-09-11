@@ -17,7 +17,8 @@ order: 5
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-09
+last_updated: 2026-09-11
+link_reasons: [The heap is the running-best bolt you reach for when a method must return the extreme., O(1) reordering needs a doubly linked list; no other primitive offers it., Autocomplete and word-dictionary designs are trie problems wearing a class interface., "When a required method is a range aggregate, the bolt is a tree rather than a map."]
 ---
 ## Memory Hooks
 

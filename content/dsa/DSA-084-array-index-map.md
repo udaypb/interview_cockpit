@@ -17,8 +17,9 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: d67eeb43832c
+link_reasons: [The value-to-index map is what turns deletion into an O(1) swap., "Same instinct: store where you saw it, not merely that you saw it."]
 ---
 ## Memory Hooks
 

@@ -17,8 +17,9 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: [It is a traversal with in-degree bookkeeping layered on top., DP on a DAG needs a topological order so subproblems are solved before their dependents.]
 ---
 ## Memory Hooks
 

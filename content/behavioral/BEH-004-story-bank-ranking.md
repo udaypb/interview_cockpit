@@ -17,8 +17,9 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 8b627e8e7781
+link_reasons: [The bank stores content; STAR is the container you deliver it in., Tagging by signal is what makes retrieval fast enough under pressure.]
 ---
 ## Memory Hooks
 

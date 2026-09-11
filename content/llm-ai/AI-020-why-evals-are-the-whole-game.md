@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: medium
 source: ai-engineering
 trap: false
-links: [AI-021, AI-022, AI-023]
+links: [AI-021, AI-022, AI-023, AI-043]
 order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: af588ebe05cd
+link_reasons: [The regression gate you run on every change., How you score the subjective cases no programmatic metric covers., Offline suites cannot catch what only real traffic reveals., End-to-end tells you it broke; component metrics tell you where.]
 ---
 ## Memory Hooks
 

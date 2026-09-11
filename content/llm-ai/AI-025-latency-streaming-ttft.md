@@ -17,8 +17,9 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: b33d0ddb251d
+link_reasons: [Prefill and decode costs are explained by what the cache holds., The same prefix caching that cuts cost also cuts time-to-first-token.]
 ---
 ## Memory Hooks
 

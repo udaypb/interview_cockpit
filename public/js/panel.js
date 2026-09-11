@@ -87,12 +87,13 @@
     }
 
     if (payload.related && payload.related.length) {
-      const chips = payload.related.map((r) => `<button class="linkchip" data-goto="${MD.esc(r.id)}" data-tab="${MD.esc(r.tab)}" type="button">
-          <span class="dot ${r.status}"></span>${r.glyph ? MD.esc(r.glyph) + ' ' : ''}${MD.esc(r.label)}
+      const chips = payload.related.map((r) => `<button class="linkchip linkchip-why" data-goto="${MD.esc(r.id)}" data-tab="${MD.esc(r.tab)}" type="button">
+          <span class="linkchip-head"><span class="dot ${r.status}"></span>${r.glyph ? MD.esc(r.glyph) + ' ' : ''}${MD.esc(r.label)}</span>
+          ${r.reason ? `<span class="linkchip-why-text">${MD.esc(r.reason)}</span>` : ''}
         </button>`).join('');
       parts.push(`<div class="section">
         <h3>⇄ Connected Topics<span class="hint">Drawn as dashed edges on the map while this box is selected.</span></h3>
-        <div class="tagrow">${chips}</div>
+        <div class="linkcol">${chips}</div>
       </div>`);
     }
 

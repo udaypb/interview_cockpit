@@ -17,8 +17,9 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 32d631fcafd7
+link_reasons: [Pre-order plus null markers is the traversal that preserves shape., The BFS encoding is the common alternative to the pre-order one.]
 ---
 ## Memory Hooks
 

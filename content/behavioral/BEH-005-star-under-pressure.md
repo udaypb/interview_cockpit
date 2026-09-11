@@ -17,8 +17,9 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 0299044f96aa
+link_reasons: ["Where the hireable signal actually lives, and where most people underspend.", The number is both the proof and the easiest part to recall under stress.]
 ---
 ## Memory Hooks
 

@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 8e6025db25aa
+link_reasons: [The failure modes you are being asked to anticipate., Health checks and draining are where availability is won or lost.]
 ---
 ## Memory Hooks
 

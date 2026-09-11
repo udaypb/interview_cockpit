@@ -17,8 +17,9 @@ order: 70
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: f479db757017
+link_reasons: [Same heap; the addition is tolerating stale entries because heaps cannot delete from the middle., The other way to keep a running statistic when entries change.]
 ---
 ## Memory Hooks
 

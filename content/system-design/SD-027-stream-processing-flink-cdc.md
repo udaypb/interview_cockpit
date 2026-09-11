@@ -17,8 +17,9 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: c90aa6d734c5
+link_reasons: [The log is the input; the processor is what consumes it., CDC is how the search index stays in sync without dual writes., The same mechanism gives you event-driven cache invalidation.]
 ---
 ## Memory Hooks
 

@@ -412,18 +412,29 @@ for (const set of DATASETS) {
       if (!own) { console.warn(`  ! link source not found: ${tab} / ${label}`); continue; }
       const node = store.findNode(own);
       if (!node) continue;
+      // A target is either a bare label, or { to, why } carrying the one-line
+      // reason this connection exists. Reasons are stored in `link_reasons`,
+      // index-aligned with `links`.
       const ids = [];
+      const reasons = [];
       for (const t of targets) {
-        const key = t.trim().toLowerCase();
+        const label = typeof t === 'string' ? t : t.to;
+        const why = typeof t === 'string' ? '' : (t.why || '');
+        if (!label) continue;
+        const key = String(label).trim().toLowerCase();
         const hit = labelToId.get(`${tab}::${key}`) || anyLabel.get(key);
         const resolved = typeof hit === 'string' ? hit : (hit && hit.id);
-        if (resolved && resolved !== own) ids.push(resolved);
-        else if (!resolved) console.warn(`  ! link target not found: ${t}`);
+        if (resolved && resolved !== own) {
+          if (!ids.includes(resolved)) { ids.push(resolved); reasons.push(why); }
+        } else if (!resolved) {
+          console.warn(`  ! link target not found: ${label}`);
+        }
       }
-      const unique = [...new Set(ids)];
-      const before = JSON.stringify(node.data.links || []);
-      if (before === JSON.stringify(unique)) continue;
-      const data = { ...node.data, links: unique, last_updated: TODAY };
+      const unique = ids;
+      const sameLinks = JSON.stringify(node.data.links || []) === JSON.stringify(unique);
+      const sameReasons = JSON.stringify(node.data.link_reasons || []) === JSON.stringify(reasons);
+      if (sameLinks && sameReasons) continue;
+      const data = { ...node.data, links: unique, link_reasons: reasons, last_updated: TODAY };
       fs.writeFileSync(node.file, fm.stringify(data, node.body), 'utf8');
       stats.linked++;
     }

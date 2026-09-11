@@ -17,8 +17,9 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 565df3d76963
+link_reasons: ["The same lookup, except the array index replaces the hash map and costs no space.", Both achieve O(1) space by rearranging the input in place.]
 ---
 ## Memory Hooks
 

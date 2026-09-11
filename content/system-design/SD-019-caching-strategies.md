@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
-links: [SD-034, SD-023, SD-010]
+links: [SD-034, SD-023, SD-010, SD-059]
 order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 32cf45a35c01
+link_reasons: [Caching is the highest-leverage read-scaling layer after indexing., "The default implementation, and its data structures shape what you can cache.", Every cache decision is a staleness decision., How caching fails precisely when load is highest.]
 ---
 ## Memory Hooks
 

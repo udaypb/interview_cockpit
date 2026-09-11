@@ -17,7 +17,8 @@ order: 30
 status: unset
 review_count: 0
 created: 2026-09-08
-last_updated: 2026-09-09
+last_updated: 2026-09-11
+link_reasons: ["These are graded on bookkeeping, so state the cost of each operation explicitly.", "Simulation bugs are off-by-one and ordering bugs, which only dry-running catches.", Both start by reading the required methods and their complexity targets.]
 ---
 ## Memory Hooks
 

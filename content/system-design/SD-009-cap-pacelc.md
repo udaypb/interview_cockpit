@@ -17,8 +17,9 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 8821378303d3
+link_reasons: [CAP names the trade; consistency models are the vocabulary for what you actually chose., Partitions are a fact of replicated systems — that is what makes the P non-optional.]
 ---
 ## Memory Hooks
 

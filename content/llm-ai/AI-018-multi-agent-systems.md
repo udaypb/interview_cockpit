@@ -17,8 +17,9 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: ["Justify the extra agents on parallelism and context isolation, not personas.", Subagents exist largely to keep each context window small and focused.]
 ---
 ## Memory Hooks
 

@@ -17,8 +17,9 @@ order: 60
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: d5c19ee25314
+link_reasons: [Almost every interval solution opens by sorting on start or end., Non-overlapping selection is the classic exchange argument — take the earliest finisher.]
 ---
 ## Memory Hooks
 

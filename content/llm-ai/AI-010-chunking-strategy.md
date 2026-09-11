@@ -17,8 +17,9 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 6929277830bb
+link_reasons: ["Chunks are measured in tokens and matched as embeddings, not as characters.", The technique that removes the precision-versus-context compromise.]
 ---
 ## Memory Hooks
 

@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
-links: [SD-026, SD-052]
+links: [SD-026, SD-052, SD-066]
 order: 30
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 905e9db1c374
+link_reasons: [Isolation levels decide which anomalies survive your transaction., "The distributed answer, with the lease-expiry caveat.", "The choice itself, decided by how often conflicts actually occur."]
 ---
 ## Memory Hooks
 

@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: medium
 source: ai-fundamentals
 trap: false
-links: [AI-010, AI-046, AI-016]
+links: [AI-010, AI-046, AI-016, AI-031]
 order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 7b2de5f1d1a8
+link_reasons: [Chunk size decides how much of the window each retrieved piece consumes., "What you put first, and whether it stays byte-identical, decides the cost.", Memory is the answer once the conversation outgrows the window., "Position inside the window changes accuracy, so ordering is a design decision."]
 ---
 ## Memory Hooks
 

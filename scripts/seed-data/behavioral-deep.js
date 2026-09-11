@@ -160,17 +160,57 @@ module.exports = {
   },
 
   links: {
-    '"Tell Me About Yourself"': ['Story Bank & Ranking', 'Strengths With Evidence'],
-    'Story Bank & Ranking': ['STAR Under Pressure', 'Signal Tagging'],
-    'STAR Under Pressure': ['The Action Beat', 'Quantifying the Result'],
-    'Going Beyond Scope': ['Business Impact & Prioritisation', 'Strengths With Evidence'],
-    'Scale & Technical Depth': ['Naming the Constraint', 'Incident Response Under Pressure'],
-    'Disagreeing With a Peer or Senior': ['Cross-Team Alignment', 'Disagree & Commit', 'Changing Your Own Mind'],
-    'Cross-Team Alignment': ['Communicating to Non-Engineers', 'The Artefact That Moved It'],
-    'A Real Failure You Owned': ['Feedback & Growth', 'The Systemic Fix', 'Weakness With a Plan'],
-    'Incident Response Under Pressure': ['A Real Failure You Owned', 'Mitigate-First Structure'],
-    'Deciding With Incomplete Information': ['Short-Term vs Long-Term Trade-offs', 'One-Way vs Two-Way Doors'],
-    'Weakness With a Plan': ['Feedback & Growth', 'The Mechanism Framing'],
-    'Strengths With Evidence': ['Going Beyond Scope', 'Scale & Technical Depth']
+    '"Tell Me About Yourself"': [
+      { to: 'Story Bank & Ranking', why: 'The closing hook should name a story you have actually prepared.' },
+      { to: 'Strengths With Evidence', why: 'The pitch is a strengths claim; it needs the same evidence behind it.' },
+      { to: 'The 90-Second Script', why: 'The exact three-beat structure and time budget for this answer.' }
+    ],
+    'Story Bank & Ranking': [
+      { to: 'STAR Under Pressure', why: 'The bank stores content; STAR is the container you deliver it in.' },
+      { to: 'Signal Tagging', why: 'Tagging by signal is what makes retrieval fast enough under pressure.' }
+    ],
+    'STAR Under Pressure': [
+      { to: 'The Action Beat', why: 'Where the hireable signal actually lives, and where most people underspend.' },
+      { to: 'Quantifying the Result', why: 'The number is both the proof and the easiest part to recall under stress.' }
+    ],
+    'Going Beyond Scope': [
+      { to: 'Business Impact & Prioritisation', why: 'Unassigned work only counts as ownership if it mattered to someone.' },
+      { to: 'Strengths With Evidence', why: 'This is usually the story that proves your ownership strength.' }
+    ],
+    'Scale & Technical Depth': [
+      { to: 'Naming the Constraint', why: 'Depth is judged by the constraint you name, not the size of the numbers.' },
+      { to: 'Incident Response Under Pressure', why: 'Incidents are where scale stories usually get their sharpest detail.' }
+    ],
+    'Disagreeing With a Peer or Senior': [
+      { to: 'Cross-Team Alignment', why: 'Same skill at larger scope: persuasion without authority.' },
+      { to: 'Disagree & Commit', why: 'The ending interviewers are listening for, including when you lost.' },
+      { to: 'Changing Your Own Mind', why: 'The stronger variant — updating on evidence beats being persuasive.' }
+    ],
+    'Cross-Team Alignment': [
+      { to: 'Communicating to Non-Engineers', why: 'Alignment usually fails on register, not on logic.' },
+      { to: 'The Artefact That Moved It', why: 'Influence runs through a document or demo, not through charisma.' }
+    ],
+    'A Real Failure You Owned': [
+      { to: 'Feedback & Growth', why: 'Both test coachability; the failure is the setup, the growth is the payoff.' },
+      { to: 'The Systemic Fix', why: 'What separates engineering from an apology.' },
+      { to: 'Weakness With a Plan', why: 'Interviewers often chain these two, so keep them consistent.' },
+      { to: 'Blameless Framing', why: 'Naming a colleague as the cause sinks an otherwise strong story.' }
+    ],
+    'Incident Response Under Pressure': [
+      { to: 'A Real Failure You Owned', why: 'Often the same event told for a different signal — know which one you are telling.' },
+      { to: 'Mitigate-First Structure', why: 'The four-beat order that signals real on-call experience.' }
+    ],
+    'Deciding With Incomplete Information': [
+      { to: 'Short-Term vs Long-Term Trade-offs', why: 'Both are judgement stories; this one is about speed, that one about debt.' },
+      { to: 'One-Way vs Two-Way Doors', why: 'The framing that justifies how fast you moved.' }
+    ],
+    'Weakness With a Plan': [
+      { to: 'Feedback & Growth', why: 'A weakness is far more credible when it came from real feedback.' },
+      { to: 'The Mechanism Framing', why: 'The mechanism, not the confession, is the actual answer.' }
+    ],
+    'Strengths With Evidence': [
+      { to: 'Going Beyond Scope', why: 'The ownership proof point.' },
+      { to: 'Scale & Technical Depth', why: 'The technical-depth proof point.' }
+    ]
   }
 };

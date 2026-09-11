@@ -17,8 +17,9 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: cc571c6b1eda
+link_reasons: [Recognising the pattern is worthless if you then hit a known trap implementing it., "This is the lookup you run during the opening, right after restating the problem.", Naming the pattern gives you its complexity to state out loud immediately.]
 ---
 ## Memory Hooks
 

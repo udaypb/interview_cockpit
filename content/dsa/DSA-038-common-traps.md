@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: [Most traps here are complexity mistakes rather than logic mistakes., The local-check BST bug is the single most common wrong answer in the tree family., "Forgetting to un-choose, or to skip equal siblings, is the classic backtracking trap."]
 ---
 ## Memory Hooks
 

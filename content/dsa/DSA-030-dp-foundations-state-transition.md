@@ -17,8 +17,9 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: ef00209577e0
+link_reasons: [Write the brute-force recursion first; DP is that recursion plus a memo., "DP complexity is states times transition cost, so you must be able to count states."]
 ---
 ## Memory Hooks
 

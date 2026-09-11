@@ -17,8 +17,9 @@ order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 78c2189eb194
+link_reasons: ["Both are judgement stories; this one is about speed, that one about debt.", The framing that justifies how fast you moved.]
 ---
 ## Memory Hooks
 

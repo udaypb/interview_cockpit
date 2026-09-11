@@ -6,7 +6,7 @@ kind: topic
 label: Huffman Coding & Decoding
 subtitle: ""
 glyph: 🔐
-picture: "A binary tree where frequent letters sit near the door and rare letters live down long hallways."
+picture: A binary tree where frequent letters sit near the door and rare letters live down long hallways.
 tags: [greedy, heap, tree, compression]
 memory_technique: dual-coding
 difficulty: medium
@@ -17,7 +17,8 @@ order: 20
 status: unset
 review_count: 0
 created: 2026-09-07
-last_updated: 2026-09-07
+last_updated: 2026-09-11
+link_reasons: [The build loop is repeatedly popping the two smallest nodes from a min-heap., The resulting code table is a binary trie read root-to-leaf., The greedy merge is only correct because of that exchange proof.]
 ---
 ## Memory Hooks
 

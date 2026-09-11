@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: medium
 source: hellointerview
 trap: false
-links: [SD-005, SD-023]
+links: [SD-005, SD-023, SD-064]
 order: 10
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: ["Protocol choice is the first decision, driven by direction and duration.", Pub/sub plus the connection registry that lets any server reach any user., "The genuinely hard part: knowing which server holds each socket."]
 ---
 ## Memory Hooks
 

@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: hard
 source: distributed-systems
 trap: false
-links: [SD-033, SD-029]
+links: [SD-033, SD-029, SD-052]
 order: 50
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 5231018f0a3f
+link_reasons: [Consensus is the heavyweight answer when a cheap conditional write will not do., The systems you actually use rather than implement., "The most common practical use, and the one with the subtle expiry bug."]
 ---
 ## Memory Hooks
 

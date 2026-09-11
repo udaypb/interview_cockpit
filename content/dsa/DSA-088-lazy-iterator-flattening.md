@@ -17,8 +17,9 @@ order: 60
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: c7548a2b8093
+link_reasons: [The stack of un-opened containers is what defers the work., A BST iterator is an in-order traversal paused between steps.]
 ---
 ## Memory Hooks
 

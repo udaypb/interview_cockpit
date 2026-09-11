@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: hard
 source: hellointerview
 trap: false
-links: [SD-032, SD-027, SD-035]
+links: [SD-032, SD-027, SD-035, SD-060]
 order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 5f9c525d4390
+link_reasons: [The durable buffer between accepting work and doing it., The consumers that turn the log into derived state., A log absorbs write bursts the database cannot take directly., "The partition key is Kafka's shard key, with the same skew risk."]
 ---
 ## Memory Hooks
 

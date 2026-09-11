@@ -17,8 +17,9 @@ order: 50
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 2f45a1453609
+link_reasons: ["Identical loop, with time on the axis instead of array index.", Bucketing by second turns the unbounded stream into a fixed-width window.]
 ---
 ## Memory Hooks
 

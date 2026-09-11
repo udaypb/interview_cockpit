@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: medium
 source: neetcode
 trap: false
-links: [DSA-030, DSA-008]
+links: [DSA-030, DSA-008, DSA-059]
 order: 20
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 07160075673c
+link_reasons: [The fallback when no exchange argument holds — greedy without a proof is a guess., Interval scheduling is where the greedy choice is provably safe., The proof obligation that decides whether greedy is legal here at all.]
 ---
 ## Memory Hooks
 

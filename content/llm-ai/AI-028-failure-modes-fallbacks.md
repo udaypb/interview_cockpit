@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-06
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: custom
+link_reasons: [Model providers fail like any dependency and need the same resilience kit., The AI-specific failure with no equivalent in ordinary services., Runaway loops are the failure mode most likely to reach your bill.]
 ---
 ## Memory Hooks
 

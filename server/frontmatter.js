@@ -25,10 +25,34 @@ function parseScalar(raw) {
   return v;
 }
 
+/**
+ * Split a flow sequence on commas that are OUTSIDE quotes, so a quoted value may
+ * itself contain commas (link reasons are prose and routinely do).
+ */
+function splitFlow(inner) {
+  const out = [];
+  let buf = '';
+  let quote = null;
+  for (let i = 0; i < inner.length; i++) {
+    const ch = inner[i];
+    if (quote) {
+      if (ch === '\\' && i + 1 < inner.length) { buf += ch + inner[++i]; continue; }
+      if (ch === quote) quote = null;
+      buf += ch;
+      continue;
+    }
+    if (ch === '"' || ch === "'") { quote = ch; buf += ch; continue; }
+    if (ch === ',') { out.push(buf); buf = ''; continue; }
+    buf += ch;
+  }
+  out.push(buf);
+  return out;
+}
+
 function parseFlowSeq(raw) {
   const inner = raw.trim().slice(1, -1).trim();
   if (!inner) return [];
-  return inner.split(',').map((s) => parseScalar(s)).filter((s) => s !== null && s !== '');
+  return splitFlow(inner).map((s) => parseScalar(s)).filter((s) => s !== null && s !== '');
 }
 
 function parse(text) {

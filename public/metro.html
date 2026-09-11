@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metro Palace · DSA</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚇</text></svg>">
+<link rel="stylesheet" href="/css/metro.css">
+</head>
+<body>
+<header class="hud">
+  <div class="hud-left">
+    <a class="back" href="/" title="Back to the mind map">← Map</a>
+    <div class="hud-title">
+      <h1>🚇 Metro Palace</h1>
+      <p>The seven rooms as subway lines · stations are patterns · dotted gold passages are the connections</p>
+    </div>
+  </div>
+  <div class="hud-right">
+    <button class="zbtn" id="zoomOut" type="button" title="Zoom out">−</button>
+    <button class="zbtn" id="zoomIn" type="button" title="Zoom in">+</button>
+    <button class="zbtn wide" id="zoomFit" type="button" title="Reset zoom">Fit</button>
+    <a class="zbtn wide" href="/galaxy.html" title="See the same map as a 3D constellation">🌌 3D</a>
+  </div>
+</header>
+
+<div class="chips-bar">
+  <div class="chips" id="chips"></div>
+</div>
+
+<div class="board" id="board">
+  <div class="board-inner" id="boardInner"></div>
+</div>
+
+<div class="tip" id="tip" aria-hidden="true"></div>
+
+<div class="legend">
+  <span><i class="sw line"></i>room line</span>
+  <span><i class="sw gold"></i>pattern connection</span>
+  <span><i class="sw st"></i>your mark fills the station</span>
+  <span class="note">click any station to fly to it in the 3D constellation</span>
+</div>
+
+<noscript><div class="noscript">The metro map needs JavaScript. The data lives in the markdown files.</div></noscript>
+
+<script src="/js/md.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/metro.js"></script>
+</body>
+</html>

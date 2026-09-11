@@ -17,8 +17,9 @@ order: 40
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: 4fb4e869a66e
+link_reasons: [The read is a predecessor search over the per-key history., "You need the floor-boundary template, not the exact-match one."]
 ---
 ## Memory Hooks
 

@@ -12,13 +12,14 @@ memory_technique: dual-coding
 difficulty: easy
 source: foundations
 trap: true
-links: [DSA-004, DSA-038]
+links: [DSA-004, DSA-038, DSA-015]
 order: 40
 status: unset
 review_count: 0
 created: 2026-09-09
-last_updated: 2026-09-10
+last_updated: 2026-09-11
 seed_hash: a4d8e7db00f8
+link_reasons: [Character counting for anagrams and windows starts here., Quadratic concatenation is one of the recurring complexity traps., "Nested parsing — brackets, decode string, calculators — is stack work."]
 ---
 ## Memory Hooks
 
