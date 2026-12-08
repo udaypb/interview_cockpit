@@ -37,19 +37,30 @@ const S = {
 let ROOMS = [];
 
 function buildChips() {
-  roomChips.innerHTML = '';
-  const mk = (label, val, count, color) => {
-    const b = document.createElement('button');
-    b.className = 'chip' + (S.room === val ? ' on' : '');
-    b.type = 'button';
-    b.innerHTML = (color ? `<i style="background:${color}"></i>` : '') +
-      `${label} <span>${count}</span>`;
-    b.addEventListener('click', () => { S.room = val; rebuild(); });
-    return b;
-  };
-  roomChips.appendChild(mk('All rooms', null, S.cards.length, null));
-  ROOMS.forEach((r) => {
-    roomChips.appendChild(mk(short(r.label), r, S.cards.filter((c) => c.room === r).length, r.color));
+  if (!roomChips.children.length) {
+    const mk = (label, roomKey, count, color) => {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.type = 'button';
+      b.dataset.room = roomKey;
+      b.innerHTML = (color ? `<i style="background:${color}"></i>` : '') +
+        `${label} <span>${count}</span>`;
+      return b;
+    };
+    roomChips.appendChild(mk('All rooms', 'all', S.cards.length, null));
+    ROOMS.forEach((r, i) => {
+      roomChips.appendChild(mk(short(r.label), String(i), S.cards.filter((c) => c.room === r).length, r.color));
+    });
+    roomChips.addEventListener('click', (e) => {
+      const b = e.target.closest('.chip[data-room]');
+      if (!b) return;
+      S.room = b.dataset.room === 'all' ? null : ROOMS[Number(b.dataset.room)];
+      rebuild();
+    });
+  }
+  [...roomChips.children].forEach((b) => {
+    const isOn = b.dataset.room === 'all' ? S.room === null : ROOMS[Number(b.dataset.room)] === S.room;
+    b.classList.toggle('on', isOn);
   });
 }
 const short = (l) => String(l || '').replace(/^Room\s*\d+\s*[·-]\s*/i, '');
@@ -86,11 +97,10 @@ function renderDone() {
       <h2>Round complete 🛰️</h2>
       <p>${S.answered} signals answered · <b>${pct}%</b> first-try recall.</p>
       <div class="actions" style="justify-content:center">
-        <button class="act primary" id="againBtn" type="button">Shuffle & go again</button>
+        <button class="act primary" data-act="again-deck" type="button">Shuffle & go again</button>
         <a class="act" href="/galaxy.html" style="text-decoration:none">Open the 3D constellation</a>
       </div>
     </div>`;
-  $('againBtn').addEventListener('click', rebuild);
 }
 
 function renderMC() {
@@ -124,11 +134,6 @@ function renderMC() {
       <div class="reveal-box" id="rbox"></div>
       <div class="actions" id="acts"></div>
     </div>`;
-  $('opts').addEventListener('click', (e) => {
-    const b = e.target.closest('.opt');
-    if (!b || S.phase !== 'ask') return;
-    answerMC(b, c);
-  });
 }
 
 function answerMC(btn, c) {
@@ -144,13 +149,13 @@ function answerMC(btn, c) {
   });
   const room = roomOfCard(c);
   $('rbox').innerHTML = `
-    <div class="r-head">${esc(c.topic.glyph || '•')} ${esc(c.topic.label)}</div>
+    <div class="r-head">${esc(c.topic.glyph || '•')} <a class="r-fly" href="/galaxy.html?focus=${esc(c.topic.id)}">${esc(c.topic.label)}</a><span class="flytag">galaxy ↗</span></div>
     <div class="r-room" style="color:${room.color}">${esc(short(room.label))}${room.acronym ? ' · ' + esc(room.acronym) : ''}</div>
     <p class="r-hook">${esc(c.hookLead || '—')}</p>
     ${c.topic.picture ? `<p class="r-pic">${esc(c.topic.picture)}</p>` : ''}`;
   $('rbox').classList.add('show');
-  $('acts').innerHTML = `<button class="act primary" id="nextBtn" type="button">Next → <span style="font-size:10px;color:#bbb">space</span></button>`;
-  $('nextBtn').addEventListener('click', next);
+  $('rbox').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  $('acts').innerHTML = `<button class="act primary" id="nextBtn" data-act="next" type="button">Next → <span style="font-size:10px;color:#bbb">space</span></button>`;
   scoreLine();
 }
 
@@ -171,10 +176,9 @@ function renderFlip() {
       <p class="q-hint">Say the pattern out loud, then reveal.</p>
       <div class="reveal-box" id="rbox"></div>
       <div class="actions" id="acts">
-        <button class="act primary" id="revealBtn" type="button">Reveal <span style="font-size:10px;color:#bbb">space</span></button>
+        <button class="act primary" id="revealBtn" data-act="reveal" type="button">Reveal <span style="font-size:10px;color:#bbb">space</span></button>
       </div>
     </div>`;
-  $('revealBtn').addEventListener('click', () => revealFlip(c));
 }
 
 function revealFlip(c) {
@@ -182,23 +186,15 @@ function revealFlip(c) {
   S.phase = 'answered';
   const room = roomOfCard(c);
   $('rbox').innerHTML = `
-    <div class="r-head">${esc(c.topic.glyph || '•')} ${esc(c.topic.label)}</div>
+    <div class="r-head">${esc(c.topic.glyph || '•')} <a class="r-fly" href="/galaxy.html?focus=${esc(c.topic.id)}">${esc(c.topic.label)}</a><span class="flytag">galaxy ↗</span></div>
     <div class="r-room" style="color:${room.color}">${esc(short(room.label))}${room.acronym ? ' · ' + esc(room.acronym) : ''}</div>
     <p class="r-hook">${esc(c.hookLead || '—')}</p>
     ${c.topic.picture ? `<p class="r-pic">${esc(c.topic.picture)}</p>` : ''}`;
   $('rbox').classList.add('show');
+  $('rbox').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   $('acts').innerHTML = `
-    <button class="act primary" id="gotBtn" type="button">Got it <span style="font-size:10px;color:#bbb">space</span></button>
-    <button class="act again" id="againOne" type="button">Again — requeue</button>`;
-  $('gotBtn').addEventListener('click', () => {
-    S.answered++; S.firstTry++;
-    next();
-  });
-  $('againOne').addEventListener('click', () => {
-    S.answered++;
-    S.queue.push(c);
-    next();
-  });
+    <button class="act primary" id="gotBtn" data-act="got" type="button">Got it <span style="font-size:10px;color:#bbb">space</span></button>
+    <button class="act again" id="againOne" data-act="again-one" type="button">Again — requeue</button>`;
 }
 
 function renderIndex() {
@@ -211,29 +207,54 @@ function renderIndex() {
   const coreRows = S.cards.filter((c) => !c.room &&
     (!q || c.q.toLowerCase().includes(q) || c.topic.label.toLowerCase().includes(q)));
   const renderRows = (rows) => rows.map((c) => `
-    <div class="irow" data-fly="${esc(c.topic.id)}">
-      <div class="isig">“${esc(c.q)}”</div>
+    <a class="irow" href="/galaxy.html?focus=${esc(c.topic.id)}" data-fly="${esc(c.topic.id)}">
+      <div class="isig">"${esc(c.q)}"</div>
       <div class="ipat"><span class="og">${esc(c.topic.glyph || '•')}</span>${esc(c.topic.label)}
         <span class="fly">galaxy ↗</span></div>
-    </div>`).join('');
-  stage.innerHTML = `
-    <div class="searchrow">
-      <input class="search" id="idxSearch" type="search" placeholder="Search signals or patterns…" value="${esc(S.search || '')}">
-    </div>
+    </a>`).join('');
+  if (!$('idxList')) {
+    stage.innerHTML = `
+      <div class="searchrow">
+        <input class="search" id="idxSearch" type="search" placeholder="Search signals or patterns..." value="${esc(S.search || '')}">
+      </div>
+      <div id="idxList"></div>`;
+    $('idxSearch').addEventListener('input', (e) => {
+      S.search = e.target.value;
+      renderIndex();
+    });
+  }
+  $('idxList').innerHTML = `
     ${coreRows.length ? `<div class="index-group"><h3><i style="background:#9aa2b1"></i>⌂ Core<span>${coreRows.length}</span></h3>${renderRows(coreRows)}</div>` : ''}
     ${groups.map((g) => `
       <div class="index-group">
         <h3><i style="background:${g.r.color}"></i>${esc(short(g.r.label))}<span>${g.r.acronym ? esc(g.r.acronym) + ' · ' : ''}${g.rows.length} signals</span></h3>
         ${renderRows(g.rows)}
       </div>`).join('')}`;
-  const inp = $('idxSearch');
-  inp.addEventListener('input', () => { S.search = inp.value; renderIndex(); });
-  stage.querySelectorAll('.irow').forEach((row) => {
-    row.addEventListener('click', () => {
-      location.href = '/galaxy.html?focus=' + encodeURIComponent(row.dataset.fly);
-    });
-  });
 }
+
+stage.addEventListener('click', (e) => {
+  const actBtn = e.target.closest('[data-act]');
+  if (actBtn && actBtn.disabled !== true) {
+    const a = actBtn.dataset.act;
+    if (a === 'next') next();
+    else if (a === 'reveal') { const c = S.queue[S.i]; if (c) revealFlip(c); }
+    else if (a === 'got') { S.answered++; S.firstTry++; next(); }
+    else if (a === 'again-one') {
+      const c = S.queue[S.i];
+      S.answered++;
+      if (c) S.queue.push(c);
+      next();
+    } else if (a === 'again-deck') rebuild();
+    return;
+  }
+  if (S.mode === 'mc' && S.phase === 'ask') {
+    const b = e.target.closest('.opt');
+    if (b && !b.disabled) {
+      const c = S.queue[S.i];
+      if (c) answerMC(b, c);
+    }
+  }
+});
 
 tabsEl.addEventListener('click', (e) => {
   const t = e.target.closest('.tab');

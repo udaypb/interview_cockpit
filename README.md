@@ -1,147 +1,219 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" width="112" height="112" alt="Interview Cockpit compass">
+
 # Interview Cockpit
 
-A local, markdown-backed prep system: four mind maps, memory hooks on every box, and
-a spaced-repetition queue that tells you what to revisit.
+### Recognize the pattern. Recall the mechanism. Explain it cold.
 
-**Zero dependencies.** No `npm install`. Node 18+ and nothing else.
+A personal interview-prep workspace built around memory hooks,<br>
+connected mind maps, and practice that lives in Markdown.
 
-```bash
-node server/index.js        # or: npm start
-# → http://localhost:4173
-```
+<p>
+  <img src="https://img.shields.io/badge/Node.js-18%2B-248a3d?style=flat-square" alt="Node.js 18+">
+  <img src="https://img.shields.io/badge/npm_dependencies-0-0071e3?style=flat-square" alt="Zero npm dependencies">
+  <img src="https://img.shields.io/badge/content-Markdown-1d1d1f?style=flat-square" alt="Markdown content">
+  <img src="https://img.shields.io/badge/study_tracks-4-c85b00?style=flat-square" alt="Four study tracks">
+</p>
+
+[Get Started](#get-started) · [Study Views](#study-views) · [Memory System](#memory-system) · [Your Data](#your-data) · [Extend the Map](#extend-the-map)
+
+<br>
+
+**243 markdown nodes · 4 study tracks · 5 ways to explore**
+
+</div>
 
 ---
 
-## What it is
+## Built for Recall
 
-Four tabs, each a top-to-bottom mind map built from a folder of markdown files:
+Open a topic. Read its visual memory hooks. Cover the explanation and say it aloud. Solve a linked problem, check it off, and mark how confidently you could teach the idea.
 
-| Tab | Content | Built from |
-|-----|---------|-----------|
-| 🧩 DSA & Algorithms | 6 rooms, 52 topics | NeetCode roadmap + AlgoMonster patterns |
-| 🏗️ System Design | 6 rooms, 61 topics | CS + distributed fundamentals, Hello Interview spine |
-| 🤖 LLM & AI Engineering | 5 rooms, 42 topics | mechanism, RAG, agents, evals, production |
-| 🎭 Behavioral | 6 rooms, 31 topics | linked to your existing `udaypb-knowledge-brain` story bank |
+The cue, the mechanism, the common mistake, and your own notes stay together. Every study session leaves something you can return to.
 
-213 nodes, three levels deep, with 145 cross-links between related topics.
+| Track | What you practice | Content |
+| :--- | :--- | :--- |
+| **DSA & Algorithms** | Recognize patterns, derive complexity, choose the invariant | 89 nodes / 81 topics |
+| **System Design** | Reason about storage, distributed systems, scale, and failure | 68 nodes / 61 topics |
+| **LLM & AI Engineering** | Connect model mechanics, retrieval, agents, evals, and production | 48 nodes / 42 topics |
+| **Behavioral** | Retrieve evidence, frame decisions, and tell stories with impact | 38 nodes / 31 topics |
 
-Click a box → the right panel opens with its memory hooks, core idea, recognition
-signals, pitfalls and practice. Mark how well you know it, tag it, write your own
-notes. **Every one of those actions writes straight back into the markdown file.**
+Counts describe the current repository snapshot; node totals include rooms and roots.
 
-## The markdown IS the database
+## Get Started
 
-There is no database, no JSON blob, no localStorage. One file per box:
+You need **Node.js 18+** and Git. No npm dependencies to install. No frontend build step.
 
+```bash
+git clone https://github.com/udaypb/interview_cockpit.git
+cd interview_cockpit
+npm start
 ```
-content/dsa/DSA-006-sliding-window.md
+
+Open **[localhost:4173](http://localhost:4173)**.
+
+<details>
+<summary><strong>Another port or access from your phone</strong></summary>
+
+Choose another port:
+
+```bash
+PORT=5000 npm start
 ```
 
-Front matter holds the state (status, tags, review dates); the body holds the
-content. So the whole thing is greppable, diffable, git-versionable, and editable by
-you or by any AI agent in your editor — and the app picks up external edits on the
-next page load.
+To use your phone on the same trusted Wi-Fi:
 
-## The memory system
+```bash
+HOST=0.0.0.0 npm start
+```
 
-Twelve techniques from the retention research, each wired to a specific control so
-you use it by using the app rather than by remembering to. Hit **🧠 Method** in the
-app for the full list. The load-bearing ones:
+Open `http://<your-computer-local-ip>:4173` on your phone. Your computer must stay running. The server has no sign-in layer, so keep it on a trusted network.
 
-- **Dual coding** — every box carries a glyph *and* a picture phrase, so you see an
-  image before you read words.
-- **Spaced repetition** — the colour you mark IS your Leitner box.
-  Red → 1 day, orange → 3, yellow → 7, green → 1 → 1.5 → 2 → 3 days.
-  Yellow still stretches with repeated warm passes. Marking is the only action;
-  the schedule is automatic.
-- **Active recall** — **Cover & Recall** blurs the panel so you answer from memory first.
-- **Chunking** — branches are capped at ~7 children.
-- **Memory palace** — each tab is a palace, each branch a room with a fixed walk order.
-- **Interleaving** — **🔀 Drill** builds a set that deliberately pulls one topic from
-  each different branch, because interviews test *selection*, not execution.
-- **Von Restorff** — trap nodes render with a red hazard border so they stand out.
-- **Generation effect** — *My Notes* saves your wording next to the canonical wording.
+</details>
 
-## Marking scale
+## Study Views
 
-| Mark | Means | Next review |
-|------|-------|-------------|
-| 🔴 Blank | Could not explain it | 1 day |
-| 🟠 Shaky | Needed hints | 3 days |
-| 🟡 Warm | Right but slow, or missed an edge | 7 days, stretching |
-| 🟢 Teachable | Could teach it cold, no notes | 1, 1.5, 2, then 3 days |
+One collection of Markdown files, several ways to navigate it.
 
-Green is a *teaching* bar, not a reading bar. Be honest — the schedule is only as
-good as the marks.
+| View | Use it for |
+| :--- | :--- |
+| **Mind Map** · `/` | Walk four tracks, follow cross-links, manage practice, notes, tags, and review marks |
+| **3D Constellation** · `/galaxy.html` | Explore connections between DSA patterns spatially |
+| **Metro Palace** · `/metro.html` | Follow DSA rooms as subway lines and related patterns as connections |
+| **Signal Trainer** · `/signals.html` | Turn interviewer wording into pattern recognition through choice, recall, and index modes |
+| **Complexity Sheet** · `/sheet.html` | Scan DSA time, space, and leading hooks in one searchable table |
 
-## Keyboard
+### Keep Your Study Session Moving
+
+- **Memory Queue** brings due material back into view.
+- **Interleaved Drill** mixes branches to exercise pattern selection.
+- **Tags** opens a searchable list across tracks, filtered by tag and review mark.
+- **Practice checkboxes** save completion into Markdown; the top bar shows progress.
+- **Room-child collapse** folds nested detail while keeping the room overview visible.
+- **Connected topics** let you follow related ideas across tracks.
+
+## Memory System
+
+### See It
+
+Each topic carries a glyph, a picture phrase, and memory hooks: a concrete image, a decision rule, or a mistake worth catching.
+
+> **Top-K uses the opposite heap.** For the K largest values, keep a min-heap: the weakest survivor stays at the top, ready to be evicted.
+
+### Retrieve It
+
+Use **Cover & Recall** before rereading. Explain the mechanism, state the invariant, and name the edge case. Use the Signal Trainer when recognizing the pattern is harder than implementing it.
+
+### Revisit It
+
+Grade what you can explain, then return through the Memory Queue.
+
+| Mark | What it means | Interval policy |
+| :--- | :--- | :--- |
+| **Blank** | Could not explain it | 1 day |
+| **Shaky** | Needed hints | 3 days |
+| **Warm** | Correct but slow, or missed an edge | Starts at 7 days, then stretches |
+| **Teachable** | Could teach it with no notes | 1 → 1.5 → 2 → 3 days, capped at 3 |
+
+Intervals are stored in `interval_days`. Due dates use calendar-day precision, so fractional intervals are rounded when calculating the review date. Historical marks keep their existing schedules until you grade again.
+
+## Your Data
+
+**The Markdown files are the database.**
+
+```text
+content/dsa/DSA-019-binary-search-trees.md
+```
+
+Front matter stores identity, hierarchy, tags, and review state. Named sections hold explanations, memory hooks, practice, and personal notes. App edits write back to these files, so you can search them, review diffs, and keep your history in Git.
+
+```markdown
+## Practice Questions
+
+- [ ] [Validate BST](https://leetcode.com/problems/validate-binary-search-tree/)
+- [x] [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+```
+
+Checkbox state survives a reload because it is saved in the file. A commit records a snapshot; pushing shares that snapshot with the remote repository.
+
+The content includes personal study notes, review history, and behavioral references. Review these before republishing your own copy.
+
+## Extend the Map
+
+### Add a Topic
+
+Create a Markdown file under `content/<track>/` with a unique, stable `id`, an existing `parent`, a `label`, and a `## Memory Hooks` section. Follow [the operating rules](AGENTS.md) and [the content schema](docs/SCHEMA.md), then reload the app.
+
+Keep rooms small enough to navigate. Nest subtopics when a branch gets crowded. Connect topics when the relationship helps explain a choice.
+
+### Work With an Agent
+
+Point your agent at [`AGENTS.md`](AGENTS.md) before editing content. It defines the hook quality bar and the fields that belong to you: review state, personal notes, and review logs.
+
+### Validate and Seed
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm start` | Run the local app |
+| `npm run lint:content` | Check IDs, parents, links, hooks, and branch size |
+| `npm run seed:create` | Create missing seed files only |
+| `npm run seed` | Merge seed content under the seeder's preservation rules |
+| `npm run reseed` | **Destructive:** force-rewrite seed files, including marks |
+
+Commit or back up content before a batch update. Prefer `seed:create` when you only need missing files.
+
+## Inside the Repo
+
+```text
+interview_cockpit/
+├── content/                 # Markdown topics and personal study state
+│   ├── dsa/
+│   ├── system-design/
+│   ├── llm-ai/
+│   └── behavioral/
+├── public/                  # Browser UI and study views
+├── server/                  # HTTP API, Markdown store, review scheduling
+├── scripts/                 # Seed content, maintenance tools, content lint
+├── docs/                    # Schema and project assets
+└── AGENTS.md                # Content editing rules
+```
+
+<details>
+<summary><strong>Local API</strong></summary>
+
+| Method | Route | Purpose |
+| :--- | :--- | :--- |
+| GET | `/api/bootstrap` | Tracks, review counts, techniques, practice progress |
+| GET | `/api/tree/:tab` | A track's topic tree |
+| GET | `/api/node/:id` | Topic metadata, body, related nodes, practice questions |
+| PATCH | `/api/node/:id` | Save marks, tags, notes, practice checks, supported edits |
+| POST | `/api/nodes` | Create a topic or branch |
+| GET | `/api/queue` | Due review items |
+| GET | `/api/tags` | Tagged items across tracks |
+| GET | `/api/drill?n=8` | An interleaved practice set |
+| GET | `/api/lint` | Content health |
+
+</details>
+
+<details>
+<summary><strong>Keyboard shortcuts</strong></summary>
 
 | Key | Action |
-|-----|--------|
-| `1` `2` `3` `4` | Mark selected topic red / orange / yellow / green |
+| :--- | :--- |
+| `1` / `2` / `3` / `4` | Grade selected topic Blank / Shaky / Warm / Teachable |
 | `/` | Focus search |
 | `Esc` | Close drawer |
 
-## Growing the map
+</details>
 
-Three ways, all ending in the same markdown:
+---
 
-1. **In the app** — collapse/expand, tag, mark, write notes.
-2. **In your editor** — add a `.md` file with `id`, `tab`, `parent`, `label` and a
-   `## Memory Hooks` section. Reload the page; it appears.
-3. **With an AI agent** — point it at [`AGENTS.md`](./AGENTS.md), which is the full
-   schema and the rules about which fields it must never touch. Ask it to research a
-   topic and add branches; it writes markdown, you reload.
+<div align="center">
 
-```bash
-npm run lint:content   # orphans, bad parents, bad links, missing hooks, oversized branches
-npm run seed           # create missing + merge content updates (your marks are preserved)
-npm run seed:create    # only create missing files, change nothing else
-npm run reseed         # DESTRUCTIVE: rewrite seed files, wiping marks
-```
+**Built by [Uday Kiran](https://github.com/udaypb).**<br>
+For the moment when understanding has to become an explanation.
 
-**ids are stable.** The seeder matches existing nodes by (tab, label), so new
-sub-topics can be inserted anywhere without renumbering — nothing you have marked
-is ever orphaned. It also preserves any section heading it does not own, so notes
-and agent-added sections like `## Resources` survive a reseed.
+[Back to top](#interview-cockpit)
 
-### Reconfiguring the map
-
-Structure is entirely `parent` + `order` in front matter. Move a topic to a
-different room by changing `parent`; reorder siblings with `order` (steps of 10).
-Retire something with `archived: true` — it leaves the map, the stats and the
-queue, but the file and its review history stay. All of it is also reachable over
-the API (`PATCH /api/node/:id`).
-
-### Cross-links
-
-`links: [SD-019, AI-034]` in front matter connects related topics. Links are
-directionless in the UI, show as clickable chips in the panel (which navigate
-across tabs), and draw as dashed purple edges on the map **only while that box is
-selected** — drawing all 145 at once would be unreadable.
-
-## Layout
-
-```
-server/     zero-dep HTTP server, markdown store, spaced-repetition rules
-public/     the UI (vanilla JS, no build step)
-content/    the database — one markdown file per box
-scripts/    seed data and the content linter
-```
-
-## API
-
-| Method | Route | Purpose |
-|--------|-------|---------|
-| GET | `/api/bootstrap` | tabs, stats, technique catalogue, queue count |
-| GET | `/api/tree/:tab` | the tree for one tab |
-| GET | `/api/node/:id` | one node's front matter + body |
-| PATCH | `/api/node/:id` | mark / tag / notes / collapse → writes markdown |
-| POST | `/api/nodes` | create a new node |
-| GET | `/api/queue` | what is due, ordered by damage not just lateness |
-| GET | `/api/drill?n=8` | interleaved retrieval set |
-| GET | `/api/lint` | content health |
-
-## Port
-
-`PORT=5000 node server/index.js` if 4173 is taken.
+</div>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+  <title>Interview Cockpit compass</title>
+  <rect x="4" y="4" width="152" height="152" rx="36" fill="#101820"/>
+  <circle cx="80" cy="80" r="52" stroke="#425361" stroke-width="2"/>
+  <path d="M80 19v15m0 92v15M19 80h15m92 0h15" stroke="#A6B5C2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M46 46l9 9m50 50 9 9m0-68-9 9m-50 50-9 9" stroke="#425361" stroke-width="2" stroke-linecap="round"/>
+  <path d="m108 46-16 46-40 22 16-46 40-22Z" fill="#39C6AA"/>
+  <path d="m108 46-28 34 12 12 16-46Z" fill="#DFFCF5"/>
+  <path d="m52 114 28-34-12-12-16 46Z" fill="#168C7A"/>
+  <circle cx="80" cy="80" r="7" fill="#101820" stroke="#DFFCF5" stroke-width="3"/>
+</svg>

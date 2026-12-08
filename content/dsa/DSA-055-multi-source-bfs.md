@@ -7,18 +7,22 @@ label: Multi-Source BFS
 subtitle: ""
 glyph: 💧
 picture: "Rain falling on many points at once, every ripple spreading together."
-tags: [pattern, underrated]
+tags: [pattern, underrated, weak]
 memory_technique: dual-coding
 difficulty: medium
 source: algomonster
 trap: false
 links: []
 order: 10
-status: unset
-review_count: 0
+status: red
+review_count: 1
 created: 2026-09-06
 last_updated: 2026-09-11
 seed_hash: custom
+last_reviewed: 2026-09-11
+next_review: 2026-09-12
+review_streak: 0
+interval_days: 1
 ---
 ## Memory Hooks
 
@@ -74,3 +78,9 @@ Because BFS expands in ring order, starting with many nodes at distance 0 produc
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Review Log
+
+| Date | Marked | Interval | Note |
+|------|--------|----------|------|
+| 2026-09-11 | red | 1d |  |

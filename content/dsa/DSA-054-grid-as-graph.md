@@ -14,11 +14,15 @@ source: neetcode
 trap: false
 links: []
 order: 10
-status: unset
-review_count: 0
+status: yellow
+review_count: 1
 created: 2026-09-06
-last_updated: 2026-09-11
+last_updated: 2026-10-04
 seed_hash: custom
+last_reviewed: 2026-10-04
+next_review: 2026-10-11
+review_streak: 1
+interval_days: 7
 ---
 ## Memory Hooks
 
@@ -65,8 +69,8 @@ Treating a grid as an implicit graph means BFS/DFS apply unchanged; you just gen
 
 ### Core
 
-- [ ] [Number of Islands](https://leetcode.com/problems/number-of-islands/)
-- [ ] [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)
+- [x] [Number of Islands](https://leetcode.com/problems/number-of-islands/)
+- [x] [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)
 - [ ] [Walls and Gates](https://leetcode.com/problems/walls-and-gates/)
 
 ### Stretch
@@ -79,3 +83,9 @@ Treating a grid as an implicit graph means BFS/DFS apply unchanged; you just gen
 ## My Notes
 
 _(empty — write your own explanation here; the generation effect is real)_
+
+## Review Log
+
+| Date | Marked | Interval | Note |
+|------|--------|----------|------|
+| 2026-10-04 | yellow | 7d |  |
