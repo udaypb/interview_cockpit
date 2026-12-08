@@ -16,7 +16,7 @@ connected mind maps, and practice that lives in Markdown.
   <img src="https://img.shields.io/badge/study_tracks-4-c85b00?style=flat-square" alt="Four study tracks">
 </p>
 
-[Get Started](#get-started) · [Study Views](#study-views) · [Memory System](#memory-system) · [Your Data](#your-data) · [Extend the Map](#extend-the-map)
+[Get Started](#get-started) · [Screenshots](#screenshots) · [Study Views](#study-views) · [Memory System](#memory-system) · [Your Data](#your-data)
 
 <br>
 
@@ -40,6 +40,35 @@ The cue, the mechanism, the common mistake, and your own notes stay together. Ev
 | **Behavioral** | Retrieve evidence, frame decisions, and tell stories with impact | 38 nodes / 31 topics |
 
 Counts describe the current repository snapshot; node totals include rooms and roots.
+
+## Screenshots
+
+### The Map and Memory Hooks
+
+Explore the rooms while keeping the selected topic's hooks, review controls, and linked practice in view.
+
+![DSA mind map with the Sliding Window memory hooks and practice checklist](docs/assets/screenshots/mind-map.png)
+
+### Pattern Constellation
+
+Walk through the DSA rooms in space and trace connections between patterns.
+
+![DSA pattern constellation with rooms and connections](docs/assets/screenshots/constellation.png)
+
+<details>
+<summary><strong>More screenshots: Signal Trainer and Complexity Sheet</strong></summary>
+
+**Signal Trainer** — practice selecting a pattern from the language of a problem.
+
+![Signal Trainer with a pattern-recognition question and answer choices](docs/assets/screenshots/signal-trainer.png)
+
+**Complexity Sheet** — compare time, space, and leading memory hooks across patterns.
+
+![Searchable complexity sheet grouped by DSA room](docs/assets/screenshots/complexity-sheet.png)
+
+</details>
+
+Screenshots show the local app with its current study data.
 
 ## Get Started
 
@@ -95,6 +124,35 @@ One collection of Markdown files, several ways to navigate it.
 
 ## Memory System
 
+### Map Facts to Places: The Method of Loci
+
+The **method of loci**, also called a memory palace, gives information a retrieval address. Imagine a familiar route, place a vivid image at each stop, and mentally walk that route when you need to recall the items. A location becomes the cue that helps bring back the associated information.
+
+In a controlled study, six weeks of method-of-loci training improved word-list recall, with benefits still measurable four months later. That supports the mnemonic technique; it does not establish that a software mind map by itself improves interview performance. See [Dresler et al., 2017, *Neuron*](https://pmc.ncbi.nlm.nih.gov/articles/PMC5439266/).
+
+The cockpit adapts this idea into **tracks → rooms → topics → hooks**. Room order provides a route; picture phrases supply imagery; cross-links connect related mechanisms. To use the spatial mnemonic fully, associate the rooms with places you already know.
+
+**Try it with linear scans:**
+
+1. Picture your front door with a giant address book: **hashing remembers what you have seen**.
+2. Walk to the hallway, with a hand at each end: **two pointers discard impossible candidates using order**.
+3. Reach a window that stretches right and tightens left: **a sliding window maintains a contiguous range**.
+4. At the kitchen counter, imagine a running receipt: **prefix sums answer ranges by subtracting two totals**.
+5. Close the app and walk those locations mentally. At each stop, explain the mechanism and solve a new example.
+
+The locations help you retrieve the facts. Explaining the invariant and applying it to a fresh problem tests whether you understand them.
+
+### Research Behind the Study Loop
+
+| Method | What the evidence supports | How to use it here |
+| :--- | :--- | :--- |
+| **Retrieval practice** | Recalling studied material can improve delayed retention compared with additional study. [Roediger & Karpicke, 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x) | Use Cover & Recall, answer aloud, then check and correct your explanation. |
+| **Distributed practice** | Spreading learning across sessions has broad support; practice testing and distributed practice received high utility ratings in a major review. [Dunlosky et al., 2013](https://www.psychologicalscience.org/journals/pspi/1529100612453266/) | Return through the Memory Queue over multiple days. The app's exact intervals are a product policy, not a scientifically optimized schedule. |
+| **Interleaving** | Mixing problem types improved strategy selection and later performance in mathematics experiments. Transfer to interview prep is a design inference. [Rohrer et al., 2014](https://pubmed.ncbi.nlm.nih.gov/24578089/) | Use Interleaved Drill and explain why a pattern fits before coding. |
+| **Self-explanation** | Explaining steps and relationships can support learning, with benefits depending on the task and implementation. [Dunlosky et al., 2013](https://www.psychologicalscience.org/journals/pspi/1529100612453266/) | Write the invariant, trade-off, and failure case in My Notes using your own words. |
+
+The app combines these methods into a study workflow. Its overall effectiveness has not been tested in a controlled trial, and no method guarantees permanent recall.
+
 ### See It
 
 Each topic carries a glyph, a picture phrase, and memory hooks: a concrete image, a decision rule, or a mistake worth catching.
@@ -117,6 +175,15 @@ Grade what you can explain, then return through the Memory Queue.
 | **Teachable** | Could teach it with no notes | 1 → 1.5 → 2 → 3 days, capped at 3 |
 
 Intervals are stored in `interval_days`. Due dates use calendar-day precision, so fractional intervals are rounded when calculating the review date. Historical marks keep their existing schedules until you grade again.
+
+### A 15-Minute Session
+
+1. **Recall · 3 minutes:** open a due topic, cover the explanation, and retrieve its hook and invariant.
+2. **Apply · 8 minutes:** attempt a linked problem or trace an unfamiliar example. Choose the pattern before checking the solution.
+3. **Repair · 3 minutes:** compare your answer with the material and write one specific correction in My Notes.
+4. **Schedule · 1 minute:** check off completed practice, grade your recall honestly, and revisit on another day.
+
+This time split is a suggested routine, not a research-tested prescription.
 
 ## Your Data
 
